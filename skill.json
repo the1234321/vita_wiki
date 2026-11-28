@@ -213,8 +213,8 @@
     "name"      : {"en": "Shard Shop", "cn": "碎片商店"},
     "categories": [
       {
-        "id"   : "tag-triggers",
-        "name" : {"en": "Tag Triggers", "cn": "玛古触发器"},
+        "id"   : "Mag-triggers",
+        "name" : {"en": "Mag Triggers", "cn": "玛古触发器"},
         "items": [
           {
             "id"         : "trigger-inv-boss",
@@ -273,8 +273,8 @@
         ]
       },
       {
-        "id"   : "tag-pb-tools",
-        "name" : {"en": "Tag PB Tools", "cn": "玛古PB装置"},
+        "id"   : "mag-pb-tools",
+        "name" : {"en": "Mag PB Tools", "cn": "玛古PB装置"},
         "items": [
           {
             "id"         : "pb-device-farlla",
@@ -315,8 +315,8 @@
         ]
       },
       {
-        "id"   : "tag-cells",
-        "name" : {"en": "Tag Cells", "cn": "玛古套件"},
+        "id"   : "mag-cells",
+        "name" : {"en": "Mag Cells", "cn": "玛古套件"},
         "items": [
           {
             "id"         : "stealth-kit",
@@ -651,8 +651,8 @@
       ]
     },
     {
-      "id"   : "shared-tag-pb",
-      "name" : {"en": "Tag & PB", "cn": "Tag与PB"},
+      "id"   : "shared-mag-pb",
+      "name" : {"en": "Mag & PB", "cn": "玛古与PB"},
       "items": [
         {
           "id"         : "synchro-support",
