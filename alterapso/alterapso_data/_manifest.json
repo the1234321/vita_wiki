@@ -1,14 +1,9 @@
 {
  "site": "https://alterapso.com",
- "fetched_at": "2026-11-28T12:51:10+00:00",
+ "fetched_at": "2026-11-29T06:59:54+00:00",
  "glossary_version": "dc45a8df1b14",
  "items": 1215,
- "changed": [
-  "glossary-data/index.json",
-  "glossary-data/db.json",
-  "glossary-data/dc.json",
-  "glossary-data/gacha.json"
- ],
+ "changed": [],
  "images": null,
  "files": [
   {
