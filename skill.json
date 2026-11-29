@@ -610,7 +610,7 @@
         },
         {
           "id"         : "material-vacuum",
-          "name"       : {"en": "Material Vacuum", "cn": "素材吸取"},
+          "name"       : {"en": "Material Vacuum", "cn": "能力药吸取"},
           "description": { "cn": ["掉落的能力药，会自动传送进仓库"] }
         },
         {
