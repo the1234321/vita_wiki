@@ -283,8 +283,12 @@
       if (ep !== state.filters.ep || diff !== state.filters.diff) continue;
       const enemy = enemyMap.get(enemyKey); if (!enemy) continue;
       const form=diff==='3'&&enemy.u?'ultimate':'normal',activeName=form==='ultimate'?enemy.u:enemy.n;
+      const rateType=['regular','big','boss','rare'][Number(pool.k)]||'regular';
       const drops = [
-        ...(pool.g || []).map(row => ({ id: row[0], probability: row[2], category: gacha.names?.[Number(row[1])] || 'Rare' })),
+        ...(pool.g || []).map(row => {
+          const tier=Number(row[1]),fixedRate=gacha.rates?.[rateType]?.[tier]?.[Number(diff)];
+          return {id:row[0],probability:Array.isArray(fixedRate)&&fixedRate[1]?Number(fixedRate[0])/Number(fixedRate[1]):row[2],rateText:Array.isArray(fixedRate)&&fixedRate[1]?fixedDropRate(fixedRate):null,category:gacha.names?.[tier]||'Rare',tier};
+        }),
         ...(pool.l || []).map(row => ({ id: row[0], probability: row[1], category: gacha.names?.[4] || 'Legendary' })),
         ...(pool.s || []).map(row => ({ id: row[0], probability: row[1], category: '' }))
       ];
@@ -308,9 +312,17 @@
       if(Number(sourcePool?.p)>0)group.aar=Number(sourcePool.p);
       group.specialGroups=specialGroups;groups.set(source.k,group);
     }
+    const qualityRank=drop=>drop.category==='Legendary'?4:({ 'Ultra rare':3,'Super rare':2,'Rare':1,'Common rare':0 }[drop.category]??-1);
+    for(const group of groups.values())group.drops.sort((a,b)=>qualityRank(b)-qualityRank(a));
     return [...groups.values()].filter(group=>group.drops.length||group.specialGroups?.some(section=>section.g?.some(tier=>tier.i?.length))).sort((a,b) =>
       (bestiaryEnemyOrder.get(a.enemy.k) ?? Number.MAX_SAFE_INTEGER) - (bestiaryEnemyOrder.get(b.enemy.k) ?? Number.MAX_SAFE_INTEGER)
     );
+  }
+  function fixedDropRate(rate){
+    const numerator=Number(rate?.[0]),denominator=Number(rate?.[1]);
+    if(!denominator)return '';
+    const chance=numerator/denominator,percentText=`${(chance*100).toFixed(chance*100<0.01?4:2)}%`;
+    return `${numerator}/${denominator.toLocaleString()} · ${percentText}`;
   }
   function specialDropRate(rate,perContainer){
     if(!Array.isArray(rate)||rate.length<2||!Number(rate[1]))return '';

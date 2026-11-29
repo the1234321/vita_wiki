@@ -7340,7 +7340,7 @@ Gleaming Punishment|闪耀惩戒
 Rika's Cuirass|莉可胸甲
 Southern Cross|南十字
 End-If|终焉之界
-Neifirst Memory|妮菲斯特的记忆
+Neifirst Memory|初代妮的记忆
 Combat Cannon|战斗加农炮
 VR: Raid Boss Pass|VR：突袭首领通行证
 TP recovery fluid.\nRestores 15 TP at once, then\n1 TP every 0.2 seconds\nfor 10 seconds.|TP恢复剂。\n立即恢复15 TP，随后\n每0.2秒恢复1 TP，\n持续10秒。
