@@ -7316,7 +7316,7 @@ Ogre's Explosion|鬼王爆裂
 Berserker's Horn|狂战士之角
 Inventory Expansion +10|背包扩容+10
 Soul Tradicion|魂之传承
-Kireek's Soul|基利克之魂
+Kireek's Soul|基里克之魂
 Black Hound Guard|黑犬护卫
 Meseton Flute|梅塞顿笛
 Ancient Unsealer|古代解封器
@@ -7332,12 +7332,12 @@ Flowen's Sword (True)|真·弗罗文大剑
 Twin Photon Claws|双光子爪
 Twin Booma Claws|双棕狂熊爪
 Twin Silence Claws|双寂静爪
-Twin Nei Claws|双妮爪
-Twin Rika Claws|双莉可爪
+Twin Nei Claws|双妮之爪
+Twin Rika Claws|双里卡之爪
 Twin Nei Claws (Real)|真·双妮爪
 Morning Liturgy|晨祷
 Gleaming Punishment|闪耀惩戒
-Rika's Cuirass|莉可胸甲
+Rika's Cuirass|里卡的胸甲
 Southern Cross|南十字
 End-If|终焉之界
 Neifirst Memory|初代妮的记忆
@@ -7558,10 +7558,12 @@ Golden claws from another\nworld, one for each hand.\nIts special attack is the\
 The armor of a legendary\nNewman. With Rika's Claw\nor Twin Rika Claws: ATA+15,\nstronger Gizonde special.|传奇努曼族的铠甲。装备莉卡之爪\n或双子莉卡之爪时：命中+15，\n群雷术特殊攻击强化。
 A longbow used by a warrior\nburdened with a tragic fate.\nIts arrows explode upon\nimpact.|一位命运多舛的战士\n使用的长弓。箭矢\n命中时会爆炸。
 Also known as Envoy of\nDemise, this axe has the\npower to cause natural\ndisasters.|又称“死亡使者”，\n这把战斧拥有引发\n自然灾害的力量。
-When worn, this unit\nawakens a deep ancestral\nmemory within HUnewearls.|装备后，会在女性人类猎人\n心中唤醒深埋的\n祖先记忆。
+When worn, this unit\nawakens a deep ancestral\nmemory within HUnewearls.|装备后，会在新人类女战士\n心中唤醒深埋的\n祖先记忆。
 A military laser cannon\ncrafted with cutting-edge\ntechnology. It uses\naccelerated particles to\nlaunch devastating beams.|采用尖端技术打造的\n军用激光炮。利用\n加速粒子发射出\n毁灭性光束。
 A pass for a raid boss\nquest. Each player uses one\nwhen the quest begins.|突袭首领任务通行证。\n任务开始时，每位玩家\n都需使用一张。
 Farlla\n\nSpins at nearby foes.\nNearby enemies:\nFire resistance -30%.\nMelee damage +15%.\n60s; donations: x1-x4.\nRecast refreshes.|法罗\n\n旋转攻击附近敌人。\n附近敌人：\n火抗性-30%%。\n近战伤害+15%%。\n持续60秒；捐赠数量：x1-x4。\n再次施放会刷新效果。
 Estlla\n\nStrikes foes ahead.\nNearby enemies:\nIce resistance -30%.\nRanged damage +15%.\n60s; donations: x1-x4.\nRecast refreshes.|一线陀罗\n\n攻击前方敌人。\n附近敌人：\n冰抗性-30%%。\n远程伤害+15%%。\n持续60秒；捐赠数量：x1-x4。\n再次施放会刷新效果。
 Golla\n\nStrikes one enemy.\nNearby enemies:\nThunder resist -30%.\nCane/Rod/Wand/Card\nweapon damage +15%.\n60s; donations: x1-x4.\nRecast refreshes.|聚罗\n\n攻击一名敌人。\n附近敌人：\n雷抗性-30%%。\n手杖/长杖/短杖/卡片\n武器伤害+15%%。\n持续60秒；捐赠数量：x1-x4。\n再次施放会刷新效果。
 Pilla\n\nAttacks nearby foes.\nNearby enemies:\nLight/Dark resist -30%.\nStatus chance x1.2.\nTechs and specials.\n60s; donations: x1-x4.\nRecast refreshes.|帕罗\n\n攻击附近敌人。\n附近敌人：\n光/暗抗性-30%%。\n异常状态触发率×1.2。\n法术与特殊攻击生效。\n持续60秒；捐赠数量：x1-x4。\n再次施放会刷新效果。
+POKIAKI (True)|真·波基亚基
+Otherwise known as the\nQueen of Gluttony. It devours\nanything within its path.|又名“贪婪女王”。\n它吞噬沿途的一切。
