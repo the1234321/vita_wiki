@@ -2,6 +2,9 @@
   'use strict';
   const ROOT = 'alterapso/alterapso_data/glossary-data/';
   const ART = 'https://alterapso.com/glossary-data/';
+  const DAILY_OFFSET=8*3600, DAILY_DAY=86400, DAILY_MASK32=0xFFFFFFFFn, DAILY_MASK64=(1n<<64n)-1n;
+  const DAILY_SECTIONS=['Viridia','Greenill','Skyly','Bluefull','Purplenum','Pinkal','Redria','Oran','Yellowboze','Whitill'];
+  const DAILY_QUESTS={401:'1-1 Planet Ragol',402:'1-2 Torrential Woods',403:'1-3 Subterranean Den',404:'2-1 Infernal Cavern',405:'2-2 Deep Within',406:'2-3 The Mutation',407:'2-4 Waterway Shadow',408:'3-1 The Facility',409:'3-2 Machines Attack',410:'3-3 Central Control',411:'4-1 The Lost Ruins',412:'4-2 Buried Relics',413:'4-3 Hero & Daughter',414:'4-4 The Tomb Stirs',415:'4-5 Dark Inheritance',451:'5-1 Test/VR Temple 1',452:'5-2 Test/VR Temple 2',453:'5-3 Test/VR Temple 3',454:'5-4 Test/VR Temple 4',455:'5-5 Test/VR Temple 5',456:'6-1 Test/Spaceship 1',457:'6-2 Test/Spaceship 2',458:'6-3 Test/Spaceship 3',459:'6-4 Test/Spaceship 4',460:'6-5 Test/Spaceship 5',461:'7-1 From the Past',462:'7-2 Seeking Clues',463:'7-3 Silent Beach',464:'7-4 Central Control',465:'7-5 Isle of Mutants',466:'8-1 Below the Waves',467:"8-2 Desire's End",468:'8-3 Purple Lamplight',701:'9-1 Missing Research',702:'9-2 Data Retrieval',703:'9-3 Reality & Truth',704:'9-4 Pursuit',705:'9-5 The Chosen (1/2)',706:'9-6 The Chosen (2/2)',707:'9-7 Sacred Ground',708:'9-8 The Final Cycle'};
   const $ = selector => document.querySelector(selector);
   const el = $('#content'), search = $('#search'), tip = $('#tooltip'), status = $('#status');
   const detailCache = new Map(), itemMap = new Map(), enemyMap = new Map(), itemNameMap = new Map(), enemyNameMap = new Map();
@@ -13,6 +16,18 @@
   let uniqueTranslationIndex = null, termTranslationIndex = null, taskItemAliasIndex = null, taskItemAliasLanguage = '', searchDetailsPromise = null;
   const openCategories = new Set(), openTypes = new Set();
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const dailyHash=value=>{let x=Number(value)>>>0;x^=x>>>16;x=Math.imul(x,2146121005)>>>0;x^=x>>>15;x=Math.imul(x,2221713035)>>>0;return (x^(x>>>16))>>>0;};
+  const dailyMix=value=>{let x=(BigInt(value)+0x9E3779B97F4A7C15n)&DAILY_MASK64;x=((x^(x>>30n))*0xBF58476D1CE4E5B9n)&DAILY_MASK64;x=((x^(x>>27n))*0x94D049BB133111EBn)&DAILY_MASK64;return (x^(x>>31n))&DAILY_MASK64;};
+  function dailyShuffle(day){const order=DAILY_SECTIONS.map((_,i)=>i);let seed=dailyMix(0x50484F544F4E4654n^BigInt(day));for(let i=0;i<order.length-1;i++){seed=dailyMix(seed);const j=i+Number(seed%BigInt(order.length-i));[order[i],order[j]]=[order[j],order[i]];}return order;}
+  const dailyFortuneCache=new Map();
+  function dailyFortune(day){if(dailyFortuneCache.has(day))return dailyFortuneCache.get(day);const start=20768;let previous=[];if(day<=start)previous=dailyShuffle(day).slice(0,3);else{previous=dailyShuffle(start).slice(0,3);for(let current=start+1;current<=day;current++)previous=dailyShuffle(current).filter(id=>!previous.includes(id)).slice(0,3);}const names=previous.map(index=>DAILY_SECTIONS[index]);dailyFortuneCache.set(day,names);return names;}
+  function dailyBoost(day){const episode=[1,2,4][dailyHash(day^1447646273)%3],questEpisode=[1,2,4][dailyHash(day^1196381780)%3],span=questEpisode===1?15:questEpisode===2?18:8,questId=(questEpisode===1?401:questEpisode===2?451:701)+(dailyHash(day^1364542803)%span),parts=(DAILY_QUESTS[questId]||`Quest ${questId}`).split(' ');return {day,episode,questEpisode,questId,questCode:parts.shift(),questName:parts.join(' '),ids:dailyFortune(day)};}
+  function dailySchedule(){const now=Math.floor(Date.now()/1000),first=Math.floor((now+DAILY_OFFSET)/DAILY_DAY);return Array.from({length:7},(_,offset)=>dailyBoost(first+offset));}
+  const dailyDate=day=>new Date((day*DAILY_DAY-DAILY_OFFSET)*1000).toLocaleDateString(language==='cn'?'zh-CN':'en-US',{month:'short',day:'numeric',timeZone:'Asia/Shanghai'});
+  const dailyImages=(ids,defer=false)=>ids.map(id=>`<img class="daily-id" ${defer?'data-src':'src'}="ids/${encodeURIComponent(id)}.png" alt="${esc(id)}" title="${esc(id)}" loading="lazy" decoding="async">`).join('');
+  function renderDailyBoosts(){const root=$('#daily-boosts'),current=$('#daily-current'),forecast=$('#daily-forecast');if(!root||!current||!forecast)return;const days=dailySchedule(),today=days[0];current.innerHTML=`<span class="daily-current-frame"><span class="daily-current-line"><b class="daily-episode">EP${today.episode}</b><span class="daily-current-ids">${dailyImages(today.ids)}</span></span><span class="daily-current-quest"><b>${esc(today.questCode)}</b><span>${esc(today.questName)}</span></span></span>`;forecast.innerHTML=`<strong>${language==='cn'?'未来 7 天':'Next 7 days'}</strong>${days.map((entry,index)=>`<div class="daily-forecast-row"><time>${index===0?(language==='cn'?'今天':'Today'):dailyDate(entry.day)}</time><span class="daily-forecast-episode">EP${entry.episode}</span><span class="daily-forecast-ids">${dailyImages(entry.ids,true)}</span><span class="daily-forecast-quest"><b>${esc(entry.questCode)}</b> ${esc(entry.questName)}</span></div>`).join('')}`;}
+  function loadDailyForecastImages(){document.querySelectorAll('#daily-forecast img[data-src]').forEach(image=>{image.src=image.dataset.src;image.removeAttribute('data-src');});}
+  function scheduleDailyRefresh(){const now=Date.now(),next=(Math.floor((now/1000+DAILY_OFFSET)/DAILY_DAY)+1)*DAILY_DAY-DAILY_OFFSET;setTimeout(()=>{renderDailyBoosts();scheduleDailyRefresh();},Math.max(1000,next*1000-now+250));}
   const t = (key, fallback) => language === 'cn' ? (translations.ui?.[key] || fallback) : fallback;
   const statName = key => t(`stat${key}`,({ATP:'Attack Power',ATA:'Accuracy',MST:'Mental Strength',DFP:'Defense Power',EVP:'Evasion',LCK:'Luck',HP:'HP',TP:'TP'})[key]||key);
   const formatRequirement = value => {
@@ -177,6 +192,7 @@
       button.classList.toggle('is-active', button.dataset.language === language);
       button.setAttribute('aria-pressed', String(button.dataset.language === language));
     });
+    renderDailyBoosts();
     render();
   }
   function configureNav() {
@@ -220,6 +236,7 @@
   async function ensureBestiary() {
     if(bestiaryEnemies)return bestiaryEnemies;
     if(!bestiaryPromise)bestiaryPromise=fetch(`${ROOT}bestiary.json`).then(response=>{if(!response.ok)throw Error('Bestiary unavailable');return response.json();}).then(data=>{
+      bestiaryHeaders=data.stats||[];
       bestiaryEnemies=Object.values(data.enemies||{});
       bestiaryEnemyOrder=new Map(bestiaryEnemies.map((enemy,position)=>[enemy.k,position]));
       for(const source of bestiaryEnemies){
@@ -362,7 +379,7 @@
     el.innerHTML = rows.length ? `<div class="table-wrap"><table class="data drop-data"><colgroup><col class="drop-monster-col"><col></colgroup><thead><tr><th>${t('monsterHeader','Monster')}</th><th>${t('dropsHeader','Drops')}</th></tr></thead><tbody>${rows.map(({enemy,drops,kind,specialGroups,aar})=>{
       const form=state.filters.diff==='3'&&enemy.u?'ultimate':'normal',activeName=form==='ultimate'?enemy.u:enemy.n;
       const special=specialDropHtml(specialGroups);
-      return `<tr><td><span class="enemy ${searchMatches(activeName,enemy.k)?'search-hit':''}" data-enemy-id="${esc(enemy.k)}" data-form="${form}">${enemyNameHtml(enemy,form)}</span><div><span class="badge monster-kind monster-kind-${kind}">${t(`kind${kind}`,['Regular','Big','Boss','Rare'][kind]||'Regular')}</span>${aar?` <span class="aar-badge ${searchMatches('AAR',fraction(aar))?'search-hit':''}" title="Average Activation Rate">AAR ${highlight(fraction(aar))}</span>`:''}</div></td>
+      return `<tr><td><span class="enemy ${searchMatches(activeName,enemy.k)?'search-hit':''}" data-enemy-id="${esc(enemy.k)}" data-form="${form}" data-episode="${esc(state.filters.ep)}" data-difficulty="${esc(state.filters.diff)}">${enemyNameHtml(enemy,form)}</span><div><span class="badge monster-kind monster-kind-${kind}">${t(`kind${kind}`,['Regular','Big','Boss','Rare'][kind]||'Regular')}</span>${aar?` <span class="aar-badge ${searchMatches('AAR',fraction(aar))?'search-hit':''}" title="Average Activation Rate">AAR ${highlight(fraction(aar))}</span>`:''}</div></td>
       <td>${drops.length?`<div class="drops">${drops.map(dropCardHtml).join('')}</div>`:''}${special}</td></tr>`;
     }).join('')}</tbody></table></div>` : `<div class="empty">${t('noDrops','No matching drop pools')}</div>`;
     status.textContent = `${rows.length.toLocaleString()} ${t('monsterGroups','monster groups')}`;
@@ -483,7 +500,7 @@
     const questGroup=quests.length?`<section class="source-section source-section--quests"><h4>${t('quest','Quest sources')}</h4>${quests.join('')}</section>`:'';
     const otherGroup=otherSources.length?`<section class="source-section source-section--other"><h4>${isMag?t('magOtherSources','Feeding Method'):t('otherSources','Other sources')}</h4>${otherSources.join('')}</section>`:'';
     const episodes=[...monsterGroups.values()].sort((a,b)=>a.episode-b.episode||a.diff-b.diff);
-    const monsterHtml=episodes.length?`<section class="source-section source-section--monsters"><h4>${t('monsterDrops','Monster drops')}</h4><div class="monster-source-grid">${episodes.map(group=>`<div class="source-episode"><h5>${highlight(`${t(`ep${group.episode}`,`EP${group.episode}`)} · ${t(`diff${group.diff}`,index.difficulties[group.diff]||'')}`)}</h5>${[...group.enemies.entries()].sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([enemyId,enemy])=>{const label=term(enemy.name),matched=searchMatches(enemy.name,label);return `<div class="source-entry"><span class="source-entry__name ${matched?'search-hit':''}" data-enemy-id="${esc(enemyId)}" data-form="${enemy.form}">${highlight(label)}</span>${enemy.probability?`<span class="source-entry__rate ${searchMatches(fraction(enemy.probability))?'search-hit':''}">${highlight(fraction(enemy.probability))}</span>`:''}</div>`;}).join('')}</div>`).join('')}</div></section>`:'';
+    const monsterHtml=episodes.length?`<section class="source-section source-section--monsters"><h4>${t('monsterDrops','Monster drops')}</h4><div class="monster-source-grid">${episodes.map(group=>`<div class="source-episode"><h5>${highlight(`${t(`ep${group.episode}`,`EP${group.episode}`)} · ${t(`diff${group.diff}`,index.difficulties[group.diff]||'')}`)}</h5>${[...group.enemies.entries()].sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([enemyId,enemy])=>{const label=term(enemy.name),matched=searchMatches(enemy.name,label);return `<div class="source-entry"><span class="source-entry__name ${matched?'search-hit':''}" data-enemy-id="${esc(enemyId)}" data-form="${enemy.form}" data-episode="${group.episode}" data-difficulty="${group.diff}">${highlight(label)}</span>${enemy.probability?`<span class="source-entry__rate ${searchMatches(fraction(enemy.probability))?'search-hit':''}">${highlight(fraction(enemy.probability))}</span>`:''}</div>`;}).join('')}</div>`).join('')}</div></section>`:'';
     return questGroup+otherGroup+monsterHtml||`<span class="sub">${t('noSources','No listed source')}</span>`;
   }
   let currentSourceItemId='';
@@ -673,7 +690,7 @@
     tip.style.left=`${Math.max(8,Math.min(innerWidth-rect.width-8,left))}px`;
     tip.style.top=`${Math.max(8,Math.min(innerHeight-rect.height-8,preferredTop))}px`;
   }
-  function hideTooltip(){tip.dataset.current='';tip.style.display='none';tip.setAttribute('aria-hidden','true');tip.replaceChildren();}
+  function hideTooltip(){tip.dataset.current='';tip.classList.remove('tooltip--enemy');tip.style.display='none';tip.setAttribute('aria-hidden','true');tip.replaceChildren();}
   function showUniqueTip(id,index,x,y){
     const item=itemMap.get(id),detail=detailCache.get(id),entry=uniqueList(item,detail)[index];
     if(!entry)return;
@@ -686,16 +703,42 @@
     tip.dataset.current=`unique:${id}:${index}`;tip.style.display='block';tip.setAttribute('aria-hidden','false');positionTip(x,y);
     if(!detailCache.has(id))loadDetail(id).then(()=>{if(tip.dataset.current===`unique:${id}:${index}`)showUniqueTip(id,index,x,y);});
   }
+  const ENEMY_STAT_LABELS={
+    en:{HP:'HP',ATP:'ATP',DFP:'DFP',MST:'MST',ATA:'ATA',EVP:'EVP',LCK:'LCK',EXP:'EXP',EFR:'Fire',EIC:'Ice',ETH:'Lightning',EDK:'Dark',ELT:'Light'},
+    cn:{HP:'生命',ATP:'攻击',DFP:'防御',MST:'精神',ATA:'命中',EVP:'回避',LCK:'运气',EXP:'经验',EFR:'火抗',EIC:'冰抗',ETH:'雷抗',EDK:'暗抗',ELT:'光抗'}
+  };
+  function enemyStatsHtml(source,episode,difficulty){
+    const headers=bestiaryHeaders||[],values=source?.st?.[String(episode)]?.[0]?.[Number(difficulty)];
+    if(!Array.isArray(values))return '';
+    const labels=ENEMY_STAT_LABELS[language==='cn'?'cn':'en'],metrics=headers.map((code,index)=>({code,label:labels[code]||code,value:values[index]}));
+    const main=metrics.slice(0,8),resistances=metrics.slice(8,13),finite=resistances.map(metric=>Number(metric.value)).filter(Number.isFinite),weakest=finite.length?Math.min(...finite):null;
+    const cells=list=>list.map(metric=>`<div class="enemy-stat-cell${list===resistances&&Number(metric.value)===weakest?' enemy-stat-cell--weakness':''}"><span>${esc(metric.label)}</span><b>${esc(metric.value)}</b></div>`).join('');
+    return `<div class="enemy-stat-grid">${cells(main)}</div><div class="enemy-res-title">${language==='cn'?'属性抗性':'Resistances'}</div><div class="enemy-res-grid">${cells(resistances)}</div>`;
+  }
+  let bestiaryHeaders=[];
   function showTooltip(target,x,y){
     if(target.dataset.itemId){showItemTip(target.dataset.itemId.toUpperCase());}
     else if(target.dataset.uniqueId){showUniqueTip(target.dataset.uniqueId.toUpperCase(),Number(target.dataset.uniqueIndex||0),x,y);}
     else if(target.dataset.enemyId){
-      const id=target.dataset.enemyId,enemy=enemyMap.get(id),ultimate=target.dataset.form==='ultimate',key=`enemy:${id}:${ultimate?'u':'n'}`;
-      const image=new Image();image.className='tip-visual';image.alt='';
+      const id=target.dataset.enemyId,enemy=enemyMap.get(id),ultimate=target.dataset.form==='ultimate',episode=Number(target.dataset.episode||state.filters.ep||1),difficulty=Number(target.dataset.difficulty||state.filters.diff||3),key=`enemy:${id}:${ultimate?'u':'n'}:${episode}:${difficulty}`;
       tip.dataset.current=key;tip.style.display='none';
-      image.onload=()=>{if(tip.dataset.current!==key)return;tip.innerHTML=`<div class="tip-head">${esc(enemy?enemyLabel(enemy,ultimate?'ultimate':'normal'):id)}</div>`;tip.append(image);tip.style.display='block';tip.setAttribute('aria-hidden','false');positionTip(x,y);};
-      image.onerror=()=>{if(tip.dataset.current===key){tip.replaceChildren();tip.dataset.current='';tip.style.display='none';tip.setAttribute('aria-hidden','true');}};
-      image.src=`${ART}enemies/${encodeURIComponent(id)}${ultimate?'-u':''}.webp`;
+      const renderEnemy=()=>{
+        if(tip.dataset.current!==key)return;
+        const source=bestiaryEnemies?.find(entry=>entry.k===id),image=new Image();image.className='tip-visual';image.alt='';
+        const statsHtml=enemyStatsHtml(source,episode,difficulty);
+        const showEnemyContent=loadedImage=>{
+          if(tip.dataset.current!==key)return;
+          if(!loadedImage&&!statsHtml){tip.replaceChildren();tip.classList.remove('tooltip--enemy');tip.dataset.current='';tip.style.display='none';tip.setAttribute('aria-hidden','true');return;}
+          tip.innerHTML=`<section class="enemy-tip"><header class="enemy-tip-head${loadedImage?'':' enemy-tip-head--empty'}" aria-hidden="true"></header>${statsHtml}</section>`;
+          if(loadedImage)tip.querySelector('.enemy-tip-head').append(loadedImage);
+          tip.classList.add('tooltip--enemy');tip.style.display='block';tip.setAttribute('aria-hidden','false');positionTip(x,y);
+        };
+        image.onload=()=>showEnemyContent(image);
+        image.onerror=()=>showEnemyContent(null);
+        if(statsHtml)showEnemyContent(null);
+        image.src=`${ART}enemies/${encodeURIComponent(id)}${ultimate?'-u':''}.webp`;
+      };
+      if(!bestiaryEnemies)ensureBestiary().then(renderEnemy).catch(()=>{});else renderEnemy();
       return;
     }
     else return;
@@ -703,6 +746,9 @@
   }
   async function initialize(){
     try{
+      renderDailyBoosts();scheduleDailyRefresh();
+      $('#daily-boosts')?.addEventListener('mouseenter',loadDailyForecastImages);
+      $('#daily-boosts')?.addEventListener('focusin',loadDailyForecastImages);
       const indexLoad=fetch(`${ROOT}index.json`);
       const translationLoad=language==='cn'?ensureTranslations():Promise.resolve();
       const gachaLoad=location.hash.startsWith('#drops')||!location.hash?ensureGacha():Promise.resolve();
