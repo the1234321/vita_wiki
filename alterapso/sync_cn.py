@@ -2,7 +2,7 @@
 """Append missing glossary translations to cn.json.
 
 Usage:
-    python alterapso/sync_cn.py [--dry-run] [--data PATH] [--cn PATH]
+    python alterapso/sync_cn.py [--dry-run] [--data PATH] [--cn PATH] [--dict PATH]
 
 By default, paths are relative to this script. Existing translations are never
 overwritten. New entries are appended in source discovery order.
@@ -49,9 +49,36 @@ def require_object(value: Any, label: str) -> dict[str, Any]:
     return value
 
 
+def read_dictionary(path: Path) -> tuple[dict[str, str], dict[str, str]]:
+    """Read source|translation rows; ambiguous case-insensitive matches are skipped."""
+    try:
+        lines = path.read_text(encoding="utf-8-sig").splitlines()
+    except OSError as exc:
+        raise RuntimeError(f"Cannot read dictionary from {path}: {exc}") from exc
+
+    exact: dict[str, str] = {}
+    normalized_values: dict[str, set[str]] = {}
+    for line in lines:
+        source, separator, translation = line.partition("|")
+        source, translation = source.strip(), translation.strip()
+        if not separator or not source or not translation:
+            continue
+        exact.setdefault(source, translation)
+        normalized_values.setdefault(source.casefold(), set()).add(translation)
+
+    # Case-insensitive fallback is only safe when all case variants agree.
+    normalized = {
+        source: next(iter(values))
+        for source, values in normalized_values.items()
+        if len(values) == 1
+    }
+    return exact, normalized
+
+
 class CatalogSync:
-    def __init__(self, cn: dict[str, Any]) -> None:
+    def __init__(self, cn: dict[str, Any], dictionary: tuple[dict[str, str], dict[str, str]]) -> None:
         self.cn = cn
+        self.dictionary_exact, self.dictionary_normalized = dictionary
         self.item_names: set[str] = set()
         self.keyed_enemy_names: set[str] = set()
         self.counters: Counter[str] = Counter()
@@ -66,6 +93,20 @@ class CatalogSync:
             return
         self.cn[section][key] = ""
         self.record(section, key, detail)
+
+    def add_item_name(self, item_id: str, english_name: str) -> None:
+        """Fill missing item labels with a dictionary translation or English fallback."""
+        if not item_id:
+            return
+        translation = self.dictionary_exact.get(english_name)
+        if translation is None:
+            translation = self.dictionary_normalized.get(english_name.casefold(), english_name)
+        current = self.cn["items"].get(item_id)
+        if current is not None and (not isinstance(current, str) or current.strip()):
+            return
+        self.cn["items"][item_id] = translation
+        detail = f"{english_name} -> {translation}" if translation != english_name else english_name
+        self.record("items", item_id, detail)
 
     def add_term(self, value: Any) -> None:
         if not isinstance(value, str) or not value.strip():
@@ -249,7 +290,7 @@ class CatalogSync:
         # Item entries are appended in index order, followed by bestiary-only IDs.
         for item_id, name in item_records.items():
             self.item_names.add(name)
-            self.add_blank("items", item_id, name)
+            self.add_item_name(item_id, name)
 
         for item in index["items"]:
             if item.get("t") == "Technique Disk":
@@ -309,6 +350,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--dry-run", action="store_true", help="Report missing entries without writing cn.json.")
     parser.add_argument("--data", type=Path, help="Glossary data directory; defaults to alterapso_data/glossary-data.")
     parser.add_argument("--cn", type=Path, help="Translation file; defaults to the project cn.json.")
+    parser.add_argument(
+        "--dict", dest="dictionary", type=Path,
+        help="English-Chinese dictionary; defaults to ../PSOBB_Vita_CN_txt/dict.txt.",
+    )
     return parser.parse_args()
 
 
@@ -334,12 +379,14 @@ def main() -> int:
     project_dir = script_dir.parent
     data_dir = (args.data or script_dir / "alterapso_data" / "glossary-data").resolve()
     cn_path = (args.cn or project_dir / "cn.json").resolve()
+    dictionary_path = (args.dictionary or project_dir.parent / "PSOBB_Vita_CN_txt" / "dict.txt").resolve()
 
     cn = require_object(read_json(cn_path), "cn.json")
     for section in ("items", "enemies", "categories", "types", "terms", "unique"):
         require_object(cn.get(section), f"cn.json.{section}")
 
-    sync = CatalogSync(cn)
+    dictionary = read_dictionary(dictionary_path)
+    sync = CatalogSync(cn, dictionary)
     sync.scan(data_dir)
     if not sync.additions:
         print("cn.json is up to date. No entries were added.")
