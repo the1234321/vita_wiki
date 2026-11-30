@@ -10,10 +10,17 @@
   const detailCache = new Map(), itemMap = new Map(), enemyMap = new Map(), itemNameMap = new Map(), enemyNameMap = new Map();
   const legendaryIds = new Set(['00070E','000D09','000D0B','001D00','001E00','002002','003300','003601','008B05','00C001','010160','010162','010227','0102A9','030E01','03100B']);
   const syntheticUniqueIds = new Set(['00DD0A','008B05','002002','006E02','006E03','00B102','00B101','00DD0B','00070E','002602','002601','000D07','000D09','000D04','000D08','000D06']);
-  const state = { view: 'drops', query: '', filters: { ep: '1', diff: '3', unique: 'all' }, skillClass: 'HU', skillCategory: '', skillItem: '' };
+  const state = { view: 'drops', query: '', filters: { ep: '1', diff: '3', unique: 'all', classes: [] }, skillClass: 'HU', skillCategory: '', skillItem: '' };
+  const equipmentClasses=[
+    {group:'human-men',name:'人类男',tone:'hunter',jobs:[['HUmar','废柴','人类男战士'],['RAmar','军哥','人类男枪手'],['FOmar','农夫','人类男法师'],['FOnewm','猴子','新人类男法师']]},
+    {group:'human-women',name:'人类女',tone:'ranger',jobs:[['HUnewearl','花瓶','新人类女战士'],['RAmarl','军嫂','人类女枪手'],['FOmarl','人妻','人类女法师'],['FOnewearl','萝莉','新人类女法师']]},
+    {group:'robot-men',name:'机器人男',tone:'force',jobs:[['HUcast','旦那','机器人男战士'],['RAcast','坦克','机器人男枪手']]},
+    {group:'robot-women',name:'机器人女',tone:'ranger',jobs:[['HUcaseal','女忍','机器人女战士'],['RAcaseal','女仆','机器人女枪手']]}
+  ];
+  const classDetails=Object.fromEntries(equipmentClasses.flatMap(group=>group.jobs).map(([id,short,description])=>[id,{short,description,tone:id.startsWith('HU')?'hunter':id.startsWith('RA')?'ranger':'force'}]));
   const routeMemory = {};
   let index, gacha, bestiaryEnemies, bestiaryPromise, bestiaryEnemyOrder = new Map(), skillData, skillPromise, translations = {}, language = localStorage.getItem('wiki-language') || 'en', gachaPromise;
-  let uniqueTranslationIndex = null, termTranslationIndex = null, taskItemAliasIndex = null, taskItemAliasLanguage = '', searchDetailsPromise = null;
+  let uniqueTranslationIndex = null, termTranslationIndex = null, taskItemAliasIndex = null, taskItemAliasLanguage = '', searchDetailsPromise = null, allDetailsIndexed = false;
   const openCategories = new Set(), openTypes = new Set();
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   const dailyHash=value=>{let x=Number(value)>>>0;x^=x>>>16;x=Math.imul(x,2146121005)>>>0;x^=x>>>15;x=Math.imul(x,2221713035)>>>0;return (x^(x>>>16))>>>0;};
@@ -113,10 +120,11 @@
     return searchMatches(...stats,...requirements,...classes,detail.mg,detail.sp,...(detail.ef||[]),...uniqueEntries.flatMap(entry=>[entry.l,entry.n,...(Array.isArray(entry.t)?entry.t:[entry.t])]),...sources,...relatedEnemies,...(detail.dr||[]).flat(),item.c);
   }
   function ensureSearchDetails(){
+    if(allDetailsIndexed)return Promise.resolve();
     if(searchDetailsPromise)return searchDetailsPromise;
     const representatives=new Map();
     for(const item of index.items){const shard=item.c.slice(-1).toLowerCase();if(!representatives.has(shard))representatives.set(shard,item);}
-    searchDetailsPromise=Promise.all([...representatives.values()].map(item=>loadDetail(item.c))).then(()=>undefined);
+    searchDetailsPromise=Promise.all([...representatives.values()].map(item=>loadDetail(item.c))).then(()=>{allDetailsIndexed=true;});
     return searchDetailsPromise;
   }
   const itemLabel = item => {
@@ -220,7 +228,7 @@
     } else {
       dropNav.hidden=true;
       dropNav.replaceChildren();
-      filters.innerHTML = `<label class="unique-filter"><input type="checkbox" data-filter="unique" ${state.filters.unique==='yes'?'checked':''}><span>${t('uniqueYes','Unique only')}</span></label>`;
+      filters.innerHTML = `<label class="unique-filter"><input type="checkbox" data-filter="unique" ${state.filters.unique==='yes'?'checked':''}><span>${t('uniqueYes','Unique items')}</span></label><div class="class-filters">${equipmentClasses.map(group=>`<fieldset class="class-filter-group class-filter-group--${group.group}" aria-label="${group.name}"><span class="class-filter-group-title" aria-hidden="true">${group.name}</span>${group.jobs.map(([id,short,description])=>`<label class="class-filter class-filter--${classDetails[id].tone}" title="${esc(`${id} ${short} ${description}`)}"><input type="checkbox" data-class-filter="${id}" ${state.filters.classes.includes(id)?'checked':''}><span>${short}</span></label>`).join('')}</fieldset>`).join('')}</div>`;
     }
   }
   async function ensureGacha() {
@@ -534,7 +542,9 @@
     const groups=new Map();
     for(const item of index.items){
       if(item.t==='Technique Disk')continue;
-      if(state.filters.unique==='yes'&&!item.u&&!syntheticUniqueIds.has(item.c.toUpperCase()))continue;
+      const detail=detailCache.get(item.c.toUpperCase());
+      if(state.filters.unique==='yes'&&(allDetailsIndexed?!uniqueList(item,detail).length:!item.u&&!syntheticUniqueIds.has(item.c.toUpperCase())))continue;
+      if(state.filters.classes.length&&allDetailsIndexed&&!state.filters.classes.some(id=>(detail?.cl||[]).map(String).includes(id)))continue;
       const haystack=`${searchNames(item.n)} ${item.c} ${searchNames(item.g)} ${searchNames(item.t)} ${searchNames(categoryFor(item))} ${searchNames(typeFor(item))} ${itemLabel(item)}`;
       if(state.query&&!haystack.toLocaleLowerCase().includes(state.query.toLocaleLowerCase())&&!detailSearchMatches(item,detailCache.get(item.c.toUpperCase())))continue;
       const category=categoryFor(item),type=typeFor(item);
@@ -548,7 +558,7 @@
   function equipmentTable(items){const first=items[0],isMag=first?.g==='Mags';return `<div class="table-wrap"><table class="data equipment-data"><colgroup><col class="equipment-name-col"><col class="equipment-effect-col"><col class="equipment-source-col"></colgroup><thead><tr><th>${t('equipmentHeader','Equipment')}</th><th>${t('specialEffectsHeader','Special Effects')}</th><th>${isMag?t('magSourcesHeader','Sources'):t('sourcesHeader','Drop Sources')}</th></tr></thead><tbody>${items.map(itemRow).join('')}</tbody></table></div>`;}
   async function populateEquipment(mount,items){
     await ensureGacha();
-    if(state.filters.unique==='all'){
+    if(state.filters.unique==='all'&&!state.filters.classes.length){
       mount.innerHTML=items.length?equipmentTable(items):`<div class="empty">${t('noItems','No matching equipment')}</div>`;
       Promise.all(items.map(item=>loadDetail(item.c))).then(async()=>{
         if(!mount.isConnected)return;
@@ -560,7 +570,12 @@
     mount.innerHTML=`<div class="loading-group">${t('loadingDetails','Loading this equipment group…')}</div>`;
     await Promise.all(items.map(item=>loadDetail(item.c)));
     if(!mount.isConnected)return;
-    const visible=items.filter(item=>{const hasUnique=uniqueList(item,detailCache.get(item.c.toUpperCase())).length>0;return state.filters.unique==='yes'?hasUnique:!hasUnique;});
+    const visible=items.filter(item=>{
+      const detail=detailCache.get(item.c.toUpperCase()),hasUnique=uniqueList(item,detail).length>0;
+      const uniqueMatch=state.filters.unique==='all'||(state.filters.unique==='yes'?hasUnique:!hasUnique);
+      const available=Array.isArray(detail?.cl)?detail.cl.map(String):[],classMatch=!state.filters.classes.length||state.filters.classes.some(id=>available.includes(id));
+      return uniqueMatch&&classMatch;
+    });
     mount.innerHTML=visible.length?equipmentTable(visible):`<div class="empty">${t('noItems','No matching equipment')}</div>`;
     await refreshTaskSourceRows(mount,visible);
   }
@@ -579,33 +594,43 @@
     status.textContent=`${total.toLocaleString()} ${t('equipmentCount','equipment')}`;
     el.querySelectorAll('.category-group').forEach(categoryNode=>{
       const category=categoryNode.dataset.categoryGroup;
-      categoryNode.open=Boolean(state.query)||openCategories.has(category);
-      categoryNode.addEventListener('toggle',()=>{
-        if(!categoryNode.open){openCategories.delete(category);return;}
+      categoryNode.open=Boolean(state.query&&!state.filters.classes.length)||openCategories.has(category);
+      categoryNode.addEventListener('toggle',async()=>{
+        if(!categoryNode.open){openCategories.delete(category);const pendingMount=categoryNode.querySelector('.category-contents');if(pendingMount?.querySelector('.loading-group'))pendingMount.dataset.rendered='false';return;}
         openCategories.add(category);
         const mount=categoryNode.querySelector('.category-contents');
         if(mount.dataset.rendered==='true')return;
         mount.dataset.rendered='true';
         const types=groups.get(category);
         if(leafCategories.has(category)){
-          populateEquipment(mount,[...types.values()].flat());
+          const categoryItems=[...types.values()].flat();
+          populateEquipment(mount,categoryItems).then(()=>{
+            if(!mount.isConnected||!state.filters.classes.length)return;
+            categoryNode.querySelector('.category-heading span').textContent=mount.querySelectorAll('.item-row').length.toLocaleString();
+          });
           return;
         }
-        mount.innerHTML=[...types.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([type,items])=>{
+        let displayTypes=types;
+        mount.innerHTML=[...displayTypes.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([type,items])=>{
           const key=`${category}|${type}`;
           return `<details class="type-group" data-type-group="${esc(key)}"><summary class="type-heading ${searchMatches(type,term(type))?'search-hit':''}">${highlight(term(type))}<span>${items.length}</span></summary><div class="type-items"></div></details>`;
         }).join('');
         mount.querySelectorAll('.type-group').forEach(typeNode=>{
           const [,type]=typeNode.dataset.typeGroup.split('|');
-          typeNode.open=Boolean(state.query)||openTypes.has(typeNode.dataset.typeGroup);
+          typeNode.open=Boolean(state.query&&!state.filters.classes.length)||openTypes.has(typeNode.dataset.typeGroup);
           typeNode.addEventListener('toggle',async()=>{
             const key=typeNode.dataset.typeGroup;
             if(!typeNode.open){openTypes.delete(key);return;}
             openTypes.add(key);
-            const typeMount=typeNode.querySelector('.type-items'),items=groups.get(category)?.get(type)||[];
+            const typeMount=typeNode.querySelector('.type-items'),items=displayTypes.get(type)||[];
             if(typeMount.dataset.loaded==='true')return;
             typeMount.dataset.loaded='true';
             await populateEquipment(typeMount,items);
+            if(state.filters.classes.length&&typeMount.isConnected){
+              typeNode.querySelector('.type-heading span').textContent=typeMount.querySelectorAll('.item-row').length.toLocaleString();
+              const allTypes=[...mount.querySelectorAll('.type-group')];
+              if(allTypes.length&&allTypes.every(node=>node.querySelector('.type-items')?.dataset.loaded==='true'))categoryNode.querySelector('.category-heading span').textContent=allTypes.reduce((sum,node)=>sum+node.querySelectorAll('.item-row').length,0).toLocaleString();
+            }
           });
           if(typeNode.open)typeNode.dispatchEvent(new Event('toggle'));
         });
@@ -710,10 +735,10 @@
   function enemyStatsHtml(source,episode,difficulty){
     const headers=bestiaryHeaders||[],values=source?.st?.[String(episode)]?.[0]?.[Number(difficulty)];
     if(!Array.isArray(values))return '';
-    const labels=ENEMY_STAT_LABELS[language==='cn'?'cn':'en'],metrics=headers.map((code,index)=>({code,label:labels[code]||code,value:values[index]}));
-    const main=metrics.slice(0,8),resistances=metrics.slice(8,13),finite=resistances.map(metric=>Number(metric.value)).filter(Number.isFinite),weakest=finite.length?Math.min(...finite):null;
+    const labels=ENEMY_STAT_LABELS[language==='cn'?'cn':'en'],metrics=headers.map((code,index)=>({code,label:labels[code]||code,value:values[index]})).filter(metric=>metric.value!==null&&metric.value!==undefined);
+    const main=metrics.filter(metric=>headers.indexOf(metric.code)<8),resistances=metrics.filter(metric=>headers.indexOf(metric.code)>=8&&headers.indexOf(metric.code)<13),finite=resistances.map(metric=>metric.value).filter(value=>typeof value==='number'&&Number.isFinite(value)),weakest=finite.length?Math.min(...finite):null;
     const cells=list=>list.map(metric=>`<div class="enemy-stat-cell${list===resistances&&Number(metric.value)===weakest?' enemy-stat-cell--weakness':''}"><span>${esc(metric.label)}</span><b>${esc(metric.value)}</b></div>`).join('');
-    return `<div class="enemy-stat-grid">${cells(main)}</div><div class="enemy-res-title">${language==='cn'?'属性抗性':'Resistances'}</div><div class="enemy-res-grid">${cells(resistances)}</div>`;
+    return `${main.length?`<div class="enemy-stat-grid">${cells(main)}</div>`:''}${resistances.length?`<div class="enemy-res-title">${language==='cn'?'属性抗性':'Resistances'}</div><div class="enemy-res-grid">${cells(resistances)}</div>`:''}`;
   }
   let bestiaryHeaders=[];
   function showTooltip(target,x,y){
@@ -767,13 +792,22 @@
   search.addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(async()=>{
     state.query=search.value.trim();
     if(state.query&&/[^\x00-\x7F]/.test(state.query)&&!Object.keys(translations).length){try{await ensureTranslations();}catch(error){console.error(error);}}
+    if(state.view==='items'&&state.query&&(state.filters.classes.length||state.filters.unique==='yes'))await ensureSearchDetails();
     render();
-    if(state.view==='items'&&state.query){const queryAtStart=state.query;ensureSearchDetails().then(()=>{if(state.view==='items'&&state.query===queryAtStart)render();}).catch(error=>console.error('Search detail loading failed',error));}
+    if(state.view==='items'&&state.query&&!allDetailsIndexed){const queryAtStart=state.query;ensureSearchDetails().then(()=>{if(state.view==='items'&&state.query===queryAtStart)render();}).catch(error=>console.error('Search detail loading failed',error));}
   },160);});
   document.addEventListener('change',event=>{
+    if(event.target.matches('[data-class-filter]')){
+      const id=event.target.dataset.classFilter;
+      state.filters.classes=event.target.checked?[...new Set([...state.filters.classes,id])]:state.filters.classes.filter(value=>value!==id);
+      if(state.filters.classes.length||state.filters.unique==='yes'){status.textContent=language==='cn'?'正在按筛选条件统计…':'Updating equipment counts…';ensureSearchDetails().then(()=>{if(state.view==='items')render();}).catch(error=>console.error('Equipment filter index failed',error));}
+      else render();
+      return;
+    }
     if(!event.target.matches('[data-filter]'))return;
     state.filters[event.target.dataset.filter]=event.target.dataset.filter==='unique'?(event.target.checked?'yes':'all'):event.target.value;
-    render();
+    if(state.filters.classes.length||state.filters.unique==='yes'){status.textContent=language==='cn'?'正在按筛选条件统计…':'Updating equipment counts…';ensureSearchDetails().then(()=>{if(state.view==='items')render();}).catch(error=>console.error('Equipment filter index failed',error));}
+    else render();
   });
   document.addEventListener('click',event=>{
     const skillClass=event.target.closest('[data-skill-class]'),skillCategory=event.target.closest('[data-skill-category]'),skillItem=event.target.closest('[data-skill-item]');
@@ -794,6 +828,15 @@
   document.addEventListener('mousemove',event=>{if(tip.style.display==='block')positionTip(event.clientX,event.clientY);});
   document.addEventListener('mouseout',event=>{const target=event.target.closest('[data-item-id],[data-unique-id],[data-enemy-id]');if(target&&!target.contains(event.relatedTarget))hideTooltip();});
   window.addEventListener('hashchange',setRoute);
+  const toolbar=$('.toolbar');
+  const updateToolbarHeight=()=>document.documentElement.style.setProperty('--toolbar-height',`${Math.ceil(toolbar.getBoundingClientRect().height)}px`);
+  if(toolbar&&'ResizeObserver'in window)new ResizeObserver(updateToolbarHeight).observe(toolbar);
+  if(toolbar){updateToolbarHeight();window.addEventListener('resize',updateToolbarHeight,{passive:true});}
+  let forecastHideTimer;
+  window.addEventListener('scroll',()=>{
+    document.body.classList.add('wiki-scrolling');clearTimeout(forecastHideTimer);
+    forecastHideTimer=setTimeout(()=>document.body.classList.remove('wiki-scrolling'),500);
+  },{passive:true});
   document.addEventListener('keydown',event=>{if(event.key==='/'&&document.activeElement!==search){event.preventDefault();search.focus();}});
   initialize();
 })();

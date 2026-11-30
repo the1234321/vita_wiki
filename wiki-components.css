@@ -639,3 +639,93 @@
   text-shadow: 0 0 7px rgba(244, 207, 88, .55);
   animation: rainbow 5s linear infinite;
 }
+
+/* Equipment class filters and scroll stacking */
+.toolbar{z-index:30;isolation:isolate}
+.toolbar-row:has(.class-filters){flex-wrap:wrap}
+#filters:has(.class-filters){display:contents}
+.class-filters{display:flex;flex:0 0 100%;flex-wrap:wrap;align-items:stretch;gap:6px;margin-top:1px}
+.class-filter-group{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;min-width:0;margin:0;padding:3px 6px 5px;border:1px solid #345064;border-radius:5px;background:#111c29}
+.class-filter-group legend{padding:0 4px;color:#a9bdcc;font-size:9px;line-height:1}
+.class-filter-group--human-men{background:#192632;border-color:#405a6a}
+.class-filter-group--human-women{background:#2c222a;border-color:#684b60}
+.class-filter-group--robot-men{background:#202a21;border-color:#52664b}
+.class-filter-group--robot-women{background:#28251d;border-color:#6a5c39}
+.class-filter{display:inline-flex;align-items:center;gap:3px;padding:1px 2px;cursor:pointer;white-space:nowrap}
+.class-filter input{width:13px;height:13px;margin:0;accent-color:#8bcfe0}
+.class-filter span{font-size:11px;font-weight:700}
+.class-filter--hunter span{color:#ff7777}
+.class-filter--ranger span{color:#75df9b}
+.class-filter--force span{color:#78baff}
+.class-filter:has(input:checked){filter:brightness(1.2);text-shadow:0 0 7px currentColor}
+.category-heading{top:calc(66px + var(--toolbar-height, 60px) + 8px);z-index:10}
+.type-heading{top:calc(66px + var(--toolbar-height, 60px) + 56px);z-index:9}
+.equipment-data th{top:calc(66px + var(--toolbar-height, 60px) + 99px);z-index:8}
+.category-group--leaf .equipment-data th{top:calc(66px + var(--toolbar-height, 60px) + 56px)}
+.top{z-index:50}
+.top .daily-forecast{z-index:60}
+body.wiki-scrolling .daily-boosts:hover .daily-forecast,body.wiki-scrolling .daily-boosts:focus-within .daily-forecast{display:none}
+@media(max-width:800px){
+  .toolbar-row:has(.class-filters){flex-direction:row;flex-wrap:wrap}
+  .toolbar-row:has(.class-filters) .search{flex:1 1 100%;width:100%}
+  .toolbar-row:has(.class-filters) #filters{display:contents}
+  .class-filters{gap:4px}
+  .class-filter-group{flex:1 1 auto;justify-content:center}
+  .category-heading{top:calc(56px + var(--toolbar-height, 100px) + 8px)}
+  .type-heading{top:calc(56px + var(--toolbar-height, 100px) + 52px)}
+  .equipment-data th{top:calc(56px + var(--toolbar-height, 100px) + 95px)}
+  .category-group--leaf .equipment-data th{top:calc(56px + var(--toolbar-height, 100px) + 52px)}
+}
+
+/* Keep the shared tooltip above every sticky layer across all views. */
+.tooltip{z-index:1000!important}
+/* On wide equipment layouts, keep search and filters on one compact row. */
+@media(min-width:801px){
+  .toolbar-row:has(.class-filters){flex-wrap:nowrap;gap:8px}
+  .toolbar-row:has(.class-filters) .search{flex:1 1 220px;min-width:180px}
+  .class-filters{flex:0 1 auto;flex-wrap:nowrap;gap:4px}
+  .class-filter-group{flex:0 1 auto;gap:2px 4px;padding-inline:4px}
+  .class-filter span{font-size:10px}
+}
+
+/* Match the unique toggle typography to the class labels. */
+.unique-filter{gap:7px;padding-inline:10px}
+.unique-filter span{color:#ffd700;font-size:12px;font-weight:700;text-shadow:0 0 6px #ffd70066;white-space:nowrap}
+.unique-filter input{accent-color:#ffd700}
+@media(min-width:801px){.class-filter span{font-size:11px}}
+
+/* Align all equipment filters to the search control's height. */
+.toolbar-row:has(.class-filters)>.search{height:44px;min-height:44px;border:1px solid #55748e;box-shadow:inset 0 0 0 1px #294153}
+.unique-filter{height:44px;min-height:44px;align-self:center}
+.class-filter-group{height:44px;min-height:44px;align-self:center;padding:4px 8px 3px;align-content:center}
+.class-filter-group legend{padding-inline:5px}
+.class-filter span{font-size:12px}
+/* Make search inputs visibly distinct and clearly focused throughout the wiki. */
+.search{border:1px solid #55748e;box-shadow:inset 0 0 0 1px #294153;transition:border-color .15s ease,box-shadow .15s ease}
+.search:hover{border-color:#6d91ad}
+.search:focus-within{border-color:#73d7f5;box-shadow:0 0 0 2px #73d7f533,inset 0 0 0 1px #73d7f5}
+
+/* Drop filters: both control groups share one centered row. */
+.drop-nav{display:flex;justify-content:center;align-items:center;gap:24px;width:100%;padding:3px 0 7px}
+.drop-nav-row{display:flex;flex:0 1 auto;align-items:center;gap:7px;min-height:42px;white-space:nowrap}
+.drop-nav-row>span{width:auto;flex:0 0 auto;color:#b9c9d7;font-size:13px;font-weight:750;letter-spacing:.03em;text-transform:none}
+.drop-tab{min-height:40px;padding:7px 15px;border-color:#466078;background:#142233;color:#d4e0eb;font-size:14px;font-weight:650;transition:background-color .14s ease,border-color .14s ease,color .14s ease,box-shadow .14s ease}
+.drop-tab:hover{border-color:#80e6ff;background:#1b4056;color:#fff}
+.drop-tab.active{border-color:#a4efff;background:linear-gradient(180deg,#23a5c9,#08769a);color:#fff;font-weight:800;box-shadow:inset 0 -3px #a8efff,0 0 12px #28b9df66}
+.drop-data th{top:calc(66px + var(--toolbar-height,108px));z-index:8}
+@media(max-width:800px){
+  .drop-nav{gap:12px;justify-content:center;overflow-x:auto}
+  .drop-nav-row{gap:4px}
+  .drop-nav-row>span{font-size:12px}
+  .drop-tab{min-height:38px;padding:6px 10px;font-size:13px}
+  .drop-data th{top:calc(56px + var(--toolbar-height,108px))}
+}
+@media(max-width:540px){
+  .drop-nav{justify-content:flex-start;gap:10px}
+  .drop-nav-row>span{font-size:11px}
+  .drop-tab{padding-inline:8px;font-size:12px}
+}
+
+/* Use a continuous frame; native fieldset legends notch the top border. */
+.class-filter-group{position:relative;display:flex;flex-wrap:nowrap;align-items:center;align-content:center;height:44px;min-height:44px;padding:0 8px;box-sizing:border-box}
+.class-filter-group-title{position:absolute;top:-7px;left:8px;padding:0 4px;background:inherit;color:#c5d4df;font-size:10px;line-height:12px;white-space:nowrap}
