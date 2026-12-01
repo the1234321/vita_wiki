@@ -4,6 +4,7 @@
     {
       "id"        : "HU",
       "name"      : {"en": "Hunter", "cn": "战士"},
+      "hint"      : {"cn": "在医院 NPC 处学习"},
       "categories": [
         {
           "id"               : "hu-class-skills",
@@ -59,6 +60,26 @@
               "id"         : "guard-safety",
               "name"       : {"en": "Guard Safety", "cn": "防御保障"},
               "description": { "cn": ["防御时获得1/2/3秒无敌"] }
+            },
+                        {
+              "id"         : "scarpe-nullifier",
+              "name"       : {"en": "Scarpe Nullifier", "cn": "擦伤无效"},
+              "description": { "cn": ["完全无视低于你最大HP 5% 的微小伤害。"] }
+            },
+                        {
+              "id"         : "crowd-onslaught",
+              "name"       : {"en": "Crowd Onslaught", "cn": "群战突袭"},
+              "description": { "cn": ["击败一名敌人后，你将在5/8/10秒内进入无敌状态。"] }
+            },
+                        {
+              "id"         : "crowd-destroyer",
+              "name"       : {"en": "Crowd Destroyer", "cn": "群战毁灭者"},
+              "description": { "cn": ["使用近战武器击败敌人时，敌人会发生爆炸，对周围所有目标造成伤害。"] }
+            },
+                        {
+              "id"         : "evade-cancellation",
+              "name"       : {"en": "Evade Cancellation", "cn": "闪避取消"},
+              "description": { "cn": [" 在战吼持续期间，你不会再因触发闪避而停顿，且原本会被闪避的攻击所造成的伤害会降低。"] }
             }
           ]
         }
@@ -67,6 +88,7 @@
     {
       "id"        : "RA",
       "name"      : {"en": "Ranger", "cn": "枪手"},
+      "hint"      : {"cn": "在医院 NPC 处学习"},
       "categories": [
         {
           "id"               : "ra-class-skills",
@@ -122,6 +144,7 @@
     {
       "id"        : "FO",
       "name"      : {"en": "Force", "cn": "法师"},
+      "hint"      : {"cn": "在医院 NPC 处学习"},
       "categories": [
         {
           "id"               : "fo-class-skills",
@@ -211,6 +234,7 @@
   "fragmentShop"    : {
     "id"        : "SHOP",
     "name"      : {"en": "Shard Shop", "cn": "碎片商店"},
+    "hint"      : {"cn": "在 EP2-Shop 的 The Shard Collector 处学习"},
     "categories": [
       {
         "id"   : "Mag-triggers",
@@ -443,6 +467,7 @@
   "casino": {
     "id": "CASINO",
     "name": { "en": "Casino", "cn": "赌场" },
+    "hint": { "cn": "在大厅换线路到 16 线" },
     "categories": [
       {
         "id": "coin-exchange",
@@ -479,7 +504,7 @@
           { "id": "wand-charge", "name": { "en": "Wand [Charge] Hit 30%", "cn": "魔杖【销金】命中 30%" }, "price": 35, "description": { "cn": [] } },
           { "id": "rod-charge", "name": { "en": "Rod [Charge] Hit 30%", "cn": "长杖【销金】命中 30%" }, "price": 50, "description": { "cn": [] } },
           { "id": "twin-gladius-charge", "name": { "en": "Twin Gladius [Charge] Hit 5-50%", "cn": "双决斗光剑【销金】命中 5-50%" }, "price": 300, "description": { "cn": [] } },
-          { "id": "meseton-flute", "name": { "en": "Meseton Flute", "cn": "梅塞顿笛" }, "price": 200, "availability": { "en": "Weekly", "cn": "每周限购" }, "description": { "cn": [] } },
+          { "id": "meseton-flute", "name": { "en": "Meseton Flute", "cn": "梅塞顿笛" }, "price": 200, "availability": { "en": "Weekly", "cn": "每周限购" }, "description": { "cn": ["在野外图召唤美塞顿怪，建议四人拉满buff开图"] } },
           { "id": "engagement-ring", "name": { "en": "Engagement Ring", "cn": "求婚戒指" }, "price": 100, "description": { "cn": [] } }
         ]
       }

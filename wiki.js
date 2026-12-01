@@ -11,7 +11,8 @@
   const detailCache = new Map(), itemMap = new Map(), enemyMap = new Map(), itemNameMap = new Map(), enemyNameMap = new Map();
   const legendaryIds = new Set(['00070E','000D09','000D0B','001D00','001E00','002002','003300','003601','008B05','00C001','010160','010162','010227','0102A9','030E01','03100B']);
   const syntheticUniqueIds = new Set(['00DD0A','008B05','002002','006E02','006E03','00B102','00B101','00DD0B','00070E','002602','002601','000D07','000D09','000D04','000D08','000D06']);
-  const state = { view: 'drops', query: '', filters: { ep: '1', diff: '3', unique: 'all', classes: [] }, skillClass: 'HU', skillCategory: '', skillItem: '' };
+  const state = { view: 'drops', query: '', filters: { ep: '1', diff: '3', unique: 'all', classes: [] }, skillClass: 'HU', skillCategory: '' };
+  const skillTooltipEntries = new Map();
   const equipmentClasses=[
     {group:'human-men',name:'人类男',tone:'hunter',jobs:[['HUmar','废柴','人类男战士'],['RAmar','军哥','人类男枪手'],['FOmar','农夫','人类男法师'],['FOnewm','猴子','新人类男法师']]},
     {group:'human-women',name:'人类女',tone:'ranger',jobs:[['HUnewearl','花瓶','新人类女战士'],['RAmarl','军嫂','人类女枪手'],['FOmarl','人妻','人类女法师'],['FOnewearl','萝莉','新人类女法师']]},
@@ -205,14 +206,14 @@
     render();
   }
   function configureNav() {
-    const titles={drops:t('dropTitle','Drop Table'),items:t('itemTitle','Equipment Database'),stats:language==='cn'?'能力计算':'Stat Calculator',skills:language==='cn'?'技能&商店':'Skills & Shops'};
+    const titles={drops:t('dropTitle','Drop Table'),items:t('itemTitle','Equipment Database'),stats:language==='cn'?'转生计算':'Stat Calculator',skills:language==='cn'?'技能&商店':'Skills & Shops'};
     const subtitles={drops:t('dropSubtitle','Search drops by episode, difficulty, and monster.'),items:t('itemSubtitle','Browse equipment by category, type, and name.'),stats:language==='cn'?'配置职业、转生、技能树、能力药与 MAG，实时查看属性和上限。':'Configure class, rebirth, talents, materials, and MAG to compare stats with caps.',skills:language==='cn'?'按职业、分类和技能查看中英文说明与碎片费用。':'Browse skill descriptions and shard costs by class and category.'};
     $('#title').textContent=titles[state.view];
     $('#subtitle').textContent=subtitles[state.view];
     document.querySelectorAll('[data-route]').forEach(a => a.classList.toggle('active', a.dataset.route === state.view));
     document.querySelector('[data-route="drops"]').innerHTML = `${t('dropTitle','Drop Table')} <small>DROP TABLE</small>`;
     document.querySelector('[data-route="items"]').innerHTML = `${t('itemNav','Equipment')} <small>ITEM DATABASE</small>`;
-    document.querySelector('[data-route="stats"]').innerHTML = `${language==='cn'?'能力计算':'Stats'} <small>STAT CALCULATOR</small>`;
+    document.querySelector('[data-route="stats"]').innerHTML = `${language==='cn'?'转生计算':'Stats'} <small>STAT CALCULATOR</small>`;
     document.querySelector('[data-route="skills"]').innerHTML = `${language==='cn'?'技能&商店':'Skills & Shops'} <small>SKILLS &amp; SHOPS</small>`;
     document.querySelector('[data-route="stats"]').hidden=false;
     document.querySelector('[data-route="skills"]').hidden=language!=='cn';
@@ -671,20 +672,11 @@
     let selectedCategory=categories.find(entry=>entry.id===state.skillCategory)||categories[0];
     state.skillCategory=selectedCategory?.id||'';
     const skills=selectedCategory&&Array.isArray(selectedCategory.items)?selectedCategory.items:[];
-    let selectedSkill=skills.find(entry=>entry.id===state.skillItem)||skills[0];
-    state.skillItem=selectedSkill?.id||'';
-    const classTabs=sections.map(entry=>{const label=bilingual(entry.name);return `<button type="button" class="skill-class-tab ${entry.id===selectedClass.id?'active':''}" data-skill-class="${esc(entry.id)}"><strong>${esc(entry.id==='SHOP'?'✦':entry.id==='CASINO'?'♠':entry.id)}</strong><span>${esc(label.label)}${label.en&&label.cn?`<small class="skill-alt ${language==='cn'?'skill-english':'skill-chinese'}">${esc(language==='cn'?label.en:label.cn)}</small>`:''}</span></button>`;}).join('');
+    skillTooltipEntries.clear();
+    const classTabs=sections.map(entry=>{const label=bilingual(entry.name),hint=typeof entry.hint==='string'?entry.hint:entry.hint?.[language]||entry.hint?.cn||'';return `<button type="button" class="skill-class-tab ${entry.id===selectedClass.id?'active':''}" data-skill-class="${esc(entry.id)}"${hint?` data-skill-hint="${esc(hint)}"`:''}><strong>${esc(entry.id==='SHOP'?'✦':entry.id==='CASINO'?'♠':entry.id)}</strong><span>${esc(label.label)}${label.en&&label.cn?`<small class="skill-alt ${language==='cn'?'skill-english':'skill-chinese'}">${esc(language==='cn'?label.en:label.cn)}</small>`:''}</span></button>`;}).join('');
     const categoryRows=categories.map(entry=>{const label=bilingual(entry.name);return `<button type="button" class="skill-category ${entry.id===selectedCategory?.id?'active':''}" data-skill-category="${esc(entry.id)}"><span>${esc(label.label||entry.id)}</span>${label.en&&label.cn?`<small class="skill-alt ${language==='cn'?'skill-english':'skill-chinese'}">${esc(language==='cn'?label.en:label.cn)}</small>`:''}</button>`;}).join('');
-    const skillRows=skills.map(entry=>{const label=bilingual(entry.name),availability=bilingual(entry.availability||entry.status).label,price=entry.price!=null?String(entry.price):'',right=[availability,price].filter(Boolean).join(' · ');return `<button type="button" class="skill-entry ${entry.id===selectedSkill?.id?'active':''}" data-skill-item="${esc(entry.id)}"><span>${esc(label.label||entry.id)}</span>${label.en&&label.cn?`<small class="skill-alt ${language==='cn'?'skill-english':'skill-chinese'}">${esc(language==='cn'?label.en:label.cn)}</small>`:''}${right?`<span class="skill-entry-cost">${esc(right)}</span>`:''}</button>`;}).join('');
-    let detailHtml=`<div class="skill-detail-empty">${language==='cn'?'选择一项技能以查看说明。':'Select a skill to view its description.'}</div>`;
-    if(selectedSkill){
-      const name=bilingual(selectedSkill.name),description=selectedSkill.description||{};
-      const chineseLines=Array.isArray(description.cn)?description.cn.filter(line=>String(line).trim()):description.cn?[description.cn]:[];
-      const descriptionHtml=`<section class="skill-detail-block"><h3>${language==='cn'?'技能说明':'Description'}</h3>${chineseLines.map(line=>`<p class="skill-cn">${esc(line)}</p>`).join('')}</section>`;
-      const itemAvailability=bilingual(selectedSkill.availability||selectedSkill.status).label;
-      detailHtml=`<div class="skill-detail-head"><div class="skill-kicker">${esc(bilingual(selectedClass.name).label||selectedClass.id)} · ${esc(bilingual(selectedCategory?.name).label||'')}</div><h2>${esc(name.label||selectedSkill.id)}</h2>${name.en&&name.cn?`<div class="skill-secondary ${language==='cn'?'skill-english':'skill-chinese'}"><span>${language==='cn'?'EN':'中文'}</span>${esc(language==='cn'?name.en:name.cn)}</div>`:''}</div>${selectedSkill.price!=null||itemAvailability?`<div class="skill-cost"><span>${language==='cn'?'价格 / 状态':'Price / Status'}</span><strong>${esc([itemAvailability,selectedSkill.price!=null?selectedSkill.price:null].filter(value=>value!==null&&value!=='').join(' · '))}</strong></div>`:''}${descriptionHtml}`;
-    }
-    el.innerHTML=`<section class="skill-tree"><div class="skill-class-tabs">${classTabs}</div><div class="skill-columns"><aside class="skill-panel skill-category-panel"><header><strong>${language==='cn'?'分类':'Categories'}</strong><span>${esc(bilingual(selectedClass.name).label||selectedClass.id)}</span></header><div class="skill-list">${categoryRows||`<div class="skill-empty">${language==='cn'?'此栏目尚无分类。':'No categories in this section yet.'}</div>`}</div></aside><section class="skill-panel skill-items-panel"><header><strong>${esc(bilingual(selectedCategory?.name).label|| (language==='cn'?'技能项目':'Items'))}</strong><span>${skills.length}</span></header><div class="skill-list">${skillRows||`<div class="skill-empty">${language==='cn'?'此分类暂无项目。':'No entries in this category yet.'}</div>`}</div></section><article class="skill-panel skill-detail-panel"><header><strong>${language==='cn'?'详细内容':'Details'}</strong><span>${esc(selectedSkill?.id||'')}</span></header><div class="skill-detail-content">${detailHtml}</div></article></div></section>`;
+    const skillRows=skills.map(entry=>{const label=bilingual(entry.name),availability=bilingual(entry.availability||entry.status).label,price=entry.price!=null?String(entry.price):'',right=[availability,price].filter(Boolean).join(' · '),key=`${selectedClass.id}|${selectedCategory?.id||''}|${entry.id}`;skillTooltipEntries.set(key,{entry,selectedClass,selectedCategory});return `<button type="button" class="skill-entry" data-skill-tooltip="${esc(key)}"><span>${esc(label.label||entry.id)}</span>${label.en&&label.cn?`<small class="skill-alt ${language==='cn'?'skill-english':'skill-chinese'}">${esc(language==='cn'?label.en:label.cn)}</small>`:''}${right?`<span class="skill-entry-cost">${esc(right)}</span>`:''}</button>`;}).join('');
+    el.innerHTML=`<section class="skill-tree"><div class="skill-class-tabs">${classTabs}</div><div class="skill-columns"><aside class="skill-panel skill-category-panel"><header><strong>${language==='cn'?'分类':'Categories'}</strong><span>${esc(bilingual(selectedClass.name).label||selectedClass.id)}</span></header><div class="skill-list">${categoryRows||`<div class="skill-empty">${language==='cn'?'此栏目尚无分类。':'No categories in this section yet.'}</div>`}</div></aside><section class="skill-panel skill-items-panel"><header><strong>${esc(bilingual(selectedCategory?.name).label|| (language==='cn'?'技能项目':'Items'))}</strong><span>${skills.length}</span></header><div class="skill-list">${skillRows||`<div class="skill-empty">${language==='cn'?'此分类暂无项目。':'No entries in this category yet.'}</div>`}</div></section></div></section>`;
   }
   function render() { if(!index)return; hideTooltip();configureNav();if(state.view==='skills'){renderSkillTree();return;}if(state.view==='stats'){window.StatsPage?.render(el,language);return;}filtersUI();state.view==='drops'?renderDrops():renderItems(); }
   function openItemCategory(id) {
@@ -710,6 +702,18 @@
     renderItemTip(id);
     if(!detailCache.has(id))loadDetail(id).then(()=>{if(tip.style.display==='block'&&tip.dataset.current===id)renderItemTip(id);});
   }
+  function showSkillTip(key,x,y){
+    const record=skillTooltipEntries.get(key);if(!record)return;
+    const {entry,selectedClass,selectedCategory}=record,name=bilingual(entry.name),description=entry.description||{};
+    const lines=Array.isArray(description.cn)?description.cn.filter(line=>String(line).trim()):description.cn?[description.cn]:[];
+    const availability=bilingual(entry.availability||entry.status).label,price=entry.price!=null?String(entry.price):'',details=[availability,price].filter(Boolean).join(' · ');
+    tip.innerHTML=`<section class="skill-tip"><div class="skill-tip-kicker">${esc(bilingual(selectedClass.name).label||selectedClass.id)} · ${esc(bilingual(selectedCategory?.name).label||'')}</div><h2>${esc(name.label||entry.id)}</h2>${name.en&&name.cn?`<div class="skill-tip-alt"><span>${language==='cn'?'EN':'中文'}</span>${esc(language==='cn'?name.en:name.cn)}</div>`:''}${details?`<div class="skill-tip-cost">${esc(details)}</div>`:''}${lines.length?`<div class="skill-tip-description"><strong>${language==='cn'?'技能说明':'Description'}</strong>${lines.map(line=>`<p>${esc(line)}</p>`).join('')}</div>`:''}</section>`;
+    tip.dataset.current=`skill:${key}`;tip.classList.add('tooltip--skill');tip.style.display='block';tip.setAttribute('aria-hidden','false');positionTip(x,y);
+  }
+  function showSkillHint(text,x,y){
+    tip.innerHTML=`<div class="skill-hint-tooltip">${esc(text)}</div>`;
+    tip.dataset.current='skill-hint';tip.classList.add('tooltip--skill');tip.style.display='block';tip.setAttribute('aria-hidden','false');positionTip(x,y);
+  }
   function positionTip(x,y){
     const rect=tip.getBoundingClientRect();
     const left=x+rect.width+18>innerWidth?x-rect.width-16:x+16;
@@ -718,7 +722,7 @@
     tip.style.left=`${Math.max(8,Math.min(innerWidth-rect.width-8,left))}px`;
     tip.style.top=`${Math.max(8,Math.min(innerHeight-rect.height-8,preferredTop))}px`;
   }
-  function hideTooltip(){tip.dataset.current='';tip.classList.remove('tooltip--enemy');tip.style.display='none';tip.setAttribute('aria-hidden','true');tip.replaceChildren();}
+  function hideTooltip(){tip.dataset.current='';tip.classList.remove('tooltip--enemy','tooltip--skill');tip.style.display='none';tip.setAttribute('aria-hidden','true');tip.replaceChildren();}
   function showUniqueTip(id,index,x,y){
     const item=itemMap.get(id),detail=detailCache.get(id),entry=uniqueList(item,detail)[index];
     if(!entry)return;
@@ -745,6 +749,8 @@
   }
   let bestiaryHeaders=[];
   function showTooltip(target,x,y){
+    if(target.dataset.skillHint){showSkillHint(target.dataset.skillHint,x,y);return;}
+    if(target.dataset.skillTooltip){showSkillTip(target.dataset.skillTooltip,x,y);return;}
     if(target.dataset.itemId){showItemTip(target.dataset.itemId.toUpperCase());}
     else if(target.dataset.uniqueId){showUniqueTip(target.dataset.uniqueId.toUpperCase(),Number(target.dataset.uniqueIndex||0),x,y);}
     else if(target.dataset.enemyId){
@@ -813,10 +819,9 @@
     else render();
   });
   document.addEventListener('click',event=>{
-    const skillClass=event.target.closest('[data-skill-class]'),skillCategory=event.target.closest('[data-skill-category]'),skillItem=event.target.closest('[data-skill-item]');
-    if(skillClass){state.skillClass=skillClass.dataset.skillClass;state.skillCategory='';state.skillItem='';render();return;}
-    if(skillCategory){state.skillCategory=skillCategory.dataset.skillCategory;state.skillItem='';render();return;}
-    if(skillItem){state.skillItem=skillItem.dataset.skillItem;render();return;}
+    const skillClass=event.target.closest('[data-skill-class]'),skillCategory=event.target.closest('[data-skill-category]');
+    if(skillClass){state.skillClass=skillClass.dataset.skillClass;state.skillCategory='';render();return;}
+    if(skillCategory){state.skillCategory=skillCategory.dataset.skillCategory;render();return;}
     const ep=event.target.closest('[data-drop-ep]'),diff=event.target.closest('[data-drop-diff]');
     if(ep){state.filters.ep=ep.dataset.dropEp;render();return;}
     if(diff){state.filters.diff=diff.dataset.dropDiff;render();return;}
@@ -827,9 +832,11 @@
       hideTooltip();location.hash=`items?id=${encodeURIComponent(item.dataset.itemId.toUpperCase())}`;return;
     }
   });
-  document.addEventListener('mouseover',event=>{const target=event.target.closest('[data-item-id],[data-unique-id],[data-enemy-id]');if(!target||target.contains(event.relatedTarget))return;showTooltip(target,event.clientX,event.clientY);});
+  document.addEventListener('mouseover',event=>{const target=event.target.closest('[data-item-id],[data-unique-id],[data-enemy-id],[data-skill-tooltip],[data-skill-hint]');if(!target||target.contains(event.relatedTarget))return;showTooltip(target,event.clientX,event.clientY);});
   document.addEventListener('mousemove',event=>{if(tip.style.display==='block')positionTip(event.clientX,event.clientY);});
-  document.addEventListener('mouseout',event=>{const target=event.target.closest('[data-item-id],[data-unique-id],[data-enemy-id]');if(target&&!target.contains(event.relatedTarget))hideTooltip();});
+  document.addEventListener('mouseout',event=>{const target=event.target.closest('[data-item-id],[data-unique-id],[data-enemy-id],[data-skill-tooltip],[data-skill-hint]');if(target&&!target.contains(event.relatedTarget))hideTooltip();});
+  document.addEventListener('focusin',event=>{const target=event.target.closest('[data-skill-tooltip],[data-skill-hint]');if(target){const rect=target.getBoundingClientRect();showTooltip(target,rect.right,rect.top+rect.height/2);}});
+  document.addEventListener('focusout',event=>{if(event.target.closest('[data-skill-tooltip],[data-skill-hint]'))hideTooltip();});
   window.addEventListener('hashchange',setRoute);
   const toolbar=$('.toolbar');
   const updateToolbarHeight=()=>document.documentElement.style.setProperty('--toolbar-height',`${Math.ceil(toolbar.getBoundingClientRect().height)}px`);
