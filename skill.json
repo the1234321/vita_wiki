@@ -61,25 +61,27 @@
               "name"       : {"en": "Guard Safety", "cn": "防御保障"},
               "description": { "cn": ["防御时获得1/2/3秒无敌"] }
             },
-                        {
+            {
               "id"         : "scarpe-nullifier",
               "name"       : {"en": "Scarpe Nullifier", "cn": "擦伤无效"},
               "description": { "cn": ["完全无视低于你最大HP 5% 的微小伤害。"] }
             },
-                        {
+            {
               "id"         : "crowd-onslaught",
               "name"       : {"en": "Crowd Onslaught", "cn": "群战突袭"},
               "description": { "cn": ["击败一名敌人后，你将在5/8/10秒内进入无敌状态。"] }
             },
-                        {
+            {
               "id"         : "crowd-destroyer",
               "name"       : {"en": "Crowd Destroyer", "cn": "群战毁灭者"},
               "description": { "cn": ["使用近战武器击败敌人时，敌人会发生爆炸，对周围所有目标造成伤害。"] }
             },
-                        {
+            {
               "id"         : "evade-cancellation",
               "name"       : {"en": "Evade Cancellation", "cn": "闪避取消"},
-              "description": { "cn": [" 在战吼持续期间，你不会再因触发闪避而停顿，且原本会被闪避的攻击所造成的伤害会降低。"] }
+              "description": {
+                "cn": [" 在战吼持续期间，你不会再因触发闪避而停顿，且原本会被闪避的攻击所造成的伤害会降低。"]
+              }
             }
           ]
         }
@@ -346,60 +348,65 @@
             "id"         : "stealth-kit",
             "name"       : {"en": "Stealth Kit", "cn": "隐身套件"},
             "price"      : 50,
-            "description": {"cn": ["可让50+级第三进化的MAG隐身，使用后保留所有属性","该套件可重复使用"]}
+            "description": { "cn": ["可让50+级第三进化的MAG隐身，使用后保留所有属性", "该套件可重复使用"] }
           },
           { "id": "mag-kit", "name": {"en": "Mag Kit", "cn": "玛古套件"}, "price": 30, "description": {"cn": []} },
           {
             "id"         : "tapas-kit",
             "name"       : {"en": "Tapas Kit", "cn": "塔帕斯套件"},
             "price"      : 30,
-            "description": {"cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"]}
+            "description": { "cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"] }
           },
           {
             "id"         : "namuci-kit",
             "name"       : {"en": "Namuci Kit", "cn": "那牟西套件"},
             "price"      : 30,
-            "description": {"cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"]}
+            "description": { "cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"] }
           },
           {
             "id"         : "durga-kit",
             "name"       : {"en": "Durga Kit", "cn": "杜尔迦套件"},
             "price"      : 30,
-            "description": {"cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"]}
+            "description": { "cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"] }
           },
           {
             "id"         : "garuda-kit",
             "name"       : {"en": "Garuda Kit", "cn": "迦娄罗套件"},
             "price"      : 30,
-            "description": {"cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"]}
+            "description": { "cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"] }
           },
           {
             "id"         : "marica-kit",
             "name"       : {"en": "Marica Kit", "cn": "摩利支天套件"},
             "price"      : 30,
-            "description": {"cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"]}
+            "description": { "cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"] }
           },
           { "id": "kama-kit", "name": {"en": "Kama Kit", "cn": "迦摩套件"}, "price": 30, "description": {"cn": []} },
           {
             "id"         : "kabanda-kit",
             "name"       : {"en": "Kabanda Kit", "cn": "迦般达套件"},
             "price"      : 30,
-            "description": {"cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"]}
+            "description": { "cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"] }
           },
           { "id": "soma-kit", "name": {"en": "Soma Kit", "cn": "苏摩套件"}, "price": 30, "description": {"cn": []} },
           {
             "id"         : "ushasu-kit",
             "name"       : {"en": "Ushasu Kit", "cn": "乌莎斯套件"},
             "price"      : 30,
-            "description": {"cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"]}
+            "description": { "cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"] }
           },
           {
             "id"         : "varaha-kit",
             "name"       : {"en": "Varaha Kit", "cn": "伐罗珂套件"},
             "price"      : 30,
-            "description": {"cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"]}
+            "description": { "cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"] }
           },
-          { "id": "yaksa-kit", "name": {"en": "Yaksa Kit", "cn": "夜叉套件"}, "price": 30, "description": {"cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"]} }
+          {
+            "id"         : "yaksa-kit",
+            "name"       : {"en": "Yaksa Kit", "cn": "夜叉套件"},
+            "price"      : 30,
+            "description": { "cn": ["可让50+级第三进化MAG进化为本形态外观，保留所有属性"] }
+          }
         ]
       },
       {
@@ -410,25 +417,25 @@
             "id"         : "feed-device-def",
             "name"       : {"en": "Mag Feed Device: DEF +5", "cn": "玛古喂食装置：防御 +5"},
             "price"      : 5,
-            "description": {"cn": ["得到对应MAG喂养装置"]}
+            "description": { "cn": ["得到对应MAG喂养装置"] }
           },
           {
             "id"         : "feed-device-pow",
             "name"       : {"en": "Mag Feed Device: POW +5", "cn": "玛古喂食装置：力量 +5"},
             "price"      : 5,
-            "description": {"cn": ["得到对应MAG喂养装置"]}
+            "description": { "cn": ["得到对应MAG喂养装置"] }
           },
           {
             "id"         : "feed-device-dex",
             "name"       : {"en": "Mag Feed Device: DEX +5", "cn": "玛古喂食装置：敏捷 +5"},
             "price"      : 5,
-            "description": {"cn": ["得到对应MAG喂养装置"]}
+            "description": { "cn": ["得到对应MAG喂养装置"] }
           },
           {
             "id"         : "feed-device-mnd",
             "name"       : {"en": "Mag Feed Device: MND +5", "cn": "玛古喂食装置：精神 +5"},
             "price"      : 5,
-            "description": {"cn": ["得到对应MAG喂养装置"]}
+            "description": { "cn": ["得到对应MAG喂养装置"] }
           }
         ]
       },
@@ -440,72 +447,219 @@
             "id"         : "trigger-reset-boss",
             "name"       : {"en": "Mag Trigger: RESET-BOSS", "cn": "玛古触发器：重置首领战效果"},
             "price"      : 1,
-            "description": {"cn": ["需要100+级MAG，首领战效果改为原版效果"]}
+            "description": { "cn": ["需要100+级MAG，首领战效果改为原版效果"] }
           },
           {
             "id"         : "trigger-reset-hp",
             "name"       : {"en": "Mag Trigger: RESET-HP", "cn": "玛古触发器：重置低HP效果"},
             "price"      : 1,
-            "description": {"cn": ["需要100+级MAG，低HP效果改为原版效果"]}
+            "description": { "cn": ["需要100+级MAG，低HP效果改为原版效果"] }
           },
           {
             "id"         : "trigger-reset-pb",
             "name"       : {"en": "Mag Trigger: RESET-PB", "cn": "玛古触发器：重置光子爆发槽满时效果"},
             "price"      : 1,
-            "description": {"cn": ["需要100+级MAG，光子爆发槽满时效果改为原版效果"]}
+            "description": { "cn": ["需要100+级MAG，光子爆发槽满时效果改为原版效果"] }
           },
           {
             "id"         : "mag-initialize",
             "name"       : {"en": "Mag Initialize", "cn": "玛古初始化器"},
             "price"      : 10,
-            "description": {"cn": ["重置任意MAG的四属性数值为0，其他属性不变"]}
+            "description": { "cn": ["重置任意MAG的四属性数值为0，其他属性不变"] }
           }
         ]
       }
     ]
   },
-  "casino": {
-    "id": "CASINO",
-    "name": { "en": "Casino", "cn": "赌场" },
-    "hint": { "cn": "在大厅换线路到 16 线" },
+  "casino"          : {
+    "id"        : "CASINO",
+    "name"      : {"en": "Casino", "cn": "赌场"},
+    "hint"      : {"cn": "在大厅换线路到 16 线"},
     "categories": [
       {
-        "id": "coin-exchange",
-        "name": { "en": "Coin Exchange", "cn": "赌币兑换" },
+        "id"   : "coin-exchange",
+        "name" : {"en": "Coin Exchange", "cn": "赌币兑换"},
         "items": [
-          { "id": "daily-coins", "name": { "en": "Daily Coins", "cn": "每日赌币" }, "status": { "en": "Ready", "cn": "可领取" }, "description": { "cn": ["每天可领取一次"] } },
-          { "id": "photon-shards-daily", "name": { "en": "Photon Shards", "cn": "光子碎片" }, "status": { "en": "0/50 today", "cn": "今日 0/50" }, "description": { "cn": ["消耗1光子碎片，购买5赌币","每天限50次"] } },
-          { "id": "exchange-meseta", "name": { "en": "Exchange Meseta", "cn": "兑换梅塞塔" }, "status": { "en": "500 left this week", "cn": "本周剩余 500" }, "description": { "cn": ["消耗美赛塔购买赌币,每周限500次"] } }
+          {
+            "id"         : "daily-coins",
+            "name"       : {"en": "Daily Coins", "cn": "每日赌币"},
+            "status"     : {"en": "Ready", "cn": "可领取"},
+            "description": { "cn": ["每天可领取一次"] }
+          },
+          {
+            "id"         : "photon-shards-daily",
+            "name"       : {"en": "Photon Shards", "cn": "光子碎片"},
+            "status"     : {"en": "0/50 today", "cn": "今日 0/50"},
+            "description": { "cn": ["消耗1光子碎片，购买5赌币", "每天限50次"] }
+          },
+          {
+            "id"         : "exchange-meseta",
+            "name"       : {"en": "Exchange Meseta", "cn": "兑换梅塞塔"},
+            "status"     : {"en": "500 left this week", "cn": "本周剩余 500"},
+            "description": { "cn": ["消耗美赛塔购买赌币,每周限500次"] }
+          }
         ]
       },
       {
-        "id": "coin-purchase",
-        "name": { "en": "Coin Purchase", "cn": "赌币购买" },
+        "id"   : "coin-purchase",
+        "name" : {"en": "Coin Purchase", "cn": "赌币购买"},
         "items": [
-          { "id": "yasminkov-9000m-charge", "name": { "en": "Yasminkov 9000M [Charge] Hit 5-50%", "cn": "雅斯米诺科夫9000M【销金】命中 5-50%" }, "price": 300, "description": { "cn": [] } },
-          { "id": "gunluster-charge", "name": { "en": "Gunluster [Charge] Hit 30%", "cn": "枪光刃【销金】命中 30%" }, "price": 150, "description": { "cn": [] } },
-          { "id": "vulcan-charge", "name": { "en": "Vulcan [Charge] Hit 30%", "cn": "音速机枪【销金】命中 30%" }, "price": 75, "description": { "cn": [] } },
-          { "id": "arms-charge", "name": { "en": "Arms [Charge] Hit 30%", "cn": "军用散弹枪【销金】命中 30%" }, "price": 75, "description": { "cn": [] } },
-          { "id": "calibur-charge", "name": { "en": "Calibur [Charge] Hit 30%", "cn": "勇者大剑【销金】命中 30%" }, "price": 75, "description": { "cn": [] } },
-          { "id": "gungnir-charge", "name": { "en": "Gungnir [Charge] Hit 30%", "cn": "战神长刀【销金】命中 30%" }, "price": 75, "description": { "cn": [] } },
-          { "id": "photon-crystal-x1", "name": { "en": "Photon Crystal ×1", "cn": "光子水晶 PC ×1" }, "price": 10, "availability": { "en": "Daily", "cn": "每日限购" }, "description": { "cn": [] } },
-          { "id": "photon-shard-x5", "name": { "en": "Photon Shard ×5", "cn": "光子碎片 ×5" }, "price": 10, "availability": { "en": "Daily", "cn": "每日限购" }, "description": { "cn": [] } },
-          { "id": "photon-shard-x35", "name": { "en": "Photon Shard ×35", "cn": "光子碎片 ×35" }, "price": 60, "availability": { "en": "Weekly", "cn": "每周限购" }, "description": { "cn": [] } },
-          { "id": "inventory-expansion", "name": { "en": "Inventory Expansion", "cn": "背包扩容 +10" }, "price": 250, "availability": { "en": "Once", "cn": "账号限购一次" }, "description": { "cn": [] } },
-          { "id": "mag-feed-def-x5", "name": { "en": "Mag Feed DEF ×5", "cn": "玛古喂食装置：防御 ×5" }, "price": 10, "description": { "cn": [] } },
-          { "id": "mag-feed-pow-x5", "name": { "en": "Mag Feed POW ×5", "cn": "玛古喂食装置：力量 ×5" }, "price": 10, "description": { "cn": [] } },
-          { "id": "mag-feed-dex-x5", "name": { "en": "Mag Feed DEX ×5", "cn": "玛古喂食装置：敏捷 ×5" }, "price": 10, "description": { "cn": [] } },
-          { "id": "mag-feed-mnd-x5", "name": { "en": "Mag Feed MND ×5", "cn": "玛古喂食装置：精神 ×5" }, "price": 10, "description": { "cn": [] } },
-          { "id": "raygun-charge", "name": { "en": "Raygun [Charge] Hit 30%", "cn": "原子光枪【销金】命中 30%" }, "price": 25, "description": { "cn": [] } },
-          { "id": "gladius-charge", "name": { "en": "Gladius [Charge] Hit 30%", "cn": "决斗光剑【销金】命中 30%" }, "price": 25, "description": { "cn": [] } },
-          { "id": "cane-charge", "name": { "en": "Cane [Charge] Hit 30%", "cn": "手杖【销金】命中 30%" }, "price": 25, "description": { "cn": [] } },
-          { "id": "ripper-charge", "name": { "en": "Ripper [Charge] Hit 30%", "cn": "暗杀匕首【销金】命中 30%" }, "price": 35, "description": { "cn": [] } },
-          { "id": "laser-charge", "name": { "en": "Laser [Charge] Hit 30%", "cn": "脉冲步枪【销金】命中 30%" }, "price": 35, "description": { "cn": [] } },
-          { "id": "wand-charge", "name": { "en": "Wand [Charge] Hit 30%", "cn": "魔杖【销金】命中 30%" }, "price": 35, "description": { "cn": [] } },
-          { "id": "rod-charge", "name": { "en": "Rod [Charge] Hit 30%", "cn": "长杖【销金】命中 30%" }, "price": 50, "description": { "cn": [] } },
-          { "id": "twin-gladius-charge", "name": { "en": "Twin Gladius [Charge] Hit 5-50%", "cn": "双决斗光剑【销金】命中 5-50%" }, "price": 300, "description": { "cn": [] } },
-          { "id": "meseton-flute", "name": { "en": "Meseton Flute", "cn": "梅塞顿笛" }, "price": 200, "availability": { "en": "Weekly", "cn": "每周限购" }, "description": { "cn": ["在野外图召唤美塞顿怪，建议四人拉满buff开图"] } },
-          { "id": "engagement-ring", "name": { "en": "Engagement Ring", "cn": "求婚戒指" }, "price": 100, "description": { "cn": [] } }
+          {
+            "id"         : "yasminkov-9000m-charge",
+            "name"       : {"en": "Yasminkov 9000M [Charge] Hit 5-50%", "cn": "雅斯米诺科夫9000M【销金】命中 5-50%"},
+            "price"      : 300,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "gunluster-charge",
+            "name"       : {"en": "Gunluster [Charge] Hit 30%", "cn": "枪光刃【销金】命中 30%"},
+            "price"      : 150,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "vulcan-charge",
+            "name"       : {"en": "Vulcan [Charge] Hit 30%", "cn": "音速机枪【销金】命中 30%"},
+            "price"      : 75,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "arms-charge",
+            "name"       : {"en": "Arms [Charge] Hit 30%", "cn": "军用散弹枪【销金】命中 30%"},
+            "price"      : 75,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "calibur-charge",
+            "name"       : {"en": "Calibur [Charge] Hit 30%", "cn": "勇者大剑【销金】命中 30%"},
+            "price"      : 75,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "gungnir-charge",
+            "name"       : {"en": "Gungnir [Charge] Hit 30%", "cn": "战神长刀【销金】命中 30%"},
+            "price"      : 75,
+            "description": {"cn": []}
+          },
+          {
+            "id"          : "photon-crystal-x1",
+            "name"        : {"en": "Photon Crystal ×1", "cn": "光子水晶 PC ×1"},
+            "price"       : 10,
+            "availability": {"en": "Daily", "cn": "每日限购"},
+            "description" : {"cn": []}
+          },
+          {
+            "id"          : "photon-shard-x5",
+            "name"        : {"en": "Photon Shard ×5", "cn": "光子碎片 ×5"},
+            "price"       : 10,
+            "availability": {"en": "Daily", "cn": "每日限购"},
+            "description" : {"cn": []}
+          },
+          {
+            "id"          : "photon-shard-x35",
+            "name"        : {"en": "Photon Shard ×35", "cn": "光子碎片 ×35"},
+            "price"       : 60,
+            "availability": {"en": "Weekly", "cn": "每周限购"},
+            "description" : {"cn": []}
+          },
+          {
+            "id"          : "inventory-expansion",
+            "name"        : {"en": "Inventory Expansion", "cn": "背包扩容 +10"},
+            "price"       : 250,
+            "availability": {"en": "Once", "cn": "账号限购一次"},
+            "description" : {"cn": []}
+          },
+          {
+            "id"          : "inventory-expansion-unlimit",
+            "name"        : {"en": "Inventory Expansion", "cn": "背包扩容 +10"},
+            "price"       : 700,
+            "availability": {"en": "", "cn": ""},
+            "description" : { "cn": ["背包扩张，无限购买，最多扩到100"] }
+          },
+          {
+            "id"         : "mag-feed-def-x5",
+            "name"       : {"en": "Mag Feed DEF ×5", "cn": "玛古喂食装置：防御 ×5"},
+            "price"      : 10,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "mag-feed-pow-x5",
+            "name"       : {"en": "Mag Feed POW ×5", "cn": "玛古喂食装置：力量 ×5"},
+            "price"      : 10,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "mag-feed-dex-x5",
+            "name"       : {"en": "Mag Feed DEX ×5", "cn": "玛古喂食装置：敏捷 ×5"},
+            "price"      : 10,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "mag-feed-mnd-x5",
+            "name"       : {"en": "Mag Feed MND ×5", "cn": "玛古喂食装置：精神 ×5"},
+            "price"      : 10,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "raygun-charge",
+            "name"       : {"en": "Raygun [Charge] Hit 30%", "cn": "原子光枪【销金】命中 30%"},
+            "price"      : 25,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "gladius-charge",
+            "name"       : {"en": "Gladius [Charge] Hit 30%", "cn": "决斗光剑【销金】命中 30%"},
+            "price"      : 25,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "cane-charge",
+            "name"       : {"en": "Cane [Charge] Hit 30%", "cn": "手杖【销金】命中 30%"},
+            "price"      : 25,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "ripper-charge",
+            "name"       : {"en": "Ripper [Charge] Hit 30%", "cn": "暗杀匕首【销金】命中 30%"},
+            "price"      : 35,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "laser-charge",
+            "name"       : {"en": "Laser [Charge] Hit 30%", "cn": "脉冲步枪【销金】命中 30%"},
+            "price"      : 35,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "wand-charge",
+            "name"       : {"en": "Wand [Charge] Hit 30%", "cn": "魔杖【销金】命中 30%"},
+            "price"      : 35,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "rod-charge",
+            "name"       : {"en": "Rod [Charge] Hit 30%", "cn": "长杖【销金】命中 30%"},
+            "price"      : 50,
+            "description": {"cn": []}
+          },
+          {
+            "id"         : "twin-gladius-charge",
+            "name"       : {"en": "Twin Gladius [Charge] Hit 5-50%", "cn": "双决斗光剑【销金】命中 5-50%"},
+            "price"      : 300,
+            "description": {"cn": []}
+          },
+          {
+            "id"          : "meseton-flute",
+            "name"        : {"en": "Meseton Flute", "cn": "梅塞顿笛"},
+            "price"       : 200,
+            "availability": {"en": "Weekly", "cn": "每周限购"},
+            "description" : { "cn": ["在野外图召唤美塞顿怪，建议四人拉满buff开图"] }
+          },
+          {
+            "id"         : "engagement-ring",
+            "name"       : {"en": "Engagement Ring", "cn": "求婚戒指"},
+            "price"      : 100,
+            "description": {"cn": []}
+          }
         ]
       }
     ]
