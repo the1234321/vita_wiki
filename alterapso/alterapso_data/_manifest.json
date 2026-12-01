@@ -1,9 +1,11 @@
 {
  "site": "https://alterapso.com",
- "fetched_at": "2026-12-01T08:57:27+00:00",
+ "fetched_at": "2026-12-01T22:53:01+00:00",
  "glossary_version": "c066f850593f",
  "items": 1235,
- "changed": [],
+ "changed": [
+  "glossary-data/gacha.json"
+ ],
  "images": null,
  "files": [
   {
@@ -117,8 +119,8 @@
   {
    "path": "glossary-data/gacha.json",
    "url": "https://alterapso.com/glossary-data/gacha.json",
-   "bytes": 121549,
-   "sha256": "97c1d7639d86ef3e0dce93da3238e10967063cb33d6691edc8cf1bf2da1751c9"
+   "bytes": 121612,
+   "sha256": "d584e23af67d7e5b64720d62e7def93525c339f56fc4496eaef1f90f78695c03"
   },
   {
    "path": "news.json",
