@@ -205,19 +205,21 @@
     render();
   }
   function configureNav() {
-    const titles={drops:t('dropTitle','Drop Table'),items:t('itemTitle','Equipment Database'),skills:language==='cn'?'技能&商店':'Skills & Shops'};
-    const subtitles={drops:t('dropSubtitle','Search drops by episode, difficulty, and monster.'),items:t('itemSubtitle','Browse equipment by category, type, and name.'),skills:language==='cn'?'按职业、分类和技能查看中英文说明与碎片费用。':'Browse skill descriptions and shard costs by class and category.'};
+    const titles={drops:t('dropTitle','Drop Table'),items:t('itemTitle','Equipment Database'),stats:language==='cn'?'能力计算':'Stat Calculator',skills:language==='cn'?'技能&商店':'Skills & Shops'};
+    const subtitles={drops:t('dropSubtitle','Search drops by episode, difficulty, and monster.'),items:t('itemSubtitle','Browse equipment by category, type, and name.'),stats:language==='cn'?'配置职业、转生、技能树、能力药与 MAG，实时查看属性和上限。':'Configure class, rebirth, talents, materials, and MAG to compare stats with caps.',skills:language==='cn'?'按职业、分类和技能查看中英文说明与碎片费用。':'Browse skill descriptions and shard costs by class and category.'};
     $('#title').textContent=titles[state.view];
     $('#subtitle').textContent=subtitles[state.view];
     document.querySelectorAll('[data-route]').forEach(a => a.classList.toggle('active', a.dataset.route === state.view));
     document.querySelector('[data-route="drops"]').innerHTML = `${t('dropTitle','Drop Table')} <small>DROP TABLE</small>`;
     document.querySelector('[data-route="items"]').innerHTML = `${t('itemNav','Equipment')} <small>ITEM DATABASE</small>`;
+    document.querySelector('[data-route="stats"]').innerHTML = `${language==='cn'?'能力计算':'Stats'} <small>STAT CALCULATOR</small>`;
     document.querySelector('[data-route="skills"]').innerHTML = `${language==='cn'?'技能&商店':'Skills & Shops'} <small>SKILLS &amp; SHOPS</small>`;
+    document.querySelector('[data-route="stats"]').hidden=false;
     document.querySelector('[data-route="skills"]').hidden=language!=='cn';
     document.querySelector('.language-switcher').setAttribute('aria-label', t('language','Language'));
     search.placeholder = t('searchPlaceholder', 'Search monsters, items, or IDs…');
-    $('.toolbar').hidden=state.view==='skills';
-    status.hidden=state.view==='skills';
+    $('.toolbar').hidden=state.view==='skills'||state.view==='stats';
+    status.hidden=state.view==='skills'||state.view==='stats';
   }
   function filtersUI() {
     const filters = $('#filters');
@@ -278,7 +280,7 @@
   }
   async function setRoute() {
     hideTooltip();
-    const was = state.view, next = location.hash.startsWith('#items') ? 'items' : location.hash.startsWith('#skills') ? 'skills' : 'drops';
+    const was = state.view, next = location.hash.startsWith('#items') ? 'items' : location.hash.startsWith('#stats') ? 'stats' : location.hash.startsWith('#skills') ? 'skills' : 'drops';
     if (was !== next) {
       routeMemory[was] = { query: state.query, search: search.value, filters: { ...state.filters }, scrollY: window.scrollY };
       state.view = next;
@@ -684,7 +686,7 @@
     }
     el.innerHTML=`<section class="skill-tree"><div class="skill-class-tabs">${classTabs}</div><div class="skill-columns"><aside class="skill-panel skill-category-panel"><header><strong>${language==='cn'?'分类':'Categories'}</strong><span>${esc(bilingual(selectedClass.name).label||selectedClass.id)}</span></header><div class="skill-list">${categoryRows||`<div class="skill-empty">${language==='cn'?'此栏目尚无分类。':'No categories in this section yet.'}</div>`}</div></aside><section class="skill-panel skill-items-panel"><header><strong>${esc(bilingual(selectedCategory?.name).label|| (language==='cn'?'技能项目':'Items'))}</strong><span>${skills.length}</span></header><div class="skill-list">${skillRows||`<div class="skill-empty">${language==='cn'?'此分类暂无项目。':'No entries in this category yet.'}</div>`}</div></section><article class="skill-panel skill-detail-panel"><header><strong>${language==='cn'?'详细内容':'Details'}</strong><span>${esc(selectedSkill?.id||'')}</span></header><div class="skill-detail-content">${detailHtml}</div></article></div></section>`;
   }
-  function render() { if(!index)return; hideTooltip();configureNav();if(state.view==='skills'){renderSkillTree();return;}filtersUI();state.view==='drops'?renderDrops():renderItems(); }
+  function render() { if(!index)return; hideTooltip();configureNav();if(state.view==='skills'){renderSkillTree();return;}if(state.view==='stats'){window.StatsPage?.render(el,language);return;}filtersUI();state.view==='drops'?renderDrops():renderItems(); }
   function openItemCategory(id) {
     const item=itemMap.get(id);if(!item)return;
     const categoryName=categoryFor(item),category=el.querySelector(`[data-category-group="${CSS.escape(categoryName)}"]`);
@@ -783,7 +785,7 @@
       index=await indexResponse.json();
       index.items.forEach(item=>{itemMap.set(item.c.toUpperCase(),item);if(!itemNameMap.has(item.n))itemNameMap.set(item.n,item);});
       index.enemies.forEach(enemy=>{if(!enemy.k)return;enemyMap.set(enemy.k,enemy);if(enemy.n&&!enemyNameMap.has(enemy.n))enemyNameMap.set(enemy.n,{enemy,form:'normal'});if(enemy.u&&!enemyNameMap.has(enemy.u))enemyNameMap.set(enemy.u,{enemy,form:'ultimate'});});
-      const validHash=location.hash.startsWith('#items')||location.hash.startsWith('#drops')||location.hash.startsWith('#skills');if(!validHash)history.replaceState(null,'','#drops');
+      const validHash=location.hash.startsWith('#items')||location.hash.startsWith('#drops')||location.hash.startsWith('#stats')||location.hash.startsWith('#skills');if(!validHash)history.replaceState(null,'','#drops');
       await setRoute();status.textContent=t('ready','Ready');
       document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>applyLanguage(button.dataset.language).catch(error=>{console.error(error);status.textContent='中文词条读取失败';})));
       document.querySelectorAll('[data-language]').forEach(button=>{button.classList.toggle('is-active',button.dataset.language===language);button.setAttribute('aria-pressed',String(button.dataset.language===language));});
