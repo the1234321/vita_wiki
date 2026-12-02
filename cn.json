@@ -2591,7 +2591,20 @@
         "Open an Altera X-mas Present from your inventory: 2 of them, 25% chance.": "从背包中开启V服圣诞礼物：有25%的几率获得2个。",
         "Open an Altera X-mas Present from your inventory: 2.8% chance.": "从背包中开启V服圣诞礼物：概率为2.8%。",
         "Use it to make snow fall around you for 3 minutes. Using another one starts it over.": "使用后会在你周围降雪3分钟。再次使用会重新开始计时。",
-        "Open an Altera X-mas Present from your inventory: 15% chance.": "从背包中开启V服圣诞礼物：概率为15%。"
+        "Open an Altera X-mas Present from your inventory: 15% chance.": "从背包中开启V服圣诞礼物：概率为15%。",
+        "Frozen Sentinel: three normal or heavy hits start Frost Spear. It lasts up to 50 seconds while the stacks run down.": "冰封哨卫：普通攻击或重攻击命中3次即可触发冰霜之矛。层数逐渐消耗期间，效果最多持续50秒。",
+        "Frozen Sentinel: a frozen enemy you defeat leaves a Lv.30 Rabarta that hits up to 5 enemies around it with heavy-attack power and freezes them.": "冰封哨卫：击败被冰冻的敌人后，会在其位置留下Lv.30极冰术，以重攻击威力命中并冻结周围最多5名敌人。",
+        "Catalyst: Pioneer's Genesis. Defeat 700 enemies with this weapon to unlock it for your account.": "催化剂：先驱者起源。使用此武器击败700名敌人，即可为账号解锁此效果。",
+        "Pioneer's Genesis: while you hold this weapon, your techniques deal 40% more damage. Hunters and Rangers also ignore 25% of the enemy's resistance to techniques.": "先驱者起源：手持此武器时，法术伤害提高40%。战士和枪手还可无视敌人25%的法术抗性。",
+        "Hunters and Rangers: casting Shifta or Deband casts both, and casting Jellen or Zalure casts both.": "战士和枪手：施放强攻术或强体术时会同时施放两者；施放降攻术或降防术时也会同时施放两者。",
+        "Casting a technique empowers the weapon for 20 seconds: normal and heavy attacks are twice as fast and fire 5 piercing flames in a fan, each with 5% more power and the Hell special.": "施放法术后，武器强化20秒：普通攻击和重攻击速度加倍，并以扇形射出5道可穿透的火焰；每道火焰威力提高5%，并附带地狱特殊效果。",
+        "While empowered, each orb fires the same flame at the nearest enemy every 0.25 seconds for half a normal attack's damage, with the Hell special. A bar beside you shows the time left.": "强化期间，每颗能量球每0.25秒会向最近的敌人射出相同火焰，造成普通攻击一半的伤害并附带地狱特殊效果。你身旁的计量条会显示剩余时间。",
+        "Catalyst: Kotetsu. Defeat 1,000 enemies with this sword to unlock it for your account.": "催化剂：古铁。使用此剑击败1,000名敌人，即可为账号解锁此效果。",
+        "Kotetsu: ATA +20, and no Photon Blasts. The gauge fills by itself, 10% a second, up to 99%, and empties when the sword leaves your hand.": "古铁：命中+20，无法使用光子爆发。计量槽会自动蓄积，每秒增加10%，最高至99%；收起此剑时计量槽清空。",
+        "While your vortex is up, your weapon attacks deal 20% more damage. The vortex is 50% bigger and follows you.": "漩涡持续期间，武器攻击伤害提高20%。漩涡范围扩大50%，并会跟随你移动。",
+        "With Kotetsu the vortex hits every 1 second. Using the special again while it is up raises it to Lv.2 (every 0.7 seconds), then Lv.3 (every 0.4 seconds).": "激活古铁时，漩涡每1秒造成一次伤害。漩涡存在期间再次使用特殊攻击，可将其提升至Lv.2（每0.7秒攻击一次），再提升至Lv.3（每0.4秒攻击一次）。",
+        "Chain Reaction: an enemy defeated by a bomblet or a barrage rocket bursts into 3 more bomblets.": "连锁反应：被小型炸弹或齐射火箭击败的敌人会爆裂，并额外生成3枚小型炸弹。",
+        "Lock-on barrage: hold the heavy attack to mark up to 6 enemies in front of you. Let go to fire a homing rocket at each, with heavy-attack power.": "锁定齐射：按住重攻击可标记前方最多6名敌人。松开按键后，会向每个目标发射一枚追踪火箭，造成重攻击伤害。"
     },
     "unique": {
         "001000": [
@@ -2624,6 +2637,24 @@
                     "description": [
                         "Special (30 TP) casts Grants on your target at your learned Grants level and MST. You need Grants learned.",
                         "When it hits, it bursts into 8 piercing light rays in a full circle that travel 160 units and hit each other enemy once with the Grants' power. The special can be used at any step of a combo."
+                    ]
+                }
+            },
+            {
+                "name": "圣光迸发",
+                "type": "独特特殊攻击",
+                "description": [
+                    "特殊攻击（30 TP）：以你已学会的圣光术等级及精神力，对目标施放圣光术。必须已学会圣光术。",
+                    "命中后会向四周发射8道穿透光束，飞行160单位；光束以圣光术的威力各击中沿途敌人一次。连击的任何阶段均可使用此特殊攻击。",
+                    "对首领时，每次圣光迸发只会命中其一个部位。"
+                ],
+                "source": {
+                    "name": "Grants burst",
+                    "type": "Unique special",
+                    "description": [
+                        "Special (30 TP) casts Grants on your target at your learned Grants level and MST. You need Grants learned.",
+                        "When it hits, it bursts into 8 piercing light rays in a full circle that travel 160 units and hit each other enemy once with the Grants' power. The special can be used at any step of a combo.",
+                        "Against a boss, each Grants burst hits only one of its parts."
                     ]
                 }
             }
@@ -2943,9 +2974,10 @@
                 "name": "神罚",
                 "type": "独特特殊攻击",
                 "description": [
-                    "每次特殊攻击射击都会在任意节拍时刻对房间内最多5个目标（敌人或首领部位）降下红色神罚。",
+                    "每次特殊攻击射击都会在任意节拍时刻，对房间内最多5个目标（敌人或首领部位）降下红色神罚。",
                     "每次射击至少命中3次；对同一个首领最多只能命中3次。",
                     "神罚可无视敌人30%的光属性抗性，伤害比其他神罚武器高25%。",
+                    "普通攻击和重攻击造成的伤害降低35%。",
                     "神圣滤镜可保留强化等级和属性百分比，但不再改变特殊攻击效果。"
                 ],
                 "source": {
@@ -2955,6 +2987,7 @@
                         "Every special shot calls red Divine Punishments on up to 5 targets anywhere in the room, enemies or a boss's body parts, at every beat time.",
                         "Each shot strikes at least 3 times, and no more than 3 of its strikes land on one boss.",
                         "Divine Punishment ignores 30% of an enemy's Light resistance and deals 25% more damage than on the other Divine Punishment weapons.",
+                        "Normal and heavy attacks deal 35% less damage.",
                         "A Divine Filter keeps grind and percentages. It no longer changes how the special works."
                     ]
                 }
@@ -3189,7 +3222,8 @@
                 "description": [
                     "每次特殊攻击射击都会在任意节拍时刻，对房间内最多5个目标（敌人或首领部位）降下红色神罚。",
                     "每次射击至少命中3次；对同一个首领最多只能命中3次。",
-                    "神罚可无视敌人30%的光属性抗性，伤害比其他神罚武器高25%。"
+                    "神罚可无视敌人30%的光属性抗性，伤害比其他神罚武器高25%。",
+                    "普通攻击和重攻击造成的伤害降低35%。"
                 ],
                 "source": {
                     "name": "Divine Punishment",
@@ -3197,7 +3231,8 @@
                     "description": [
                         "Every special shot calls red Divine Punishments on up to 5 targets anywhere in the room, enemies or a boss's body parts, at every beat time.",
                         "Each shot strikes at least 3 times, and no more than 3 of its strikes land on one boss.",
-                        "Divine Punishment ignores 30% of an enemy's Light resistance and deals 25% more damage than on the other Divine Punishment weapons."
+                        "Divine Punishment ignores 30% of an enemy's Light resistance and deals 25% more damage than on the other Divine Punishment weapons.",
+                        "Normal and heavy attacks deal 35% less damage."
                     ]
                 }
             }
