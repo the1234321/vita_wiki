@@ -19,7 +19,9 @@
     {group:'robot-men',name:'机器人男',tone:'force',jobs:[['HUcast','旦那','机器人男战士'],['RAcast','坦克','机器人男枪手']]},
     {group:'robot-women',name:'机器人女',tone:'ranger',jobs:[['HUcaseal','女忍','机器人女战士'],['RAcaseal','女仆','机器人女枪手']]}
   ];
-  const classDetails=Object.fromEntries(equipmentClasses.flatMap(group=>group.jobs).map(([id,short,description])=>[id,{short,description,tone:id.startsWith('HU')?'hunter':id.startsWith('RA')?'ranger':'force'}]));
+  const classEnglishGroups={'human-men':'Human men','human-women':'Human women','robot-men':'Android men','robot-women':'Android women'};
+  const classEnglishDescriptions={HUmar:'Human male hunter',HUnewearl:'Newman female hunter',HUcast:'Android male hunter',HUcaseal:'Android female hunter',RAmar:'Human male ranger',RAmarl:'Human female ranger',RAcast:'Android male ranger',RAcaseal:'Android female ranger',FOmar:'Human male force',FOmarl:'Human female force',FOnewm:'Newman male force',FOnewearl:'Newman female force'};
+  const classDetails=Object.fromEntries(equipmentClasses.flatMap(group=>group.jobs).map(([id,short,description])=>[id,{short,description,englishDescription:classEnglishDescriptions[id],tone:id.startsWith('HU')?'hunter':id.startsWith('RA')?'ranger':'force'}]));
   const routeMemory = {};
   let index, gacha, bestiaryEnemies, bestiaryPromise, bestiaryEnemyOrder = new Map(), skillData, skillPromise, translations = {}, language = localStorage.getItem('wiki-language') || 'en', gachaPromise;
   let uniqueTranslationIndex = null, termTranslationIndex = null, taskItemAliasIndex = null, taskItemAliasLanguage = '', searchDetailsPromise = null, allDetailsIndexed = false;
@@ -232,7 +234,7 @@
     } else {
       dropNav.hidden=true;
       dropNav.replaceChildren();
-      filters.innerHTML = `<label class="unique-filter"><input type="checkbox" data-filter="unique" ${state.filters.unique==='yes'?'checked':''}><span>${t('uniqueYes','Unique items')}</span></label><div class="class-filters">${equipmentClasses.map(group=>`<fieldset class="class-filter-group class-filter-group--${group.group}" aria-label="${group.name}"><span class="class-filter-group-title" aria-hidden="true">${group.name}</span>${group.jobs.map(([id,short,description])=>`<label class="class-filter class-filter--${classDetails[id].tone}" title="${esc(`${id} ${short} ${description}`)}"><input type="checkbox" data-class-filter="${id}" ${state.filters.classes.includes(id)?'checked':''}><span>${short}</span></label>`).join('')}</fieldset>`).join('')}</div>`;
+      filters.innerHTML = `<label class="unique-filter"><input type="checkbox" data-filter="unique" ${state.filters.unique==='yes'?'checked':''}><span>${t('uniqueYes','Unique items')}</span></label><div class="class-filters">${equipmentClasses.map(group=>`<fieldset class="class-filter-group class-filter-group--${group.group}" aria-label="${esc(language==='cn'?group.name:classEnglishGroups[group.group])}"><span class="class-filter-group-title" aria-hidden="true">${language==='cn'?group.name:classEnglishGroups[group.group]}</span>${group.jobs.map(([id,short,description])=>`<label class="class-filter class-filter--${classDetails[id].tone}" title="${esc(language==='cn'?`${id} · ${short} · ${description}`:`${id} · ${classDetails[id].englishDescription}`)}"><input type="checkbox" data-class-filter="${id}" ${state.filters.classes.includes(id)?'checked':''}><span>${language==='cn'?esc(short):esc(id)}</span></label>`).join('')}</fieldset>`).join('')}</div>`;
     }
   }
   async function ensureGacha() {
