@@ -23,7 +23,7 @@
   const classEnglishDescriptions={HUmar:'Human male hunter',HUnewearl:'Newman female hunter',HUcast:'Android male hunter',HUcaseal:'Android female hunter',RAmar:'Human male ranger',RAmarl:'Human female ranger',RAcast:'Android male ranger',RAcaseal:'Android female ranger',FOmar:'Human male force',FOmarl:'Human female force',FOnewm:'Newman male force',FOnewearl:'Newman female force'};
   const classDetails=Object.fromEntries(equipmentClasses.flatMap(group=>group.jobs).map(([id,short,description])=>[id,{short,description,englishDescription:classEnglishDescriptions[id],tone:id.startsWith('HU')?'hunter':id.startsWith('RA')?'ranger':'force'}]));
   const routeMemory = {};
-  let index, gacha, bestiaryEnemies, bestiaryPromise, bestiaryEnemyOrder = new Map(), skillData, skillPromise, translations = {}, language = localStorage.getItem('wiki-language') || 'en', gachaPromise;
+  let index, gacha, magData, magPromise, bestiaryEnemies, bestiaryPromise, bestiaryEnemyOrder = new Map(), skillData, skillPromise, translations = {}, language = localStorage.getItem('wiki-language') || 'en', gachaPromise;
   let uniqueTranslationIndex = null, termTranslationIndex = null, taskItemAliasIndex = null, taskItemAliasLanguage = '', searchDetailsPromise = null, allDetailsIndexed = false;
   const openCategories = new Set(), openTypes = new Set();
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -540,8 +540,9 @@
       const matched=searchMatches(uniqueName,uniqueDescription,uniqueText(id,entry,index,'type'));
       return `<span class="unique-name ${matched?'search-hit':''}" data-unique-id="${esc(id)}" data-unique-index="${index}">${highlight(uniqueName)}</span>`;
     }).join('');
+    const magEffects=item.g==='Mags'?magTriggerRowsHtml(id):'';
     return `<tr class="item-row" data-row-id="${esc(id)}"><td><div class="item-cell"><span class="icon-slot"><img class="item-icon" loading="lazy" src="${iconUrl(item.a)}" onerror="this.hidden=true"></span><div class="item-name-block ${nameMatched||requirementMatched?'search-hit':''}"><span class="item-name ${rarity(id)}" data-item-id="${esc(id)}">${highlight(`${shownName}${grind}`)}</span>${language==='cn'&&shownName!==item.n?`<span class="item-name-en">${highlight(`${item.n}${grind}`)}</span>`:''}<div class="star"><span class="star-type ${typeMatched?'search-hit':''}">${highlight(typeLabel)}</span> · <span class="${searchMatches(item.s,`${item.s}★`)?'search-hit':''}">${highlight(`${item.s||0}★`)}</span></div></div></div></td>
-      <td class="effect-cell">${effectHtml}${uniqueHtml}</td>
+      <td class="effect-cell">${effectHtml}${uniqueHtml}${magEffects}</td>
       <td class="source-cell">${sourceHtml(info,item.g==='Mags')}</td></tr>`;
   }
   function categoryData() {
@@ -564,6 +565,7 @@
   function equipmentTable(items){const first=items[0],isMag=first?.g==='Mags';return `<div class="table-wrap"><table class="data equipment-data"><colgroup><col class="equipment-name-col"><col class="equipment-effect-col"><col class="equipment-source-col"></colgroup><thead><tr><th>${t('equipmentHeader','Equipment')}</th><th>${t('specialEffectsHeader','Special Effects')}</th><th>${isMag?t('magSourcesHeader','Sources'):t('sourcesHeader','Drop Sources')}</th></tr></thead><tbody>${items.map(itemRow).join('')}</tbody></table></div>`;}
   async function populateEquipment(mount,items){
     await ensureGacha();
+    if(items.some(item=>item.g==='Mags'))await loadMagData();
     if(state.filters.unique==='all'&&!state.filters.classes.length){
       mount.innerHTML=items.length?equipmentTable(items):`<div class="empty">${t('noItems','No matching equipment')}</div>`;
       Promise.all(items.map(item=>loadDetail(item.c))).then(async()=>{
@@ -695,14 +697,48 @@
     const typeName=typeFor(item),type=el.querySelector(`[data-type-group="${CSS.escape(categoryName)}|${CSS.escape(typeName)}"]`);
     if(type){type.open=true;type.dispatchEvent(new Event('toggle'));Promise.all(index.items.filter(candidate=>categoryFor(candidate)===categoryName&&typeFor(candidate)===typeName).map(candidate=>loadDetail(candidate.c))).then(find);}
   }
-  function renderItemTip(id) {
-    const item=itemMap.get(id),detail=detailCache.get(id),stats=Object.entries(detail?.st||{}).map(([key,value])=>`${statName(key)}: ${Array.isArray(value)?value.join('–'):value}`).join(' · ');
-    tip.innerHTML=`<div class="tip-head"><span class="icon-slot icon-slot--large"><img src="${iconUrl(item?.a)}" onerror="this.hidden=true"></span><div class="${rarity(id)}">${highlight(item?itemLabel(item):id)}<div class="sub">${highlight(term(item?.g||''))} · ${highlight(term(item?.t||''))} · ${item?.s||0}★</div></div></div>${stats?`<div class="tip-meta">${highlight(stats)}${detail?.rq?.length?`<br>${t('requirements','Requirements')}: ${highlight(detail.rq.map(formatRequirement).join(', '))}`:''}${detail?.cl?.length?`<br>${t('classes','Classes')}: ${highlight(detail.cl.map(term).join(', '))}`:''}${detail?.mg!=null?`<br>${t('maxGrind','Max grind')}: +${highlight(detail.mg)}`:''}</div>`:detail?.rq?.length?`<div class="tip-meta">${t('requirements','Requirements')}: ${highlight(detail.rq.map(formatRequirement).join(', '))}</div>`:''}${detail?.sp?`<div class="tip-meta">EX · ${highlight(term(detail.sp))}</div>`:''}${detail?.ef?.length?`<section class="tip-effects"><h4>${t('effectDetails','Effect details')}</h4>${bulletLines(detail.ef).map(effect=>`<div class="tip-effect-entry">- ${highlight(term(effect))}</div>`).join('')}</section>`:''}`;
+  function magRecord(id){if(!magData)return null;const direct=magData.mags?.[id];if(direct)return direct;const alias=magData.aliases?.[id];return alias?magData.mags?.[alias]||null:null;}
+  function loadMagData(){if(!magPromise)magPromise=fetch(`${ROOT}mag.json`).then(response=>{if(!response.ok)throw Error('Could not load MAG data');return response.json();}).then(data=>magData=data);return magPromise;}
+  function magTriggerRowsHtml(id){
+    const mag=magRecord(id);if(!mag)return '';
+    const triggers=mag.triggers||{},triggerKeys=[['pb100','magPB100','100 PB'],['nearDeath','magNearDeath','10% HP'],['boss','magBoss','Boss room']];
+    return `<div class="mag-trigger-list">${triggerKeys.map(([key,label,fallback])=>{
+      const value=triggers[key],condition=t(label,fallback);
+      if(!value)return `<div class="mag-trigger mag-trigger--empty"><b class="${searchMatches(condition)?'search-hit':''}">${highlight(condition)}</b><span>—</span></div>`;
+      const [effect,min,max]=value,rate=min===max?`${min}%`:`${min}–${max}%`,effectName=t(effect==='Invincibility'?'magInvincibility':effect==='Resta'?'magResta':'magShiftaDeband',effect),effectClass=effect==='Invincibility'?'invincibility':effect==='Resta'?'resta':'shifta-deband',matched=searchMatches(condition,effectName,rate);
+      return `<div class="mag-trigger"><b class="${matched?'search-hit':''}">${highlight(condition)}</b><span class="mag-trigger-effect mag-trigger-effect--${effectClass} ${matched?'search-hit':''}">${highlight(`${effectName} · ${rate}`)}</span></div>`;
+    }).join('')}</div>`;
   }
-  function showItemTip(id) {
+  function magTipHtml(id){
+    const mag=magRecord(id);if(!mag)return '';
+    const triggers=mag.triggers||{},triggerKeys=[['pb100','magPB100','100 PB'],['nearDeath','magNearDeath','10% HP'],['boss','magBoss','Boss room']];
+    const triggerHtml=triggerKeys.map(([key,label,fallback])=>{
+      const value=triggers[key];
+      if(!value)return `<div class="mag-trigger mag-trigger--empty"><b>${t(label,fallback)}</b><span>—</span></div>`;
+      const [effect,min,max]=value,rate=min===max?`${min}%`:`${min}–${max}%`;
+      const effectClass=effect==='Invincibility'?'invincibility':effect==='Resta'?'resta':'shifta-deband';
+      return `<div class="mag-trigger"><b>${t(label,fallback)}</b><span class="mag-trigger-effect mag-trigger-effect--${effectClass}">${t(effect==='Invincibility'?'magInvincibility':effect==='Resta'?'magResta':'magShiftaDeband',effect)} · ${rate}</span></div>`;
+    }).join('');
+    const table=magData.feedingTables?.[String(mag.feedingTable)],columns=magData.feedingColumns||[],feeding=table?.items||[];
+    const headers=columns.map((name,index)=>t(['magFeedItem','magFeedDEF','magFeedPOW','magFeedDEX','magFeedMIND','magFeedSynchro','magFeedIQ'][index],name));
+    const feedRows=feeding.map(row=>`<tr>${row.map((value,index)=>{
+      if(index===0)return `<td>${esc(term(value))}</td>`;
+      const amount=Number(value),direction=amount>0?'up':amount<0?'down':'neutral',arrow=amount>0?'↑':amount<0?'↓':'';
+      return `<td class="mag-feed-value mag-feed-value--${direction}">${amount>0?'+':''}${esc(amount)}${arrow?` <span aria-hidden="true">${arrow}</span>`:''}</td>`;
+    }).join('')}</tr>`).join('');
+    const sourceNote=mag.sourceNote?t('magUnlistedNote','Trigger data is not listed in the reference source.'):'';
+    return `<section class="mag-tip">${triggerHtml}${sourceNote?`<small class="mag-source-note">${sourceNote}</small>`:''}<div class="mag-feed-wrap"><table class="mag-feed"><thead><tr>${headers.map(name=>`<th>${esc(name)}</th>`).join('')}</tr></thead><tbody>${feedRows}</tbody></table></div></section>`;
+  }
+  function renderItemTip(id) {
+    const item=itemMap.get(id),detail=detailCache.get(id),stats=Object.entries(detail?.st||{}).map(([key,value])=>`${statName(key)}: ${Array.isArray(value)?value.join('–'):value}`).join(' · '),magHtml=item?.g==='Mags'?magTipHtml(id):'';
+    tip.classList.toggle('tooltip--mag',Boolean(magHtml));
+    tip.innerHTML=`<div class="tip-head"><span class="icon-slot icon-slot--large"><img src="${iconUrl(item?.a)}" onerror="this.hidden=true"></span><div class="${rarity(id)}">${highlight(item?itemLabel(item):id)}<div class="sub">${highlight(term(item?.g||''))} · ${highlight(term(item?.t||''))} · ${item?.s||0}★</div></div></div>${stats?`<div class="tip-meta">${highlight(stats)}${detail?.rq?.length?`<br>${t('requirements','Requirements')}: ${highlight(detail.rq.map(formatRequirement).join(', '))}`:''}${detail?.cl?.length?`<br>${t('classes','Classes')}: ${highlight(detail.cl.map(term).join(', '))}`:''}${detail?.mg!=null?`<br>${t('maxGrind','Max grind')}: +${highlight(detail.mg)}`:''}</div>`:detail?.rq?.length?`<div class="tip-meta">${t('requirements','Requirements')}: ${highlight(detail.rq.map(formatRequirement).join(', '))}</div>`:''}${detail?.sp?`<div class="tip-meta">EX · ${highlight(term(detail.sp))}</div>`:''}${detail?.ef?.length?`<section class="tip-effects"><h4>${t('effectDetails','Effect details')}</h4>${bulletLines(detail.ef).map(effect=>`<div class="tip-effect-entry">- ${highlight(term(effect))}</div>`).join('')}</section>`:''}${magHtml}`;
+  }
+  function showItemTip(id,x,y) {
     tip.dataset.current=id;
     renderItemTip(id);
-    if(!detailCache.has(id))loadDetail(id).then(()=>{if(tip.style.display==='block'&&tip.dataset.current===id)renderItemTip(id);});
+    if(!detailCache.has(id))loadDetail(id).then(()=>{if(tip.style.display==='block'&&tip.dataset.current===id){renderItemTip(id);positionTip(x,y);}});
+    const item=itemMap.get(id);if(item?.g==='Mags'&&!magData&&tip.dataset.magRequested!==id){tip.dataset.magRequested=id;loadMagData().then(()=>{if(tip.dataset.magRequested===id)delete tip.dataset.magRequested;if(tip.style.display==='block'&&tip.dataset.current===id){renderItemTip(id);positionTip(x,y);}}).catch(error=>{if(tip.dataset.magRequested===id)delete tip.dataset.magRequested;console.error('MAG data loading failed',error);});}
   }
   function showSkillTip(key,x,y){
     const record=skillTooltipEntries.get(key);if(!record)return;
@@ -724,7 +760,7 @@
     tip.style.left=`${Math.max(8,Math.min(innerWidth-rect.width-8,left))}px`;
     tip.style.top=`${Math.max(8,Math.min(innerHeight-rect.height-8,preferredTop))}px`;
   }
-  function hideTooltip(){tip.dataset.current='';tip.classList.remove('tooltip--enemy','tooltip--skill');tip.style.display='none';tip.setAttribute('aria-hidden','true');tip.replaceChildren();}
+  function hideTooltip(){tip.dataset.current='';tip.classList.remove('tooltip--enemy','tooltip--skill','tooltip--mag');tip.style.display='none';tip.setAttribute('aria-hidden','true');tip.replaceChildren();}
   function showUniqueTip(id,index,x,y){
     const item=itemMap.get(id),detail=detailCache.get(id),entry=uniqueList(item,detail)[index];
     if(!entry)return;
@@ -753,7 +789,7 @@
   function showTooltip(target,x,y){
     if(target.dataset.skillHint){showSkillHint(target.dataset.skillHint,x,y);return;}
     if(target.dataset.skillTooltip){showSkillTip(target.dataset.skillTooltip,x,y);return;}
-    if(target.dataset.itemId){showItemTip(target.dataset.itemId.toUpperCase());}
+    if(target.dataset.itemId){showItemTip(target.dataset.itemId.toUpperCase(),x,y);}
     else if(target.dataset.uniqueId){showUniqueTip(target.dataset.uniqueId.toUpperCase(),Number(target.dataset.uniqueIndex||0),x,y);}
     else if(target.dataset.enemyId){
       const id=target.dataset.enemyId,enemy=enemyMap.get(id),ultimate=target.dataset.form==='ultimate',episode=Number(target.dataset.episode||state.filters.ep||1),difficulty=Number(target.dataset.difficulty||state.filters.diff||3),key=`enemy:${id}:${ultimate?'u':'n'}:${episode}:${difficulty}`;
