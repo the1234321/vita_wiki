@@ -796,15 +796,16 @@ body:has(.stats-calculator) .hero{display:none}
 .stats-slider input[type=range]{width:100%;height:14px;margin:0;accent-color:#73d7f5}
 .stats-slider input[type=number],.stats-gear-item input{width:100%;min-width:0;height:24px;padding:2px 4px;border:1px solid #425c72;border-radius:3px;background:#0c1722;color:#e5eff8;font:inherit;font-size:10px;text-align:right}
 .stats-panel>p{margin:4px 0 0;color:#829aaf;font-size:9px;line-height:1.35}
-.stats-gear-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-.stats-gear-item{display:grid;grid-template-columns:auto minmax(35px,1fr);align-items:center;gap:4px;color:#bdcbd8;font-size:9px}
+.stats-gear-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+.stats-gear-item{display:grid;grid-template-columns:auto minmax(35px,1fr);align-items:center;gap:4px;min-height:42px;color:#bdcbd8;font-size:11px}
+.stats-gear-item select{width:100%;min-width:0;height:30px;padding:2px 5px;border:1px solid #425c72;border-radius:3px;background:#0c1722;color:#e5eff8;font:inherit;font-size:10px}
 .stats-notes{padding:5px 8px;border:1px solid #293f53;border-radius:5px;background:#101a26}
 .stats-notes summary{color:#9eb8cb;font-size:10px;cursor:pointer}
 .stats-notes ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 18px;padding-left:16px;color:#8fa6ba;font-size:9px;line-height:1.35}
 .stats-notes p{color:#9eb8cb;font-size:9px}
 .stats-message{min-height:12px;margin:0;color:#ffca79;font-size:10px}
-@media(max-width:980px){.stats-global-controls{gap:4px}.stats-mat-total{display:none}.stats-same-screen{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-result-panel{grid-column:1/-1}.stats-gear-panel{grid-column:1/-1}.stats-gear-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media(max-width:700px){.stats-topbar{align-items:flex-start;flex-direction:column}.stats-global-controls{width:100%;justify-content:flex-start;flex-wrap:wrap}.stats-same-screen{grid-template-columns:1fr}.stats-result-panel,.stats-gear-panel{grid-column:auto}.stats-material-panel,.stats-mag-panel{grid-column:auto}.stats-gear-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats-notes ul{grid-template-columns:1fr}}
+@media(max-width:980px){.stats-global-controls{gap:4px}.stats-mat-total{display:none}.stats-same-screen{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-result-panel{grid-column:1/-1}.stats-gear-panel{grid-column:1/-1}.stats-gear-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.stats-topbar{align-items:flex-start;flex-direction:column}.stats-global-controls{width:100%;justify-content:flex-start;flex-wrap:wrap}.stats-same-screen{grid-template-columns:1fr}.stats-result-panel,.stats-gear-panel{grid-column:auto}.stats-material-panel,.stats-mag-panel{grid-column:auto}.stats-gear-grid{grid-template-columns:minmax(0,1fr)}.stats-notes ul{grid-template-columns:1fr}}
 @media(max-width:440px){body:has(.stats-calculator) main{padding:8px 7px}.stats-panel{padding:6px}.stats-compact-field:first-child select{max-width:100px}.stats-slider{grid-template-columns:minmax(28px,1fr) 42px}.stats-adjust-item{grid-template-columns:54px minmax(0,1fr)}.stats-table{min-width:600px}}
 
 /* Larger, clearer stat summary and left-aligned controls. */
@@ -838,7 +839,8 @@ body:has(.stats-calculator) .hero{display:none}
 .stats-slider input[type=number],.stats-gear-item input{height:30px;font-size:12px}
 .stats-gear-item{font-size:11px}
 .stats-clear{padding:5px 9px;font-size:11px}
-.stats-gear-grid{gap:7px}
+.stats-gear-grid{gap:3px}
+.stats-gear-item select{height:30px;font-size:11px}
 @media(max-width:980px){.stats-global-controls{flex-wrap:wrap}.stats-compact-field:first-child select{max-width:200px}.stats-card-title small{font-size:11px}}
 @media(max-width:700px){.stats-global-controls{justify-content:flex-start}.stats-compact-field:first-child select{min-width:150px}.stats-same-screen{grid-template-columns:1fr}.stats-result-panel,.stats-gear-panel{grid-column:auto}}
 @media(max-width:440px){.stats-topbar{padding:6px}.stats-compact-field:first-child select{min-width:130px;max-width:165px}.stats-rebirth-field select{width:72px}.stats-table{min-width:680px}.stats-table th,.stats-table td{padding:7px}}

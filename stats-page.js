@@ -12,7 +12,7 @@
     classId: 'RAcast', rebirth: 0, talentsEnabled: true,
     materials: { atp: 0, dfp: 0, mst: 0, evp: 0, lck: 0 },
     mag: { atp: 0, dfp: 0, mst: 0, ata: 0 },
-    equipment: Object.fromEntries(STATS.map(stat => [stat, 0])),
+    units: Array(4).fill(''),
   };
   let data = null, dataPromise = null, root = null, language = 'cn';
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -59,6 +59,33 @@
     return ['HU', 'RA', 'FO'].map(group => `<optgroup label="${GROUPS[group][language === 'cn' ? 0 : 1]}">${CLASS_ORDER[group].map(id => data.classes.find(entry => entry.id === id)).filter(Boolean).map(entry => `<option value="${entry.id}" ${entry.id === state.classId ? 'selected' : ''}>${entry.id} · ${language === 'cn' ? NICKNAMES[entry.id] : GROUPS[entry.type][1]}</option>`).join('')}</optgroup>`).join('');
   }
 
+  function pluginOptions(slot) {
+    const selected = state.units[slot];
+    return `<option value="">${tr('空槽', 'Empty slot')}</option>${data.plugins.filter(plugin => Object.entries(effectivePluginStats(plugin)).some(([, value]) => value !== 0)).map(plugin => {
+      const bonus = Object.entries(effectivePluginStats(plugin)).filter(([, value]) => value !== 0).map(([stat, value]) => `${stat.toUpperCase()} ${value > 0 ? '+' : ''}${value}`).join(' · ');
+      const condition = language === 'cn' ? plugin.conditionZh : plugin.conditionEn;
+      return `<option value="${esc(plugin.id)}" ${plugin.id === selected ? 'selected' : ''} title="${esc(condition || '')}">${esc(language === 'cn' ? plugin.nameZh : plugin.name)} · ${esc(bonus)}${condition ? ` (${tr('条件', 'conditional')})` : ''}</option>`;
+    }).join('')}`;
+  }
+
+  function effectivePluginStats(plugin) {
+    const values = { ...plugin.stats };
+    if (!statAvailable('mst')) values.mst = 0;
+    return values;
+  }
+
+  function equipmentBonuses() {
+    const totals = Object.fromEntries(STATS.map(stat => [stat, 0]));
+    const byId = new Map(data.plugins.map(plugin => [plugin.id, plugin]));
+    for (const id of state.units) {
+      const plugin = byId.get(id);
+      if (!plugin) continue;
+      const bonuses = effectivePluginStats(plugin);
+      for (const stat of STATS) totals[stat] += Number(bonuses[stat]) || 0;
+    }
+    return totals;
+  }
+
   function render(rootNode, nextLanguage = 'cn') {
     root = rootNode;
     language = nextLanguage === 'cn' ? 'cn' : 'en';
@@ -76,15 +103,15 @@
     const talentControl = `<label class="stats-talent-toggle"><input type="checkbox" data-config="talents" ${state.talentsEnabled ? 'checked' : ''}><span>${tr('启用三级技能树', 'Enable Lv. 3 talents')}</span></label>`;
     const materials = MATERIALS.map(stat => `<label class="stats-adjust-item" data-material-row="${stat}"><span>${tr(({ atp:'攻击药',dfp:'防御药',mst:'精神药',evp:'回避药',lck:'幸运药' })[stat], ({ atp:'Power',dfp:'Defense',mst:'Mind',evp:'Evade',lck:'Luck' })[stat])}</span>${slider('materials', stat, state.materials[stat], maxMaterials(stat), `mat-${stat}`)}</label>`).join('');
     const magControls = MAG.map(([key, stat, name]) => `<label class="stats-adjust-item"><span>${name}</span>${slider('mag', stat, state.mag[stat], maxMag(stat), `mag-${key}`)}</label>`).join('');
-    const gearControls = STATS.map(stat => `<label class="stats-gear-item" data-gear-row="${stat}"><span>${label(stat)}</span><input type="number" min="-9999" max="9999" step="1" value="${state.equipment[stat]}" data-gear="${stat}" aria-label="${esc(label(stat))} ${tr('其他装备修正', 'gear modifier')}"></label>`).join('');
+    const gearControls = state.units.map((id, slot) => `<label class="stats-gear-item"><span>${tr(`插件槽 ${slot + 1}`, `Unit slot ${slot + 1}`)}</span><select data-plugin="${slot}" aria-label="${tr(`插件槽 ${slot + 1}`, `Unit slot ${slot + 1}`)}">${pluginOptions(slot)}</select></label>`).join('');
 
     root.innerHTML = `<section class="stats-calculator">
       <header class="stats-topbar"><div class="stats-global-controls">${classControl}${rebirthControl}${talentControl}</div></header>
       <div class="stats-same-screen">
-        <section class="stats-panel stats-result-panel"><header><strong>${tr('六项属性（200级）', 'Stats (Level 200)')}</strong><small>${tr('其他装备修正已计入当前值与差值', 'Gear modifiers are included in the current value and gap')}</small></header><div class="stats-table-wrap"><table class="stats-table"><colgroup><col class="stats-label-column">${STATS.map(() => '<col class="stats-value-column">').join('')}</colgroup><thead><tr><th></th>${STATS.map(stat => `<th>${stat}<small>${label(stat)}</small></th>`).join('')}</tr></thead><tbody id="stats-rows"></tbody></table></div></section>
+        <section class="stats-panel stats-result-panel"><header><strong>${tr('六项属性（200级）', 'Stats (Level 200)')}</strong><small>${tr('插件加成已计入当前值与差值', 'Unit bonuses are included in the current value and gap')}</small></header><div class="stats-table-wrap"><table class="stats-table"><colgroup><col class="stats-label-column">${STATS.map(() => '<col class="stats-value-column">').join('')}</colgroup><thead><tr><th></th>${STATS.map(stat => `<th>${stat}<small>${label(stat)}</small></th>`).join('')}</tr></thead><tbody id="stats-rows"></tbody></table></div></section>
         <section class="stats-panel stats-material-panel"><header><div class="stats-card-title"><strong>${tr('常规能力药', 'Materials')}</strong><small id="mat-total"></small></div><button type="button" class="stats-clear" data-clear="materials">${tr('清零', 'Clear')}</button></header><div class="stats-adjust-list">${materials}</div></section>
         <section class="stats-panel stats-mag-panel"><header><div class="stats-card-title"><strong>MAG</strong><small id="mag-total"></small></div><button type="button" class="stats-clear" data-clear="mag">${tr('清零', 'Clear')}</button></header><div class="stats-adjust-list">${magControls}</div></section>
-        <section class="stats-panel stats-gear-panel"><header><strong>${tr('其他装备修正', 'Other gear modifiers')}</strong><button type="button" class="stats-clear" data-clear="gear">${tr('清零', 'Clear')}</button></header><div class="stats-gear-grid">${gearControls}</div><p>${tr('按游戏面板单位输入；计入当前值与差值，装备修正可突破白字上限。', 'Enter panel units; included in the current value and gap, and can exceed the white-stat cap.')}</p></section>
+        <section class="stats-panel stats-gear-panel"><header><strong>${tr('插件加成', 'Unit bonuses')}</strong><button type="button" class="stats-clear" data-clear="gear">${tr('清空', 'Clear')}</button></header><div class="stats-gear-grid">${gearControls}</div></section>
       </div>
       <details class="stats-notes"><summary>${tr('公式与资料说明', 'Formula and data notes')}</summary><ul>${data.notes.map((note, index) => `<li>${esc(language === 'cn' ? note : (data.notesEn?.[index] || note))}</li>`).join('')}</ul><p>${esc(language === 'cn' ? '初始白字上限为 0 时保持为 0；其他属性：最终上限 = floor(初始上限 × (1 + 5% × 转生次数)) + 三级技能树上限加成。CAST 的 MIND MAG 在白字封顶后加入最终精神力。' : data.formula.cap)}</p></details><p class="stats-message" id="stats-message" aria-live="polite"></p>
     </section>`;
@@ -110,7 +137,6 @@
     const character = data.classes.find(entry => entry.id === state.classId);
     const hideMstAdjustments = !(character?.caps.mst > 0);
     root.querySelector('[data-material-row="mst"]').hidden = hideMstAdjustments;
-    root.querySelector('[data-gear-row="mst"]').hidden = hideMstAdjustments;
     const rebirth = root.querySelector('[data-config="rebirth"]');
     rebirth.value = state.rebirth;
     root.querySelector('[data-config="classId"]').value = state.classId;
@@ -120,14 +146,19 @@
       input.value = state[kind][stat];
       input.max = kind === 'materials' ? maxMaterials(stat) : maxMag(stat);
     });
-    root.querySelectorAll('[data-gear]').forEach(input => { input.value = state.equipment[input.dataset.gear]; });
+    root.querySelectorAll('[data-plugin]').forEach(select => {
+      const slot = Number(select.dataset.plugin);
+      const valid = new Set(data.plugins.filter(plugin => Object.entries(effectivePluginStats(plugin)).some(([, value]) => value !== 0)).map(plugin => plugin.id));
+      if (state.units[slot] && !valid.has(state.units[slot])) state.units[slot] = '';
+      select.innerHTML = pluginOptions(slot);
+    });
     const materialTotal = MATERIALS.reduce((sum, stat) => sum + state.materials[stat], 0);
     const materialCap = data.rules.materialTotal + data.rules.materialPerRebirth * state.rebirth;
     const totalText = `${fmt(materialTotal)} / ${fmt(materialCap)} ${tr('颗常规药', 'materials')}`;
     root.querySelector('#mat-total').textContent = totalText;
     root.querySelector('#mag-total').textContent = `${MAG.reduce((sum, [, stat]) => sum + state.mag[stat], 0)} / ${data.rules.magTotal} Lv.`;
 
-    const result = CALC.calculate(data, state);
+    const result = CALC.calculate(data, { ...state, equipment: equipmentBonuses() });
     root.querySelector('#stats-rows').innerHTML = [
       `<tr><th>${tr('上限', 'Cap')}</th>${STATS.map(stat => `<td class="stats-cap">${fmt(result.stats[stat].maximum)}<small>${tr('（最大值）', '(Max)')}</small></td>`).join('')}</tr>`,
       `<tr><th>${tr('差值', 'Gap')}</th>${STATS.map(stat => { const value=result.stats[stat],gap=value.gap;const message=value.wasted>0?`${tr('溢出', 'Overflow')} ${fmt(value.wasted)}`:gap===0?tr('已满', 'Full'):`${tr('还差', 'Missing')} ${fmt(gap)}`;return `<td class="${value.wasted>0?'stats-overflow':gap===0?'stats-full':'stats-gap'}">${message}</td>`; }).join('')}</tr>`,
@@ -144,10 +175,6 @@
       const max = kind === 'materials' ? maxMaterials(stat) : maxMag(stat);
       state[kind][stat] = CALC.clamp(Math.trunc(Number(target.value) || 0), 0, max);
       update();
-    } else if (target.matches('[data-gear]')) {
-      if (target.value === '' || !Number.isFinite(Number(target.value))) return;
-      state.equipment[target.dataset.gear] = CALC.clamp(Math.trunc(Number(target.value)), -9999, 9999);
-      update();
     }
   }
 
@@ -156,12 +183,10 @@
     if (target.matches('[data-config="classId"]')) {
       state.classId = target.value;
       const unavailableMaterials = MATERIALS.filter(stat => !statAvailable(stat) && state.materials[stat] > 0);
-      const unavailableGear = !statAvailable('mst') && state.equipment.mst !== 0;
       unavailableMaterials.forEach(stat => { state.materials[stat] = 0; });
-      if (unavailableGear) state.equipment.mst = 0;
       normalizeMaterials();
-      root.querySelector('#stats-message').textContent = unavailableMaterials.length || unavailableGear
-        ? tr('该职业的白字精神上限为 0，精神药和其他装备精神修正已清除；仅保留 MIND MAG。', 'This class has a 0 white MST cap. Mind Materials and gear MST modifiers were cleared; only MIND MAG remains.')
+      root.querySelector('#stats-message').textContent = unavailableMaterials.length
+        ? tr('该职业的白字精神上限为 0，精神药已清除；仅保留 MIND MAG。', 'This class has a 0 white MST cap. Mind Materials were cleared; only MIND MAG remains.')
         : '';
     }
     else if (target.matches('[data-config="rebirth"]')) {
@@ -172,6 +197,7 @@
       const clipped = before - after;
       root.querySelector('#stats-message').textContent = clipped ? tr(`转生上限降低，常规药已自动减少 ${clipped} 颗。`, `Lower rebirth cap removed ${clipped} materials.`) : '';
     } else if (target.matches('[data-config="talents"]')) state.talentsEnabled = target.checked;
+    else if (target.matches('[data-plugin]')) state.units[Number(target.dataset.plugin)] = target.value;
     else if (target.matches('[data-adjust]') && target.type === 'number' && target.value === '') {
       const [kind, stat] = target.dataset.adjust.split('.');
       state[kind][stat] = 0;
@@ -184,7 +210,7 @@
     if (!button) return;
     if (button.dataset.clear === 'materials') MATERIALS.forEach(stat => { state.materials[stat] = 0; });
     else if (button.dataset.clear === 'mag') MAG.forEach(([, stat]) => { state.mag[stat] = 0; });
-    else if (button.dataset.clear === 'gear') STATS.forEach(stat => { state.equipment[stat] = 0; });
+    else if (button.dataset.clear === 'gear') state.units = Array(4).fill('');
     root.querySelector('#stats-message').textContent = '';
     update();
   }

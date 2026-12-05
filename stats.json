@@ -1,519 +1,545 @@
 {
   "source": "D 服 2026-11-24 登录下发的 PlyLevelTbl / ItemPMT；上限与计算方式读自 2026-11-30 运行中的客户端和插件",
-  "rules": {
-    "rebirthMax": 10,
-    "rebirthPct": 5,
-    "talentMax": 3,
-    "talentCap": {
-      "atp": 50,
-      "mst": 50,
-      "evp": 50,
-      "dfp": 10,
-      "ata": 20
+  "rules"     : {
+    "rebirthMax"        : 10,
+    "rebirthPct"        : 5,
+    "talentMax"         : 3,
+    "talentCap"         : {"atp": 50, "mst": 50, "evp": 50, "dfp": 10, "ata": 20},
+    "talentBase"        : {
+      "atp": [0, 25, 50, 75],
+      "mst": [0, 25, 50, 75],
+      "evp": [0, 25, 50, 75],
+      "dfp": [0,  5, 10, 20],
+      "ata": [0, 20, 40, 60]
     },
-    "talentBase": {
-      "atp": [
-        0,
-        25,
-        50,
-        75
-      ],
-      "mst": [
-        0,
-        25,
-        50,
-        75
-      ],
-      "evp": [
-        0,
-        25,
-        50,
-        75
-      ],
-      "dfp": [
-        0,
-        5,
-        10,
-        20
-      ],
-      "ata": [
-        0,
-        20,
-        40,
-        60
-      ]
-    },
-    "materialTotal": 250,
+    "materialTotal"     : 250,
     "materialPerRebirth": 20,
-    "materialGain": 2,
-    "magTotal": 200,
-    "mag": {
-      "dfp": 1,
-      "atp": 2,
-      "ata": 5,
-      "mst": 2
-    }
+    "materialGain"      : 2,
+    "magTotal"          : 200,
+    "mag"               : {"dfp": 1, "atp": 2, "ata": 5, "mst": 2}
   },
-  "notes": [
+  "notes"     : [
     "显示职业 200 级的 ATP、DFP、MST、ATA、EVP、LCK 六项属性；ATA 按空手命中换算为面板值。",
     "白字由基础值、能力药、MAG 和技能树加成构成，并受属性上限限制。",
     "转生会提高属性上限；启用技能树时按三级计算，LCK 不受该技能树加成；CAST 的白字 MST 上限为 0。",
     "五种常规能力药共用总上限（250 颗，每转增加 20 颗），每颗增加 2 点；CAST 不能分配精神药。MAG 总等级不超过 200，MIND MAG 可在白字上限外增加 CAST 的精神力。",
-    "其他装备修正在白字封顶后计入当前值，并参与差值和溢出计算。"
+    "插件加成在白字封顶后计入当前值，并参与差值和溢出计算。"
   ],
   "fieldUnits": {
-    "范围": "六项白字属性按游戏面板括号内数值展示；装备修正计入当前值及与上限的差值。",
+    "范围"    : "六项白字属性按游戏面板括号内数值展示；插件加成计入当前值及与上限的差值。",
     "命中单位": "ATA 内部表值是面板值的 10 倍；面板命中 = floor((内部白字 + 空手命中) / 10)。",
     "职业数据": "classes[].base200 是 200 级成长值；classes[].caps 是 0 转、无技能树时的初始上限。",
     "上限顺序": "初始白字上限为 0 时保持为 0；其他属性先按转生提高初始上限并向下取整，再添加技能树上限加成。MIND MAG 可在白字上限外增加 CAST 的精神力。"
   },
-  "formulas": {
+  "formulas"  : {
     "说明": "统计 ATP、DFP、MST、ATA、EVP、LCK。ATA 的内部角色表值为面板值的 10 倍。",
     "白字": "cap 大于 0 时，白字 = clamp(base200 + 能力药 + MAG + talentBase, 0, cap)；cap 为 0 时白字 = 0。CAST 的 MIND MAG 在白字封顶后加入最终值。",
     "上限": "初始白字上限为 0 时 cap 保持为 0；其他属性 cap = floor(initialCap × (100 + 5 × rebirths) / 100) + talentLevel × talentCap。转生 0–10 级；技能树启用时等级固定为 3，关闭时为 0；LCK 无技能树加成。",
-    "面板值": "ATP = white + unarmedAtpMax；ATA = floor((white + unarmedAta) / 10)；其他属性 = white。",
-    "能力药": "ATP、DFP、MST、EVP、LCK 共用 250 + 20 × 转生颗总上限；每种药单项不超过 255 颗；每颗 +2。",
-    "MAG": "DEF→DFP、POW→ATP、DEX→ATA、MIND→MST；四项等级总和不超过 200。",
-    "其他装备": "白字封顶后加上装备修正，最终当前值与上限差值均包含装备修正。"
+    "面板值"  : "ATP = white + unarmedAtpMax；ATA = floor((white + unarmedAta) / 10)；其他属性 = white。",
+    "能力药"  : "ATP、DFP、MST、EVP、LCK 共用 250 + 20 × 转生颗总上限；每种药单项不超过 255 颗；每颗 +2。",
+    "MAG"     : "DEF→DFP、POW→ATP、DEX→ATA、MIND→MST；四项等级总和不超过 200。",
+    "插件加成": "最多选择 4 个 Vita 插件；数据集中维护于 plugins。插件属性加成在白字封顶后加入最终值，计入差值与溢出；条件类插件按所列条件满足时计算。"
   },
-  "classes": [
+  "plugins"   :   [
+      {
+          "id": "01034E",
+          "name": "Adept",
+          "nameZh": "超能增幅器",
+          "stats": {
+              "atp": 10,
+              "dfp": 10,
+              "mst": 10,
+              "ata": 20,
+              "evp": 10,
+              "lck": 10
+          }
+      },
+      {
+          "id": "01035B",
+          "name": "Centurion/Ability",
+          "nameZh": "百人长/全能力",
+          "stats": {
+              "atp": 30,
+              "dfp": 30,
+              "mst": 30,
+              "ata": 2,
+              "evp": 30,
+              "lck": 30
+          }
+      },
+      {
+          "id": "010320",
+          "name": "God/Ability",
+          "nameZh": "天神级/全能力",
+          "stats": {
+              "atp": 20,
+              "dfp": 20,
+              "mst": 20,
+              "evp": 20,
+              "lck": 20
+          }
+      },
+      {
+          "id": "010355",
+          "name": "Heavenly/Mind",
+          "nameZh": "天堂级/精神",
+          "stats": {
+              "mst": 45
+          }
+      },
+      {
+          "id": "010356",
+          "name": "Heavenly/Arms",
+          "nameZh": "天堂级/命中",
+          "stats": {
+              "ata": 25
+          }
+      },
+      {
+          "id": "010358",
+          "name": "Heavenly/Body",
+          "nameZh": "天堂级/防御",
+          "stats": {
+              "dfp": 55
+          }
+      },
+      {
+          "id": "010357",
+          "name": "Heavenly/Legs",
+          "nameZh": "天堂级/回避",
+          "stats": {
+              "evp": 55
+          }
+      },
+      {
+          "id": "010359",
+          "name": "Heavenly/Luck",
+          "nameZh": "天堂级/运",
+          "stats": {
+              "lck": 40
+          }
+      },
+      {
+          "id": "010354",
+          "name": "Heavenly/Power",
+          "nameZh": "天堂级/攻击",
+          "stats": {
+              "atp": 55
+          }
+      },
+      {
+          "id": "01031C",
+          "name": "Angel/Luck",
+          "nameZh": "天使级/运",
+          "stats": {
+              "lck": 5
+          }
+      },
+      {
+          "id": "010306",
+          "name": "Angel/Mind",
+          "nameZh": "天使级/精神",
+          "stats": {
+              "mst": 15
+          }
+      },
+      {
+          "id": "01030A",
+          "name": "Elf/Arm",
+          "nameZh": "妖精级/命中",
+          "stats": {
+              "ata": 7
+          }
+      },
+      {
+          "id": "01030E",
+          "name": "Elf/Legs",
+          "nameZh": "妖精级/回避",
+          "stats": {
+              "evp": 30
+          }
+      },
+      {
+          "id": "010309",
+          "name": "General/Arm",
+          "nameZh": "将军级/命中",
+          "stats": {
+              "ata": 5
+          }
+      },
+      {
+          "id": "010319",
+          "name": "General/Body",
+          "nameZh": "将军级/防御",
+          "stats": {
+              "dfp": 20
+          }
+      },
+      {
+          "id": "01030D",
+          "name": "General/Legs",
+          "nameZh": "将军级/回避",
+          "stats": {
+              "evp": 20
+          }
+      },
+      {
+          "id": "010305",
+          "name": "General/Mind",
+          "nameZh": "将军级/精神",
+          "stats": {
+              "mst": 10
+          }
+      },
+      {
+          "id": "010301",
+          "name": "General/Power",
+          "nameZh": "将军级/攻击",
+          "stats": {
+              "atp": 10
+          }
+      },
+      {
+          "id": "01030B",
+          "name": "God/Arm",
+          "nameZh": "天神级/命中",
+          "stats": {
+              "ata": 15
+          }
+      },
+      {
+          "id": "01031B",
+          "name": "God/Body",
+          "nameZh": "天神级/防御",
+          "stats": {
+              "dfp": 50
+          }
+      },
+      {
+          "id": "01030F",
+          "name": "God/Legs",
+          "nameZh": "天神级/回避",
+          "stats": {
+              "evp": 50
+          }
+      },
+      {
+          "id": "01031D",
+          "name": "God/Luck",
+          "nameZh": "天神级/运",
+          "stats": {
+              "lck": 30
+          }
+      },
+      {
+          "id": "010307",
+          "name": "God/Mind",
+          "nameZh": "天神级/精神",
+          "stats": {
+              "mst": 40
+          }
+      },
+      {
+          "id": "010303",
+          "name": "God/Power",
+          "nameZh": "天神级/攻击",
+          "stats": {
+              "atp": 50
+          }
+      },
+      {
+          "id": "010300",
+          "name": "Knight/Power",
+          "nameZh": "骑士级/攻击",
+          "stats": {
+              "atp": 5
+          }
+      },
+      {
+          "id": "010308",
+          "name": "Marksman/Arm",
+          "nameZh": "射手级/命中",
+          "stats": {
+              "ata": 3
+          }
+      },
+      {
+          "id": "01031A",
+          "name": "Metal/Body",
+          "nameZh": "金属级/防御",
+          "stats": {
+              "dfp": 30
+          }
+      },
+      {
+          "id": "010302",
+          "name": "Ogre/Power",
+          "nameZh": "巨人级/攻击",
+          "stats": {
+              "atp": 15
+          }
+      },
+      {
+          "id": "010304",
+          "name": "Priest/Mind",
+          "nameZh": "祭司级/精神",
+          "stats": {
+              "mst": 5
+          }
+      },
+      {
+          "id": "01030C",
+          "name": "Thief/Legs",
+          "nameZh": "盗贼级/回避",
+          "stats": {
+              "evp": 10
+          }
+      },
+      {
+          "id": "010318",
+          "name": "Warrior/Body",
+          "nameZh": "武士级/防御",
+          "stats": {
+              "dfp": 10
+          }
+      },
+      {
+          "id": "010373",
+          "name": "Mistletoe",
+          "nameZh": "槲寄生",
+          "stats": {
+              "dfp": 20,
+              "evp": 20
+          }
+      },
+      {
+          "id": "010375",
+          "name": "Sleigh Bell",
+          "nameZh": "雪橇铃",
+          "stats": {
+              "dfp": 10,
+              "evp": 20,
+              "lck": 10
+          }
+      },
+      {
+          "id": "010374",
+          "name": "Warm Mittens",
+          "nameZh": "暖手套",
+          "stats": {
+              "atp": 20,
+              "ata": 5,
+              "evp": 15
+          }
+      },
+      {
+          "id": "010349",
+          "name": "V101",
+          "nameZh": "Ｖ１０１",
+          "stats": {
+              "atp": 15,
+              "dfp": 15,
+              "ata": 1,
+              "evp": 15,
+              "lck": 15
+          },
+          "conditionZh": "不增加 MST；ATA +1 依 Vita 描述记载。"
+      },
+      {
+          "id": "010350",
+          "name": "Proof of Sword-Saint",
+          "nameZh": "剑圣之证",
+          "stats": {
+              "ata": 30,
+              "dfp": -20,
+              "evp": 60
+          },
+          "conditionZh": "装备剑、军刀或双剑时生效。",
+          "conditionEn": "Active with a saber, sword, or twin sword."
+      },
+      {
+          "id": "01034F",
+          "name": "Swordsman Lore",
+          "nameZh": "剑士的心得",
+          "stats": {
+              "ata": 10
+          },
+          "conditionZh": "装备军刀、剑或双剑时生效。",
+          "conditionEn": "Active with a saber, sword, or twin sword."
+      },
+      {
+          "id": "010348",
+          "name": "Yasakani Magatama",
+          "nameZh": "八坂琼勾玉",
+          "stats": {
+              "ata": 30
+          },
+          "conditionZh": "与草薙剑 Kusanagi 同时使用时生效。",
+          "conditionEn": "Active when used with Kusanagi."
+      }
+  ],
+  "classes"   : [
     {
-      "id": "HUmar",
-      "zh": "人类男战士",
-      "type": "HU",
-      "maxLevel": 200,
-      "base200": {
-        "atp": 933,
-        "dfp": 422,
-        "mst": 594,
-        "ata": 1098,
-        "evp": 682,
-        "lck": 10
-      },
-      "caps": {
-        "atp": 1387,
-        "dfp": 579,
-        "mst": 732,
-        "ata": 1355,
-        "evp": 756,
-        "lck": 100
-      },
-      "unarmedAta": 650,
+      "id"           : "HUmar",
+      "zh"           : "人类男战士",
+      "type"         : "HU",
+      "maxLevel"     : 200,
+      "base200"      : {"atp": 933, "dfp": 422, "mst": 594, "ata": 1098, "evp": 682, "lck": 10},
+      "caps"         : {"atp": 1387, "dfp": 579, "mst": 732, "ata": 1355, "evp": 756, "lck": 100},
+      "unarmedAta"   : 650,
       "unarmedAtpMax": 10,
-      "initialCaps": {
-        "atp": 1387,
-        "dfp": 579,
-        "mst": 732,
-        "ata": 1355,
-        "evp": 756,
-        "lck": 100
-      }
+      "initialCaps"  : {"atp": 1387, "dfp": 579, "mst": 732, "ata": 1355, "evp": 756, "lck": 100}
     },
     {
-      "id": "HUnewearl",
-      "zh": "新人类女战士",
-      "type": "HU",
-      "maxLevel": 200,
-      "base200": {
-        "atp": 825,
-        "dfp": 538,
-        "mst": 885,
-        "ata": 869,
-        "evp": 666,
-        "lck": 10
-      },
-      "caps": {
-        "atp": 1227,
-        "dfp": 589,
-        "mst": 1177,
-        "ata": 1388,
-        "evp": 811,
-        "lck": 100
-      },
-      "unarmedAta": 610,
+      "id"           : "HUnewearl",
+      "zh"           : "新人类女战士",
+      "type"         : "HU",
+      "maxLevel"     : 200,
+      "base200"      : {"atp": 825, "dfp": 538, "mst": 885, "ata": 869, "evp": 666, "lck": 10},
+      "caps"         : {"atp": 1227, "dfp": 589, "mst": 1177, "ata": 1388, "evp": 811, "lck": 100},
+      "unarmedAta"   : 610,
       "unarmedAtpMax": 10,
-      "initialCaps": {
-        "atp": 1227,
-        "dfp": 589,
-        "mst": 1177,
-        "ata": 1388,
-        "evp": 811,
-        "lck": 100
-      }
+      "initialCaps"  : {"atp": 1227, "dfp": 589, "mst": 1177, "ata": 1388, "evp": 811, "lck": 100}
     },
     {
-      "id": "HUcast",
-      "zh": "机械男战士",
-      "type": "HU",
-      "maxLevel": 200,
-      "base200": {
-        "atp": 1136,
-        "dfp": 501,
-        "mst": 0,
-        "ata": 977,
-        "evp": 585,
-        "lck": 10
-      },
-      "caps": {
-        "atp": 1629,
-        "dfp": 601,
-        "mst": 0,
-        "ata": 1300,
-        "evp": 660,
-        "lck": 100
-      },
-      "unarmedAta": 610,
+      "id"           : "HUcast",
+      "zh"           : "机械男战士",
+      "type"         : "HU",
+      "maxLevel"     : 200,
+      "base200"      : {"atp": 1136, "dfp": 501, "mst": 0, "ata": 977, "evp": 585, "lck": 10},
+      "caps"         : {"atp": 1629, "dfp": 601, "mst": 0, "ata": 1300, "evp": 660, "lck": 100},
+      "unarmedAta"   : 610,
       "unarmedAtpMax": 10,
-      "initialCaps": {
-        "atp": 1629,
-        "dfp": 601,
-        "mst": 0,
-        "ata": 1300,
-        "evp": 660,
-        "lck": 100
-      }
+      "initialCaps"  : {"atp": 1629, "dfp": 601, "mst": 0, "ata": 1300, "evp": 660, "lck": 100}
     },
     {
-      "id": "RAmar",
-      "zh": "人类男枪手",
-      "type": "RA",
-      "maxLevel": 200,
-      "base200": {
-        "atp": 801,
-        "dfp": 359,
-        "mst": 505,
-        "ata": 1543,
-        "evp": 639,
-        "lck": 10
-      },
-      "caps": {
-        "atp": 1255,
-        "dfp": 515,
-        "mst": 665,
-        "ata": 1739,
-        "evp": 715,
-        "lck": 100
-      },
-      "unarmedAta": 760,
+      "id"           : "RAmar",
+      "zh"           : "人类男枪手",
+      "type"         : "RA",
+      "maxLevel"     : 200,
+      "base200"      : {"atp": 801, "dfp": 359, "mst": 505, "ata": 1543, "evp": 639, "lck": 10},
+      "caps"         : {"atp": 1255, "dfp": 515, "mst": 665, "ata": 1739, "evp": 715, "lck": 100},
+      "unarmedAta"   : 760,
       "unarmedAtpMax": 5,
-      "initialCaps": {
-        "atp": 1255,
-        "dfp": 515,
-        "mst": 665,
-        "ata": 1739,
-        "evp": 715,
-        "lck": 100
-      }
+      "initialCaps"  : {"atp": 1255, "dfp": 515, "mst": 665, "ata": 1739, "evp": 715, "lck": 100}
     },
     {
-      "id": "RAcast",
-      "zh": "机械男枪手",
-      "type": "RA",
-      "maxLevel": 200,
-      "base200": {
-        "atp": 854,
-        "dfp": 505,
-        "mst": 0,
-        "ata": 1284,
-        "evp": 626,
-        "lck": 10
-      },
-      "caps": {
-        "atp": 1345,
-        "dfp": 606,
-        "mst": 0,
-        "ata": 1530,
-        "evp": 699,
-        "lck": 100
-      },
-      "unarmedAta": 710,
+      "id"           : "RAcast",
+      "zh"           : "机械男枪手",
+      "type"         : "RA",
+      "maxLevel"     : 200,
+      "base200"      : {"atp": 854, "dfp": 505, "mst": 0, "ata": 1284, "evp": 626, "lck": 10},
+      "caps"         : {"atp": 1345, "dfp": 606, "mst": 0, "ata": 1530, "evp": 699, "lck": 100},
+      "unarmedAta"   : 710,
       "unarmedAtpMax": 5,
-      "initialCaps": {
-        "atp": 1345,
-        "dfp": 606,
-        "mst": 0,
-        "ata": 1530,
-        "evp": 699,
-        "lck": 100
-      }
+      "initialCaps"  : {"atp": 1345, "dfp": 606, "mst": 0, "ata": 1530, "evp": 699, "lck": 100}
     },
     {
-      "id": "RAcaseal",
-      "zh": "机械女枪手",
-      "type": "RA",
-      "maxLevel": 200,
-      "base200": {
-        "atp": 770,
-        "dfp": 562,
-        "mst": 0,
-        "ata": 1352,
-        "evp": 713,
-        "lck": 10
-      },
-      "caps": {
-        "atp": 1170,
-        "dfp": 688,
-        "mst": 0,
-        "ata": 1580,
-        "evp": 787,
-        "lck": 100
-      },
-      "unarmedAta": 730,
+      "id"           : "RAcaseal",
+      "zh"           : "机械女枪手",
+      "type"         : "RA",
+      "maxLevel"     : 200,
+      "base200"      : {"atp": 770, "dfp": 562, "mst": 0, "ata": 1352, "evp": 713, "lck": 10},
+      "caps"         : {"atp": 1170, "dfp": 688, "mst": 0, "ata": 1580, "evp": 787, "lck": 100},
+      "unarmedAta"   : 730,
       "unarmedAtpMax": 5,
-      "initialCaps": {
-        "atp": 1170,
-        "dfp": 688,
-        "mst": 0,
-        "ata": 1580,
-        "evp": 787,
-        "lck": 100
-      }
+      "initialCaps"  : {"atp": 1170, "dfp": 688, "mst": 0, "ata": 1580, "evp": 787, "lck": 100}
     },
     {
-      "id": "FOmarl",
-      "zh": "人类女魔法师",
-      "type": "FO",
-      "maxLevel": 200,
-      "base200": {
-        "atp": 718,
-        "dfp": 351,
-        "mst": 934,
-        "ata": 829,
-        "evp": 513,
-        "lck": 10
-      },
-      "caps": {
-        "atp": 869,
-        "dfp": 498,
-        "mst": 1284,
-        "ata": 1088,
-        "evp": 588,
-        "lck": 100
-      },
-      "unarmedAta": 620,
+      "id"           : "FOmarl",
+      "zh"           : "人类女魔法师",
+      "type"         : "FO",
+      "maxLevel"     : 200,
+      "base200"      : {"atp": 718, "dfp": 351, "mst": 934, "ata": 829, "evp": 513, "lck": 10},
+      "caps"         : {"atp": 869, "dfp": 498, "mst": 1284, "ata": 1088, "evp": 588, "lck": 100},
+      "unarmedAta"   : 620,
       "unarmedAtpMax": 3,
-      "initialCaps": {
-        "atp": 869,
-        "dfp": 498,
-        "mst": 1284,
-        "ata": 1088,
-        "evp": 588,
-        "lck": 100
-      }
+      "initialCaps"  : {"atp": 869, "dfp": 498, "mst": 1284, "ata": 1088, "evp": 588, "lck": 100}
     },
     {
-      "id": "FOnewm",
-      "zh": "新人类男魔法师",
-      "type": "FO",
-      "maxLevel": 200,
-      "base200": {
-        "atp": 610,
-        "dfp": 408,
-        "mst": 1098,
-        "ata": 680,
-        "evp": 531,
-        "lck": 10
-      },
-      "caps": {
-        "atp": 811,
-        "dfp": 463,
-        "mst": 1500,
-        "ata": 1200,
-        "evp": 679,
-        "lck": 100
-      },
-      "unarmedAta": 600,
+      "id"           : "FOnewm",
+      "zh"           : "新人类男魔法师",
+      "type"         : "FO",
+      "maxLevel"     : 200,
+      "base200"      : {"atp": 610, "dfp": 408, "mst": 1098, "ata": 680, "evp": 531, "lck": 10},
+      "caps"         : {"atp": 811, "dfp": 463, "mst": 1500, "ata": 1200, "evp": 679, "lck": 100},
+      "unarmedAta"   : 600,
       "unarmedAtpMax": 3,
-      "initialCaps": {
-        "atp": 811,
-        "dfp": 463,
-        "mst": 1500,
-        "ata": 1200,
-        "evp": 679,
-        "lck": 100
-      }
+      "initialCaps"  : {"atp": 811, "dfp": 463, "mst": 1500, "ata": 1200, "evp": 679, "lck": 100}
     },
     {
-      "id": "FOnewearl",
-      "zh": "新人类女魔法师",
-      "type": "FO",
-      "maxLevel": 200,
-      "base200": {
-        "atp": 480,
-        "dfp": 334,
-        "mst": 1200,
-        "ata": 736,
-        "evp": 735,
-        "lck": 10
-      },
-      "caps": {
-        "atp": 580,
-        "dfp": 390,
-        "mst": 1750,
-        "ata": 1260,
-        "evp": 883,
-        "lck": 100
-      },
-      "unarmedAta": 600,
+      "id"           : "FOnewearl",
+      "zh"           : "新人类女魔法师",
+      "type"         : "FO",
+      "maxLevel"     : 200,
+      "base200"      : {"atp": 480, "dfp": 334, "mst": 1200, "ata": 736, "evp": 735, "lck": 10},
+      "caps"         : {"atp": 580, "dfp": 390, "mst": 1750, "ata": 1260, "evp": 883, "lck": 100},
+      "unarmedAta"   : 600,
       "unarmedAtpMax": 3,
-      "initialCaps": {
-        "atp": 580,
-        "dfp": 390,
-        "mst": 1750,
-        "ata": 1260,
-        "evp": 883,
-        "lck": 100
-      }
+      "initialCaps"  : {"atp": 580, "dfp": 390, "mst": 1750, "ata": 1260, "evp": 883, "lck": 100}
     },
     {
-      "id": "HUcaseal",
-      "zh": "机械女战士",
-      "type": "HU",
-      "maxLevel": 200,
-      "base200": {
-        "atp": 891,
-        "dfp": 399,
-        "mst": 0,
-        "ata": 1169,
-        "evp": 777,
-        "lck": 10
-      },
-      "caps": {
-        "atp": 1291,
-        "dfp": 525,
-        "mst": 0,
-        "ata": 1500,
-        "evp": 877,
-        "lck": 100
-      },
-      "unarmedAta": 680,
+      "id"           : "HUcaseal",
+      "zh"           : "机械女战士",
+      "type"         : "HU",
+      "maxLevel"     : 200,
+      "base200"      : {"atp": 891, "dfp": 399, "mst": 0, "ata": 1169, "evp": 777, "lck": 10},
+      "caps"         : {"atp": 1291, "dfp": 525, "mst": 0, "ata": 1500, "evp": 877, "lck": 100},
+      "unarmedAta"   : 680,
       "unarmedAtpMax": 10,
-      "initialCaps": {
-        "atp": 1291,
-        "dfp": 525,
-        "mst": 0,
-        "ata": 1500,
-        "evp": 877,
-        "lck": 100
-      }
+      "initialCaps"  : {"atp": 1291, "dfp": 525, "mst": 0, "ata": 1500, "evp": 877, "lck": 100}
     },
     {
-      "id": "FOmar",
-      "zh": "人类男魔法师",
-      "type": "FO",
-      "maxLevel": 200,
-      "base200": {
-        "atp": 750,
-        "dfp": 321,
-        "mst": 990,
-        "ata": 769,
-        "evp": 551,
-        "lck": 10
-      },
-      "caps": {
-        "atp": 999,
-        "dfp": 470,
-        "mst": 1340,
-        "ata": 1010,
-        "evp": 651,
-        "lck": 100
-      },
-      "unarmedAta": 620,
+      "id"           : "FOmar",
+      "zh"           : "人类男魔法师",
+      "type"         : "FO",
+      "maxLevel"     : 200,
+      "base200"      : {"atp": 750, "dfp": 321, "mst": 990, "ata": 769, "evp": 551, "lck": 10},
+      "caps"         : {"atp": 999, "dfp": 470, "mst": 1340, "ata": 1010, "evp": 651, "lck": 100},
+      "unarmedAta"   : 620,
       "unarmedAtpMax": 3,
-      "initialCaps": {
-        "atp": 999,
-        "dfp": 470,
-        "mst": 1340,
-        "ata": 1010,
-        "evp": 651,
-        "lck": 100
-      }
+      "initialCaps"  : {"atp": 999, "dfp": 470, "mst": 1340, "ata": 1010, "evp": 651, "lck": 100}
     },
     {
-      "id": "RAmarl",
-      "zh": "人类女枪手",
-      "type": "RA",
-      "maxLevel": 200,
-      "base200": {
-        "atp": 738,
-        "dfp": 426,
-        "mst": 732,
-        "ata": 1487,
-        "evp": 798,
-        "lck": 10
-      },
-      "caps": {
-        "atp": 1140,
-        "dfp": 577,
-        "mst": 1031,
-        "ata": 1730,
-        "evp": 900,
-        "lck": 100
-      },
-      "unarmedAta": 680,
+      "id"           : "RAmarl",
+      "zh"           : "人类女枪手",
+      "type"         : "RA",
+      "maxLevel"     : 200,
+      "base200"      : {"atp": 738, "dfp": 426, "mst": 732, "ata": 1487, "evp": 798, "lck": 10},
+      "caps"         : {"atp": 1140, "dfp": 577, "mst": 1031, "ata": 1730, "evp": 900, "lck": 100},
+      "unarmedAta"   : 680,
       "unarmedAtpMax": 5,
-      "initialCaps": {
-        "atp": 1140,
-        "dfp": 577,
-        "mst": 1031,
-        "ata": 1730,
-        "evp": 900,
-        "lck": 100
-      }
+      "initialCaps"  : {"atp": 1140, "dfp": 577, "mst": 1031, "ata": 1730, "evp": 900, "lck": 100}
     }
   ],
   "attributes": [
     {
-      "id": "atp",
-      "name": "ATP",
-      "unit": "角色值（最终面板含空手攻击+10）",
+      "id"             : "atp",
+      "name"           : "ATP",
+      "unit"           : "角色值（最终面板含空手攻击+10）",
       "sourceAvailable": true,
-      "hasWhiteCap": true
+      "hasWhiteCap"    : true
     },
+    {"id": "dfp", "name": "DFP", "unit": "角色值", "sourceAvailable": true, "hasWhiteCap": true},
+    {"id": "mst", "name": "MST", "unit": "角色值", "sourceAvailable": true, "hasWhiteCap": true},
     {
-      "id": "dfp",
-      "name": "DFP",
-      "unit": "角色值",
+      "id"             : "ata",
+      "name"           : "ATA",
+      "unit"           : "内部表值×10；最终面板向下取整",
       "sourceAvailable": true,
-      "hasWhiteCap": true
+      "hasWhiteCap"    : true
     },
-    {
-      "id": "mst",
-      "name": "MST",
-      "unit": "角色值",
-      "sourceAvailable": true,
-      "hasWhiteCap": true
-    },
-    {
-      "id": "ata",
-      "name": "ATA",
-      "unit": "内部表值×10；最终面板向下取整",
-      "sourceAvailable": true,
-      "hasWhiteCap": true
-    },
-    {
-      "id": "evp",
-      "name": "EVP",
-      "unit": "角色值",
-      "sourceAvailable": true,
-      "hasWhiteCap": true
-    },
-    {
-      "id": "lck",
-      "name": "LCK",
-      "unit": "角色值",
-      "sourceAvailable": true,
-      "hasWhiteCap": true
-    }
+    {"id": "evp", "name": "EVP", "unit": "角色值", "sourceAvailable": true, "hasWhiteCap": true},
+    {"id": "lck", "name": "LCK", "unit": "角色值", "sourceAvailable": true, "hasWhiteCap": true}
   ],
-  "notesEn": [
+  "notesEn"   : [
     "Shows ATP, DFP, MST, ATA, EVP, and LCK at level 200; ATA is converted to the panel value using unarmed ATA.",
     "White stats combine base values, materials, MAG, and talent bonuses, and are limited by the stat cap.",
     "Rebirth raises stat caps. When enabled, talents are calculated at level 3; LCK receives no bonus from this talent tree. CAST white MST cap is 0.",
     "Five regular materials share a total limit of 250, increased by 20 per rebirth. Each adds 2 points; CAST cannot allocate Mind Materials. Total MAG level cannot exceed 200, and MIND MAG adds CAST MST after the white-stat cap.",
     "Gear modifiers are added after the white-stat cap and count toward the current value, gap, and overflow."
   ],
-  "formula": {
+  "formula"   : {
     "cap": "If baseCap is 0, the white-stat cap remains 0. Otherwise: floor(baseCap × (1 + 5% × rebirths)) + level-3 talent cap bonus. MIND MAG adds CAST MST after the white-stat cap.",
     "white": "If cap > 0: white = clamp(base200 + materials + MAG + talentBase, 0, cap). If cap = 0: white = 0. final = white + post-cap MAG + gear; gap = max(0, cap - final); overflow = max(0, final - cap).",
     "mag": "Mag等级 * rules.mag[k](DEF->dfp, POW->atp, DEX->ata, MIND->mst)",
