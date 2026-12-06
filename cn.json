@@ -137,7 +137,7 @@
         "008C05": "C.A.R.D.－棕狂熊",
         "008C0A": "C.A.R.D.－剑魔",
         "008C09": "C.A.R.D.－厄普西隆",
-        "008C0C": "C.A.R.D.－圣之水晶",
+        "008C0C": "C.A.R.D.－姬蜂",
         "008C08": "C.A.R.D.－毁灭法师",
         "008C0B": "C.A.R.D.－雷暴巨猿",
         "008C0D": "C.A.R.D.－恶镰死神",
@@ -1319,7 +1319,17 @@
         "031504": "V服圣诞礼物（新手）",
         "031820": "圣诞帽细胞",
         "031029": "雪球",
-        "031821": "雪人细胞"
+        "031821": "雪人细胞",
+        "00030A": "埃奇·奎利亚",
+        "00070F": "恩菲尔德",
+        "00060A": "H44 密苏里",
+        "002003": "灵魂凤凰",
+        "000710": "Ult的纪念品",
+        "00DD0D": "瓦尔炮击形态",
+        "010164": "D-PARTS ver3.00",
+        "010376": "支援补给",
+        "03102A": "非法零件",
+        "03102B": "Ult的数据"
     },
     "enemies": {
         "AL_RAPPY": {
@@ -2622,7 +2632,102 @@
         "While your vortex is up, your weapon attacks deal 20% more damage. The vortex is 50% bigger and follows you.": "漩涡持续期间，武器攻击伤害提高20%。漩涡范围扩大50%，并会跟随你移动。",
         "With Kotetsu the vortex hits every 1 second. Using the special again while it is up raises it to Lv.2 (every 0.7 seconds), then Lv.3 (every 0.4 seconds).": "激活古铁时，漩涡每1秒造成一次伤害。漩涡存在期间再次使用特殊攻击，可将其提升至Lv.2（每0.7秒攻击一次），再提升至Lv.3（每0.4秒攻击一次）。",
         "Chain Reaction: an enemy defeated by a bomblet or a barrage rocket bursts into 3 more bomblets.": "连锁反应：被小型炸弹或齐射火箭击败的敌人会爆裂，并额外生成3枚小型炸弹。",
-        "Lock-on barrage: hold the heavy attack to mark up to 6 enemies in front of you. Let go to fire a homing rocket at each, with heavy-attack power.": "锁定齐射：按住重攻击可标记前方最多6名敌人。松开按键后，会向每个目标发射一枚追踪火箭，造成重攻击伤害。"
+        "Lock-on barrage: hold the heavy attack to mark up to 6 enemies in front of you. Let go to fire a homing rocket at each, with heavy-attack power.": "锁定齐射：按住重攻击可标记前方最多6名敌人。松开按键后，会向每个目标发射一枚追踪火箭，造成重攻击伤害。",
+        "Open an Altera X-mas Present from your inventory: 1.14% chance.": "从背包中开启V服圣诞礼物：概率为1.14%。",
+        "Special attack: Rage Dance. Five stabs and a shot that deal 250% of a normal hit in total. It costs 15 TP.": "特殊攻击：怒舞。连续刺击5次并射出一发子弹，总伤害相当于普通攻击的250%，消耗15 TP。",
+        "Special attack: Laser Charged Shot II. Deals 150% normal attack damage. It costs 25 TP.": "特殊攻击：激光蓄力射击II。造成普通攻击150%的伤害，消耗25 TP。",
+        "Each enemy a normal or heavy shot hits restores 2 TP.": "普通攻击或重攻击每命中一名敌人，恢复2 TP。",
+        "Each napalm burn on an enemy restores 1 TP.": "每次燃烧弹对敌人造成燃烧效果，恢复1 TP。",
+        "Special attack: hold the button to fire both daggers like a mechgun, at 60% power, turning to face each shot. The shots reach as far as a Shot, and each one costs 1 TP.": "特殊攻击：按住按键可像机枪一样射出双匕首，威力为60%，每次射击都会转向目标。射程与散弹枪相同，每发消耗1 TP。",
+        "Catalyst: Psycho Gun Mod (HUcaseal only). Defeat 700 enemies with the special attack as a HUcaseal to unlock it for your account. Other classes get no catalyst effect.": "催化剂：精神枪改造（仅机械女战士）。使用特殊攻击击败700名敌人，即可为账号解锁此效果。其他职业无法触发催化效果。",
+        "Psycho Gun Mod: Edge Quolia deals 10% more damage, and the special attack's shots pierce every enemy in their path. Every 6 hits with the daggers power up the special attack's shots by 30% for 30 seconds.": "精神枪改造：埃奇·奎利亚的伤害提高10%，特殊攻击的子弹可贯穿路径上的所有敌人。双匕首每命中6次，特殊攻击子弹威力提高30%，持续30秒。",
+        "Use Illegal Parts on an equipped regular mechgun (Mechgun, Assault, Repeater, Gatling or Vulcan) at its max grind as a Lv.125+ HUcaseal. Percentages are kept and the new weapon starts at +0.": "等级125以上的机械女战士可对已装备且强化至最大值的普通机枪（机枪、突击、连发、加特林或火神）使用非法零件。百分比属性会保留，新武器从+0开始。",
+        "Special attack: Anga Grudda. One press plays six strikes. Each strike hits up to 5 enemies with heavy-attack power, one hit each even on an enemy with several body parts. It costs 35 TP.": "特殊攻击：安迦·格鲁达。按下一次发动6次斩击，每次斩击均以重攻击威力命中最多5名敌人；即使敌人有多个部位，每名敌人也只会被击中一次。消耗35 TP。",
+        "While Desert Rift is active, each normal or heavy attack hit on an enemy restores 5 TP.": "沙漠裂隙效果期间，普通攻击或重攻击每命中敌人一次，恢复5 TP。",
+        "Fires like the Rianov 303SNR-5 and reaches as far as Southern Cross.": "射击方式与莱阿诺夫３０３ＳＮＲ－５相同，射程与南十字相同。",
+        "Every shot pierces through enemies.": "每发子弹均可贯穿敌人。",
+        "While Enfield is equipped, Blight Grenade's cooldown is halved.": "装备恩菲尔德时，弱化榴弹的冷却时间减半。",
+        "Catalyst: Big Game Hunter (RAmar only). Defeat 1,000 enemies with Enfield as a RAmar to unlock it for your account. Other classes get no catalyst effect.": "催化剂：大猎手（仅人类男枪手）。使用恩菲尔德击败1,000名敌人，即可为账号解锁此效果。其他职业无法触发催化效果。",
+        "Big Game Hunter: 20% more damage to bosses, and each shot can hit up to 3 boss parts.": "大猎手：对首领造成的伤害提高20%，每发子弹最多可命中首领的3个部位。",
+        "Big Game Hunter also unlocks a special attack: Spreadshot. It fires 5 shots at 1.5 times the power, and up to 3 of them can hit the same boss. It costs 15 TP.": "大猎手还会解锁特殊攻击：散射。发射5发子弹，每发威力为1.5倍，其中最多3发可命中同一首领。消耗15 TP。",
+        "Use Yasminkov Parts on an equipped regular rifle (Rifle, Sniper, Blaster, Beam or Laser) at its max grind as a Lv.125+ RAmar. Percentages are kept and the new weapon starts at +0.": "等级125以上的人类男枪手可对已装备且强化至最大值的普通步枪（步枪、狙击、爆破、光束或激光）使用雅斯米诺科夫部件。百分比属性会保留，新武器从+0开始。",
+        "Special attack: Dus Skadd. Each step of a combo plays the next part at once, with no charge. The first two parts hit with normal-attack power. The third throws the spear, which hits up to 5 enemies along its path with heavy-attack power. Each part costs 15 TP.": "特殊攻击：杜斯·斯卡德。连击的每一段都会立即施展下一招，无需蓄力。前两段以普通攻击威力命中；第三段投掷长枪，以重攻击威力击中路径上最多5名敌人。每一段均消耗15 TP。",
+        "During Frost Spear, each normal or heavy attack hit on an enemy restores 3 TP.": "冰霜之矛效果期间，普通攻击或重攻击每命中敌人一次，恢复3 TP。",
+        "Polar Defense on Ultimate and Prestige, during the Christmas event: Dyla Bravas drops it, 1 in 102. Each player gets their own roll. Rare boosts do not change it.": "圣诞活动期间，在终极与威望难度的极地防御任务中，迪拉·布拉瓦斯的掉落概率为1/102，每名玩家分别判定。稀有掉率加成不会影响此概率。",
+        "Special attack: hold the button to lock on to up to 6 enemies, then let go to shoot every target in quick succession at three times the power. It costs 15 TP.": "特殊攻击：按住按键可锁定最多6名敌人，松开后迅速依次射击所有目标，威力为3倍。消耗15 TP。",
+        "Catalyst: Quickdraw (RAmarl only). Defeat 700 enemies with lock-on shots as a RAmarl to unlock it for your account. Other classes get no catalyst effect.": "催化剂：快速拔枪（仅人类女枪手）。使用锁定射击击败700名敌人，即可为账号解锁此效果。其他职业无法触发催化效果。",
+        "Quickdraw: locking on is twice as fast and lock-on shots deal 20% more damage. Up to 3 enemy parts can be hit at 60% power.": "快速拔枪：锁定速度加倍，锁定射击伤害提高20%。最多可命中敌人的3个部位，每次命中威力为60%。",
+        "Use Yasminkov Parts on an equipped regular handgun (Handgun, Autogun, Lockgun, Railgun or Raygun) at its max grind as a Lv.125+ RAmarl. Percentages are kept and the new weapon starts at +0.": "等级125以上的人类女枪手可对已装备且强化至最大值的普通手枪（手枪、自动枪、锁定枪、轨道枪或光线枪）使用雅斯米诺科夫部件。百分比属性会保留，新武器从+0开始。",
+        "Each normal or heavy laser hit on an enemy restores 2 TP.": "激光普通攻击或重攻击每命中敌人一次，恢复2 TP。",
+        "Special attack: Charge Shot II. Each of its two shots leaves a giant pink laser that lingers and keeps hitting enemies and boxes on its line, above and below. Up to 4 lasers at a time. It costs 25 TP.": "特殊攻击：蓄力射击II。两发子弹各自留下巨大的粉色激光，持续命中射线上方或下方的敌人和箱子。场上最多同时存在4道激光。消耗25 TP。",
+        "Anga Redda": "安迦·雷达",
+        "Reaches 30% farther and hits up to 5 enemies.": "攻击距离增加30%，最多命中5名敌人。",
+        "Swings leave the purple flames of Soul Banish.": "挥击会留下诫魂者的紫色火焰。",
+        "Special attack: Anga Redda. A rising spin that deals twice the damage of a heavy attack. No combo can follow it. It costs 35 TP.": "特殊攻击：安迦·雷达。向上旋转攻击，造成重攻击2倍的伤害。之后无法衔接连击。消耗35 TP。",
+        "Catalyst: Death Game (HUcast only). Defeat 1,000 enemies with Soul Phoenix as a HUcast to unlock it for your account. Other classes get no catalyst effect.": "催化剂：死亡游戏（仅机械男战士）。使用灵魂凤凰击败1,000名敌人，即可为账号解锁此效果。其他职业无法触发催化效果。",
+        "Death Game: defeating an enemy powers up your next Anga Redda. It deals three times the damage of a heavy attack and sends a dark wave ahead as far as a rifle reaches. The wave hits every enemy in it and paralyzes the ones it does not defeat.": "死亡游戏：击败敌人后，下一次安迦·雷达会得到强化，造成重攻击3倍的伤害，并向前发射射程与步枪相同的暗黑波。波及的所有敌人都会受到攻击；未被击败的敌人会陷入麻痹。",
+        "Use Kireek's Soul on an equipped Soul Banish as a Lv.125+ HUcast. Percentages are kept and the new weapon starts at +0.": "等级125以上的机械男战士可对已装备的诫魂者使用奇雷克之魂。百分比属性会保留，新武器从+0开始。",
+        "A normal or heavy arrow that hits an enemy restores 5 TP.": "普通攻击或重攻击的箭矢每命中敌人一次，恢复5 TP。",
+        "Each of these arrows that hits an enemy restores 2 TP.": "这些箭矢每命中敌人一次，恢复2 TP。",
+        "Casting a technique empowers the weapon for 20 seconds: normal and heavy attacks are twice as fast and fire 5 piercing flames in a fan, each with 79% of the attack's power and the Hell special.": "施放法术后，武器会强化20秒：普通攻击和重攻击速度加倍，并扇形射出5道可贯穿的火焰，每道威力为该攻击的79%，并附带地狱特殊效果。",
+        "Comes with its own red mag that flies behind you and shoots nearby enemies on its own.": "附带一只专属红色玛古，会跟随在身后并自动射击附近敌人。",
+        "Special attack: uses 5% of the Photon Blast gauge to make the mag attack more often for 30 seconds.": "特殊攻击：消耗5%的光子爆发槽，使玛古在30秒内提高攻击频率。",
+        "Catalyst: Soul of Steel (RAcaseal only). Defeat 1,000 enemies with Ult Memento as a RAcaseal to unlock it for your account. Other classes get no catalyst effect.": "催化剂：钢铁之魂（仅机械女枪手）。使用Ult的纪念品击败1,000名敌人，即可为账号解锁此效果。其他职业无法触发催化效果。",
+        "Soul of Steel: the mag shoots up to 5 enemies at once with 20% more power, and each of its shots can hit up to 3 body parts.": "钢铁之魂：玛古可同时射击最多5名敌人，威力提高20%，每发最多可命中3个身体部位。",
+        "Soul of Steel: rifle shots can hit up to 3 body parts.": "钢铁之魂：步枪子弹最多可命中3个身体部位。",
+        "Soul of Steel: for 30 seconds after the special attack, normal and heavy attacks become Spread shot: 5 Spread Needle shots that fly twice as fast and can paralyze enemies.": "钢铁之魂：特殊攻击后30秒内，普通攻击和重攻击会变为散射：发射5发魔弹弓子弹，飞行速度加倍，并可使敌人麻痹。",
+        "Use Ult's Data on an equipped Laser at its max grind with an Elenor Mag and D-PARTS ver3.00 equipped, as a Lv.125+ RAcaseal. Percentages are kept and the new weapon starts at +0. Ult's Data is not used up.": "等级125以上的机械女枪手装备艾尔诺亚玛古和D-PARTS ver3.00时，可对已装备且强化至最大值的激光炮使用Ult的数据。百分比属性会保留，新武器从+0开始。Ult的数据不会消耗。",
+        "Normal attacks are sword swings that hit up to 5 enemies and body parts.": "普通攻击挥剑斩击，最多命中5名敌人或身体部位。",
+        "Heavy attack: a fast, unseen shell with a large muzzle blast. It explodes on the first enemy it hits and damages up to 3 enemies, or up to 3 parts of a boss at 80% power.": "重攻击：快速发射一枚不可见的炮弹，并伴有强烈的枪口焰。炮弹在命中首个敌人时爆炸，最多伤害3名敌人；对首领最多可命中3个部位，威力为80%。",
+        "Catalyst: Steel Tactics (RAcast only). Defeat 1,000 enemies with Varl Artillery Mode as a RAcast to unlock it for your account. Other classes get no catalyst effect.": "催化剂：钢铁战术（仅机械男枪手）。使用瓦尔炮击形态击败1,000名敌人，即可为账号解锁此效果。其他职业无法触发催化效果。",
+        "Steel Tactics: blighted enemies it defeats explode and leave napalm on the ground for 3 seconds.": "钢铁战术：击败受侵蚀的敌人时会引发爆炸，并在地面留下持续3秒的凝固汽油。",
+        "Use Illegal Parts on an equipped regular shot (Shot, Spread, Cannon, Launcher or Arms) at its max grind while wearing Quebbler Gear, as a Lv.125+ RAcast. Percentages are kept and the new weapon starts at +0.": "等级125以上的机械男枪手装备奎布勒装备时，可对已装备且强化至最大值的普通散弹枪（散弹枪、扩散枪、加农炮、发射器或机械臂）使用非法部件。百分比属性会保留，新武器从+0开始。",
+        "Androids only, from Lv.125.": "仅限等级125以上的机器人族。",
+        "While worn: TP +10, ATP +25, ATA +5.": "装备时：TP+10，攻击+25，命中+5。",
+        "Worn by a RAcaseal: 10% more damage.": "由机械女枪手装备时，造成的伤害提高10%。",
+        "A red aura surrounds the wearer.": "装备者周围会环绕红色光环。",
+        "Wear it to use Ult's Data and make Ult Memento.": "装备后可使用Ult的数据制作Ult的纪念品。",
+        "Project C.A.R.D. Genesis: each of the 10 clear boxes after the Dioscuri can also give D-PARTS ver3.00, 1 in 300 for each player who gets that box's item.": "《Project C.A.R.D. Genesis》：击败狄俄斯库里双子后的10个通关箱子也有机会开出D-PARTS ver3.00；每名获得该箱物品的玩家，概率为1/300。",
+        "Polar Defense on Ultimate and Prestige: one of the five Ultra Rare items in the clear boxes, about 1 in 5,000 a box for each player, more in a party.": "终极与威望难度的极地防御任务：它是通关箱子中的5种超稀有物品之一，每名玩家每个箱子的概率约为1/5,000；组队人数越多，获得机会越高。",
+        "Meseton can drop it on Ultimate, beside its main reward: 1 in 66.": "终极难度下，梅塞顿除主要奖励外还有1/66的概率掉落此物品。",
+        "Open an Altera X-mas Present from your inventory: 4.8% chance. It always has 4 slots.": "从背包中开启V服圣诞礼物：概率为4.8%，且必定有4个插槽。",
+        "Worn with Rika's Claw or Twin Rika Claws: these Gizondes, the electricity included, ignore 50% of the enemy's thunder resistance.": "与里卡之爪或双里卡之爪同时装备时，群雷术及其电击效果可无视敌人50%的雷抗性。",
+        "Open an Altera X-mas Present from your inventory: 4.8% chance.": "从背包中开启V服圣诞礼物：概率为4.8%。",
+        "Open an Altera X-mas Present from your inventory: 3.2% chance.": "从背包中开启V服圣诞礼物：概率为3.2%。",
+        "Rangers only.": "仅限枪手。",
+        "When your Freeze Trap explodes, it casts Shifta and Deband Lv.5 on you and on party members near the blast, instead of freezing enemies.": "冻结陷阱爆炸时，不会冻结敌人，而是对你和爆炸范围内的队友施放Lv.5强攻术和强体术。",
+        "A stronger Shifta or Deband already on a player is kept.": "若玩家身上的强攻术或强体术等级更高，则保留原效果。",
+        "When your Confuse Trap explodes, it slows enemies for 10 seconds instead of confusing them. Slowed enemies move and attack at half speed. Bosses and enemies that cannot be confused are not slowed.": "混乱陷阱爆炸时，不会使敌人混乱，而是令其减速10秒。减速期间，敌人的移动和攻击速度减半。首领及无法陷入混乱的敌人不会减速。",
+        "You can also set your Freeze Trap in boss areas.": "你也可以在首领区域放置冻结陷阱。",
+        "Polar Defense on Ultimate and Prestige: each clear box can give it as a Super Rare, 1 in 3,000 for each player. A bigger party raises the chance.": "终极与威望难度的极地防御任务：每个通关箱子均有1/3,000的概率作为超稀有物品掉落，每名玩家分别判定。队伍人数越多，获得机会越高。",
+        "Android only. Recovers 1 TP every 0.5 seconds.": "仅限机器人族。每0.5秒恢复1 TP。",
+        "Use it on an equipped regular mechgun at its max grind as a Lv.125+ HUcaseal to make Edge Quolia.": "等级125以上的机械女战士可对已装备且强化至最大值的普通机枪使用此物品，制作埃奇·奎利亚。",
+        "Use it on an equipped regular shot at its max grind while wearing Quebbler Gear, as a Lv.125+ RAcast, to make Varl Artillery Mode.": "等级125以上的机械男枪手装备奎布勒装备时，可对已装备且强化至最大值的普通散弹枪使用此物品，制作瓦尔炮击形态。",
+        "Percentages are kept and the new weapon starts at +0.": "百分比属性会保留，新武器从+0开始。",
+        "It is used up.": "使用后会消耗。",
+        "Project C.A.R.D. Genesis: each of the 10 clear boxes after the Dioscuri can also give Illegal Parts, 1 in 400 for each player who gets that box's item.": "《Project C.A.R.D. Genesis》：击败狄俄斯库里双子后的10个通关箱子也有机会开出非法零件；每名获得该箱物品的玩家，概率为1/400。",
+        "Use it on an equipped Soul Banish as a Lv.125+ HUcast to make Soul Phoenix.": "等级125以上的机械男战士可对已装备的诫魂者使用此物品，制作灵魂凤凰。",
+        "Open an Altera X-mas Present from your inventory: 2.66% chance.": "从背包中开启V服圣诞礼物：概率为2.66%。",
+        "Stacks up to 99.": "最多可堆叠99个。",
+        "Donate it from the main menu (Team, then Point Regist), in a game or in a lobby. Each one adds 500 Team Points.": "可在游戏中或大厅里，从主菜单（公会→点数登记）捐赠。每个可增加500点公会点数。",
+        "Open an Altera X-mas Present from your inventory: 3% chance.": "从背包中开启V服圣诞礼物：概率为3%。",
+        "Casino Voloyal Prize Counter: 200 coins. Up to two a week for each account.": "赌场Voloyal奖品柜台：200枚代币购买。每个账号每周最多购买两个。",
+        "Team rewards: buy it for 500 Team Points at the Information Counter (Team, Master Menu, Buying Privileges).": "公会奖励：在信息柜台（公会→会长菜单→购买权限）花费500点公会点数购买。",
+        "Donate it from the main menu (Team, then Point Regist), in a game or in a lobby. Each one adds 5,000 Team Points.": "可在游戏中或大厅里，从主菜单（公会→点数登记）捐赠。每个可增加5,000点公会点数。",
+        "Open an Altera X-mas Present from your inventory: 1% chance.": "从背包中开启V服圣诞礼物：概率为1%。",
+        "Team rewards: buy it for 5,000 Team Points at the Information Counter (Team, Master Menu, Buying Privileges).": "公会奖励：在信息柜台（公会→会长菜单→购买权限）花费5,000点公会点数购买。",
+        "Donate it from the main menu (Team, then Point Regist), in a game or in a lobby. Each one adds 10,000 Team Points.": "可在游戏中或大厅里，从主菜单（公会→点数登记）捐赠。每个可增加10,000点公会点数。",
+        "Open an Altera X-mas Present from your inventory: 0.5% chance.": "从背包中开启V服圣诞礼物：概率为0.5%。",
+        "Team rewards: buy it for 10,000 Team Points at the Information Counter (Team, Master Menu, Buying Privileges).": "公会奖励：在信息柜台（公会→会长菜单→购买权限）花费10,000点公会点数购买。",
+        "Donate it from the main menu (Team, then Point Regist), in a game or in a lobby. Each one adds 1,000 Team Points.": "可在游戏中或大厅里，从主菜单（公会→点数登记）捐赠。每个可增加1,000点公会点数。",
+        "Open an Altera X-mas Present from your inventory: 2% chance.": "从背包中开启V服圣诞礼物：概率为2%。",
+        "Team rewards: buy it for 1,000 Team Points at the Information Counter (Team, Master Menu, Buying Privileges).": "公会奖励：在信息柜台（公会→会长菜单→购买权限）花费1,000点公会点数购买。",
+        "Use it on an equipped Laser at its max grind with an Elenor Mag and D-PARTS ver3.00 equipped, as a Lv.125+ RAcaseal, to make Ult Memento.": "等级125以上的机械女枪手装备艾尔诺亚玛古和D-PARTS ver3.00时，可对已装备且强化至最大值的激光炮使用此物品，制作Ult的纪念品。",
+        "It is not used up, so it can make more Ult Mementos.": "此物品不会消耗，因此可用于制作更多Ult的纪念品。",
+        "One per account. It cannot be traded.": "每个账号限得一个，无法交易。",
+        "Soul of Steel (Episode 1) in Prestige mode: the reward for the true ending, once per account, in place of the Meseta. With a full inventory it goes to your bank. On other difficulties the clerk pays the usual Meseta.": "《钢铁之魂》（EP1）威望难度：达成真结局后，每个账号可获得一次此奖励，替代美塞塔。若背包已满，奖励会送入仓库。其他难度下，工作人员仍会发放通常的美塞塔。",
+        "Use it on an equipped regular rifle at its max grind as a Lv.125+ RAmar to make Enfield.": "等级125以上的人类男枪手可对已装备且强化至最大值的普通步枪使用此物品，制作恩菲尔德。",
+        "Use it on an equipped regular handgun at its max grind as a Lv.125+ RAmarl to make H44 Missouri.": "等级125以上的人类女枪手可对已装备且强化至最大值的普通手枪使用此物品，制作H44密苏里。"
     },
     "unique": {
         "001000": [
@@ -3043,6 +3148,22 @@
                     "description": [
                         "Normal attack (Forces only) summons an ally Baranz beside you, or sends it at the enemy you target. It has an Ultimate Baranz's stats and fights with Baranz's own attacks.",
                         "It follows you and fights the nearest enemy in the room until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
+                    ]
+                }
+            },
+            {
+                "name": "召唤机甲堡垒·改",
+                "type": "独特攻击",
+                "description": [
+                    "普通攻击（仅限法师）会在你身旁召唤一只友方机甲堡垒，或将其派往你指定的敌人处。它拥有终极难度机甲堡垒的属性，并使用机甲堡垒自身的攻击进行战斗。",
+                    "它会跟随你并与周围敌人战斗，直到被击败或你切换区域。被击败后，3秒后即可再次召唤。每只召唤物上方都会显示HP条；若召唤物挡住你的角色视线，它会变为半透明。"
+                ],
+                "source": {
+                    "name": "Baranz summon",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Normal attack (Forces only) summons an ally Baranz beside you, or sends it at the enemy you target. It has an Ultimate Baranz's stats and fights with Baranz's own attacks.",
+                        "It follows you and fights the enemies around you until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
                     ]
                 }
             }
@@ -3639,6 +3760,22 @@
                         "It follows you and fights the nearest enemy in the room until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
                     ]
                 }
+            },
+            {
+                "name": "召唤棕狂熊",
+                "type": "独特攻击",
+                "description": [
+                    "普通攻击（仅限法师）会在你身旁召唤一只友方棕狂熊，或将其派往你指定的敌人处。它拥有极难难度棕狂熊的属性，并会在近距离用爪子攻击。",
+                    "它会跟随你并与周围敌人战斗，直到被击败或你切换区域。被击败后，3秒后即可再次召唤。每只召唤物上方都会显示HP条；若召唤物挡住你的角色视线，它会变为半透明。"
+                ],
+                "source": {
+                    "name": "Booma summon",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Normal attack (Forces only) summons an ally Booma beside you, or sends it at the enemy you target. It has a Very Hard Booma's stats and claws at close range.",
+                        "It follows you and fights the enemies around you until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
+                    ]
+                }
             }
         ],
         "031025": [
@@ -3743,6 +3880,22 @@
                         "It follows you and fights the nearest enemy in the room until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
                     ]
                 }
+            },
+            {
+                "name": "召唤紫魔龟",
+                "type": "独特攻击",
+                "description": [
+                    "普通攻击（仅限法师）会在你身旁召唤一只友方紫魔龟，或将其派往你指定的敌人处。它拥有终极难度紫魔龟的属性，并会在近距离用爪子攻击。",
+                    "它会跟随你并与周围敌人战斗，直到被击败或你切换区域。被击败后，3秒后即可再次召唤。每只召唤物上方都会显示HP条；若召唤物挡住你的角色视线，它会变为半透明。"
+                ],
+                "source": {
+                    "name": "Bartle summon",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Normal attack (Forces only) summons an ally Bartle beside you, or sends it at the enemy you target. It has an Ultimate Bartle's stats and claws at close range.",
+                        "It follows you and fights the enemies around you until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
+                    ]
+                }
             }
         ],
         "008F07": [
@@ -3779,6 +3932,24 @@
                         "Each orb hit on an enemy restores 1 TP. With Trailblazer Symbol equipped: two orbs."
                     ]
                 }
+            },
+            {
+                "name": "光球伙伴",
+                "type": "独特特殊攻击",
+                "description": [
+                    "普通攻击和重攻击会发射与开拓者权能相同的贯穿火焰弹，伤害为其75%。",
+                    "特殊攻击：0.5秒后，一个发光光球会出现在你身旁，并持续存在，直到你切换区域、卸下武器或被击倒。它每0.4秒攻击一次你85单位范围内最近的敌人，造成普通攻击一半的伤害。",
+                    "光球每次命中敌人恢复1 TP。装备开拓者象征时会出现两个光球。"
+                ],
+                "source": {
+                    "name": "Orb companion",
+                    "type": "Unique special",
+                    "description": [
+                        "Normal and heavy attacks fire the same piercing flame shots as Trailblazer Exousia, at 75% of their damage.",
+                        "Special: after 0.5 seconds a glowing orb appears beside you and stays until you change area, unequip the weapon or are knocked out. It hits the nearest enemy within 85 units of you every 0.4 seconds for half a normal attack's damage.",
+                        "Each orb hit on an enemy restores 1 TP. With Trailblazer Symbol equipped: two orbs."
+                    ]
+                }
             }
         ],
         "008C07": [
@@ -3797,6 +3968,24 @@
                         "Normal attack (Forces only) summons an ally Nano Dragon beside you, or sends it at the enemy you target. With an Ultimate Nano Dragon's stats it fires its beam from up to 160 units.",
                         "When an enemy gets within 45 units or it has lost a quarter of its HP, it takes off and fires homing beams, at most once every 15 seconds.",
                         "It follows you and fights the nearest enemy in the room until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
+                    ]
+                }
+            },
+            {
+                "name": "召唤翼龙",
+                "type": "独特攻击",
+                "description": [
+                    "普通攻击（仅限法师）会在你身旁召唤一只友方翼龙，或将其派往你指定的敌人处。它拥有终极难度翼龙的属性，可从最远160单位处发射光束。",
+                    "敌人进入45单位范围内，或翼龙失去四分之一HP时，它会起飞并发射追踪光束，最多每15秒触发一次。",
+                    "它会跟随你并与周围敌人战斗，直到被击败或你切换区域。被击败后，3秒后即可再次召唤。每只召唤物上方都会显示HP条；若召唤物挡住你的角色视线，它会变为半透明。"
+                ],
+                "source": {
+                    "name": "Nano Dragon summon",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Normal attack (Forces only) summons an ally Nano Dragon beside you, or sends it at the enemy you target. With an Ultimate Nano Dragon's stats it fires its beam from up to 160 units.",
+                        "When an enemy gets within 45 units or it has lost a quarter of its HP, it takes off and fires homing beams, at most once every 15 seconds.",
+                        "It follows you and fights the enemies around you until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
                     ]
                 }
             }
@@ -3877,6 +4066,24 @@
                         "Normal attack (Forces only) summons an ally Gran Sorcerer beside you, or sends it at the enemy you target. With an Ultimate Gran Sorcerer's stats it alternates Grants and Megid from up to 160 units, then teleports near its target.",
                         "When a summon within 100 units drops below 75% HP, it casts Resta on the summons near it instead, at most once every 12 seconds.",
                         "It follows you and fights the nearest enemy in the room until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
+                    ]
+                }
+            },
+            {
+                "name": "召唤毁灭法师",
+                "type": "独特攻击",
+                "description": [
+                    "普通攻击（仅限法师）会在你身旁召唤一名友方毁灭法师，或将其派往你指定的敌人处。它拥有终极难度毁灭法师的属性，会从最远160单位处交替施放圣光术和死咒术，然后传送到目标附近。",
+                    "当100单位范围内的召唤物HP低于75%时，它会改为对附近的召唤物施放圣泉术，最多每12秒触发一次。",
+                    "它会跟随你并与周围敌人战斗，直到被击败或你切换区域。被击败后，3秒后即可再次召唤。每只召唤物上方都会显示HP条；若召唤物挡住你的角色视线，它会变为半透明。"
+                ],
+                "source": {
+                    "name": "Gran Sorcerer summon",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Normal attack (Forces only) summons an ally Gran Sorcerer beside you, or sends it at the enemy you target. With an Ultimate Gran Sorcerer's stats it alternates Grants and Megid from up to 160 units, then teleports near its target.",
+                        "When a summon within 100 units drops below 75% HP, it casts Resta on the summons near it instead, at most once every 12 seconds.",
+                        "It follows you and fights the enemies around you until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
                     ]
                 }
             }
@@ -3991,6 +4198,24 @@
                         "It follows you and fights the nearest enemy in the room until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
                     ]
                 }
+            },
+            {
+                "name": "召唤厄普西隆",
+                "type": "独特攻击",
+                "description": [
+                    "普通攻击（仅限法师）会在你身旁召唤一台友方厄普西隆，或将其派往你指定的敌人处。它拥有终极难度厄普西隆的属性，会对目标施放炎狱术。",
+                    "施放三次后，它会展开四个护卫装置，持续6秒。护卫装置每秒最多攻击一次触碰到的敌人；厄普西隆仅在护卫装置展开时会受到伤害。",
+                    "它会跟随你并与周围敌人战斗，直到被击败或你切换区域。被击败后，3秒后即可再次召唤。每只召唤物上方都会显示HP条；若召唤物挡住你的角色视线，它会变为半透明。"
+                ],
+                "source": {
+                    "name": "Epsilon summon",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Normal attack (Forces only) summons an ally Epsilon beside you, or sends it at the enemy you target. With an Ultimate Epsilon's stats it casts Rafoie on its target.",
+                        "After three casts it opens its four guards for 6 seconds. They hit each enemy they touch at most once a second, and it only takes damage while they are open.",
+                        "It follows you and fights the enemies around you until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
+                    ]
+                }
             }
         ],
         "008F09": [
@@ -4059,6 +4284,24 @@
                         "With Altera Kanon and Murderer's Gleam also equipped: beams reach Rifle range, the circles double (36, 68 and 100 units), each special hit deals one-third of normal-attack damage, and each special hit that wounds has a 50% chance to also trigger Demon's."
                     ]
                 }
+            },
+            {
+                "name": "扩张式激光柱",
+                "type": "独特攻击",
+                "description": [
+                    "普通攻击和重攻击会发射一道粉色光束，射程可达130单位，贯穿射线上的所有敌人和箱子；每个目标会被击中3次，每次间隔约0.33秒，每次造成该攻击三分之一的伤害。",
+                    "光束每次命中敌人恢复2 TP。",
+                    "特殊攻击：向前跃起并放下加农炮。三圈激光柱以你为中心向外扩张，每圈最多命中范围内5名敌人或箱子一次，造成普通攻击一半的伤害。消耗25 TP。"
+                ],
+                "source": {
+                    "name": "Expanding laser pillars",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Normal and heavy attacks fire a pink beam up to 130 units that pierces every enemy and box on its line, hitting each 3 times about 0.33 seconds apart for one-third of the attack's damage.",
+                        "Each beam hit on an enemy restores 2 TP.",
+                        "Special: leaps forward and plants the cannon. Three circles of laser pillars expand around you, and each circle hits up to 5 enemies or boxes inside it once for half of normal-attack damage. It costs 25 TP."
+                    ]
+                }
             }
         ],
         "008C0A": [
@@ -4075,6 +4318,22 @@
                     "description": [
                         "Normal attack (Forces only) summons an ally Delsaber beside you, or sends it at the enemy you target. It has an Ultimate Delsaber's stats and fights with Delsaber's own attacks.",
                         "It follows you and fights the nearest enemy in the room until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
+                    ]
+                }
+            },
+            {
+                "name": "召唤剑魔",
+                "type": "独特攻击",
+                "description": [
+                    "普通攻击（仅限法师）会在你身旁召唤一只友方剑魔，或将其派往你指定的敌人处。它拥有终极难度剑魔的属性，并使用剑魔自身的攻击进行战斗。",
+                    "它会跟随你并与周围敌人战斗，直到被击败或你切换区域。被击败后，3秒后即可再次召唤。每只召唤物上方都会显示HP条；若召唤物挡住你的角色视线，它会变为半透明。"
+                ],
+                "source": {
+                    "name": "Delsaber summon",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Normal attack (Forces only) summons an ally Delsaber beside you, or sends it at the enemy you target. It has an Ultimate Delsaber's stats and fights with Delsaber's own attacks.",
+                        "It follows you and fights the enemies around you until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
                     ]
                 }
             }
@@ -4129,6 +4388,22 @@
                     "description": [
                         "Normal attack (Forces only) summons an ally Hildelt beside you, or sends it at the enemy you target. It has an Ultimate Hildelt's stats and fights with Hildelt's own attacks.",
                         "It follows you and fights the nearest enemy in the room until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
+                    ]
+                }
+            },
+            {
+                "name": "召唤暗黑巨猿",
+                "type": "独特攻击",
+                "description": [
+                    "普通攻击（仅限法师）会在你身旁召唤一只友方暗黑巨猿，或将其派往你指定的敌人处。它拥有终极难度狂暴巨猿的属性，并使用暗黑巨猿自身的攻击进行战斗。",
+                    "它会跟随你并与周围敌人战斗，直到被击败或你切换区域。被击败后，3秒后即可再次召唤。每只召唤物上方都会显示HP条；若召唤物挡住你的角色视线，它会变为半透明。"
+                ],
+                "source": {
+                    "name": "Hildetorr summon",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Normal attack (Forces only) summons an ally Hildetorr beside you, or sends it at the enemy you target. It has an Ultimate Hildebear's stats and fights with Hildetorr's own attacks.",
+                        "It follows you and fights the enemies around you until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
                     ]
                 }
             }
@@ -4223,6 +4498,22 @@
                         "It follows you and fights the nearest enemy in the room until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
                     ]
                 }
+            },
+            {
+                "name": "召唤姬蜂",
+                "type": "独特攻击",
+                "description": [
+                    "普通攻击（仅限法师）会在你身旁召唤一只友方姬蜂，或将其派往你指定的敌人处。它拥有终极难度姬蜂的属性，并使用姬蜂自身的攻击进行战斗。",
+                    "它会跟随你并与周围敌人战斗，直到被击败或你切换区域。被击败后，3秒后即可再次召唤。每只召唤物上方都会显示HP条；若召唤物挡住你的角色视线，它会变为半透明。"
+                ],
+                "source": {
+                    "name": "Gee summon",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Normal attack (Forces only) summons an ally Gee beside you, or sends it at the enemy you target. It has an Ultimate Gee's stats and fights with Gee's own attacks.",
+                        "It follows you and fights the enemies around you until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
+                    ]
+                }
             }
         ],
         "01015D": [
@@ -4281,6 +4572,22 @@
                         "It follows you and fights the nearest enemy in the room until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
                     ]
                 }
+            },
+            {
+                "name": "召唤恶镰死神",
+                "type": "独特攻击",
+                "description": [
+                    "普通攻击（仅限法师）会在你身旁召唤一名友方恶镰死神，或将其派往你指定的敌人处。它拥有终极难度恶镰死神的属性，并使用恶镰死神自身的攻击进行战斗。",
+                    "它会跟随你并与周围敌人战斗，直到被击败或你切换区域。被击败后，3秒后即可再次召唤。每只召唤物上方都会显示HP条；若召唤物挡住你的角色视线，它会变为半透明。"
+                ],
+                "source": {
+                    "name": "Ill Gill summon",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Normal attack (Forces only) summons an ally Ill Gill beside you, or sends it at the enemy you target. It has an Ultimate Ill Gill's stats and fights with Ill Gill's own attacks.",
+                        "It follows you and fights the enemies around you until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
+                    ]
+                }
             }
         ],
         "008C0E": [
@@ -4297,6 +4604,22 @@
                     "description": [
                         "Normal attack (Forces only) summons an ally Sinow Zele beside you, or sends it at the enemy you target. It has an Ultimate Sinow Zele's stats and fights with Sinow Zele's own attacks.",
                         "It follows you and fights the nearest enemy in the room until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
+                    ]
+                }
+            },
+            {
+                "name": "召唤绯红光武",
+                "type": "独特攻击",
+                "description": [
+                    "普通攻击（仅限法师）会在你身旁召唤一台友方绯红光武，或将其派往你指定的敌人处。它拥有终极难度绯红光武的属性，并使用绯红光武自身的攻击进行战斗。",
+                    "它会跟随你并与周围敌人战斗，直到被击败或你切换区域。被击败后，3秒后即可再次召唤。每只召唤物上方都会显示HP条；若召唤物挡住你的角色视线，它会变为半透明。"
+                ],
+                "source": {
+                    "name": "Sinow Zele summon",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Normal attack (Forces only) summons an ally Sinow Zele beside you, or sends it at the enemy you target. It has an Ultimate Sinow Zele's stats and fights with Sinow Zele's own attacks.",
+                        "It follows you and fights the enemies around you until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
                     ]
                 }
             }
@@ -4331,6 +4654,22 @@
                     "description": [
                         "Normal attack (Forces only) summons an ally Sinow Red beside you, or sends it at the enemy you target. It has an Ultimate Sinow Red's stats and fights with Sinow Red's own attacks.",
                         "It follows you and fights the nearest enemy in the room until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
+                    ]
+                }
+            },
+            {
+                "name": "召唤红机忍",
+                "type": "独特攻击",
+                "description": [
+                    "普通攻击（仅限法师）会在你身旁召唤一台友方红机忍，或将其派往你指定的敌人处。它拥有终极难度红机忍的属性，并使用红机忍自身的攻击进行战斗。",
+                    "它会跟随你并与周围敌人战斗，直到被击败或你切换区域。被击败后，3秒后即可再次召唤。每只召唤物上方都会显示HP条；若召唤物挡住你的角色视线，它会变为半透明。"
+                ],
+                "source": {
+                    "name": "Sinow Red summon",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Normal attack (Forces only) summons an ally Sinow Red beside you, or sends it at the enemy you target. It has an Ultimate Sinow Red's stats and fights with Sinow Red's own attacks.",
+                        "It follows you and fights the enemies around you until it is defeated or you change area. After a defeat you can summon again in 3 seconds. An HP bar shows over every summon, and a summon that blocks your view of your character turns half transparent."
                     ]
                 }
             }

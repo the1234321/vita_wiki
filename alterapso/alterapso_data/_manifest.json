@@ -1,130 +1,151 @@
 {
  "site": "https://alterapso.com",
- "fetched_at": "2026-12-06T13:19:16+00:00",
- "glossary_version": "e49c278f5d7f",
- "items": 1235,
- "changed": [],
+ "fetched_at": "2026-12-06T23:30:14+00:00",
+ "glossary_version": "b7beb81a42ff",
+ "items": 1245,
+ "changed": [
+  "glossary-data/index.json",
+  "glossary-data/d0.json",
+  "glossary-data/d1.json",
+  "glossary-data/d2.json",
+  "glossary-data/d3.json",
+  "glossary-data/d4.json",
+  "glossary-data/d5.json",
+  "glossary-data/d6.json",
+  "glossary-data/d7.json",
+  "glossary-data/d8.json",
+  "glossary-data/d9.json",
+  "glossary-data/da.json",
+  "glossary-data/db.json",
+  "glossary-data/dc.json",
+  "glossary-data/dd.json",
+  "glossary-data/de.json",
+  "glossary-data/df.json",
+  "glossary-data/bestiary.json",
+  "glossary-data/gacha.json",
+  "news.json"
+ ],
  "images": null,
  "files": [
   {
    "path": "glossary-data/index.json",
    "url": "https://alterapso.com/glossary-data/index.json",
-   "bytes": 139146,
-   "sha256": "833a761e86dc459cccf08fe79daaf49e7f006650b7413bd18e618e2cd0e9b3e6"
+   "bytes": 140411,
+   "sha256": "414d7b5542865351d48466f43ea6fb94fdd84eeb17c3fd4bf5d4ec1e702d41a2"
   },
   {
    "path": "glossary-data/d0.json",
-   "url": "https://alterapso.com/glossary-data/d0.json?v=e49c278f5d7f",
-   "bytes": 186886,
-   "sha256": "18d0b58e46c0e65d4f19ec24dce2d2b7895b5e742c2a1e484f5fd3865d2ebda1"
+   "url": "https://alterapso.com/glossary-data/d0.json?v=b7beb81a42ff",
+   "bytes": 188515,
+   "sha256": "2ec875bb11b0b06eb3c21c0d95b64016c81a91001b85ab6a9ebc25e2f69eaae6"
   },
   {
    "path": "glossary-data/d1.json",
-   "url": "https://alterapso.com/glossary-data/d1.json?v=e49c278f5d7f",
-   "bytes": 61888,
-   "sha256": "a4b84387ac07bf4588fc5787bbdf3b724d702a002d95354ba0ac07b937687c81"
+   "url": "https://alterapso.com/glossary-data/d1.json?v=b7beb81a42ff",
+   "bytes": 62253,
+   "sha256": "59da5a691e00b8833b625a22c68a5cf2970b1453ed3e519882b0cfe1fd7015b7"
   },
   {
    "path": "glossary-data/d2.json",
-   "url": "https://alterapso.com/glossary-data/d2.json?v=e49c278f5d7f",
-   "bytes": 49676,
-   "sha256": "9651fb87688d331a844478f0b0417e93e0890de3db0da160bec1e58a6cb3623e"
+   "url": "https://alterapso.com/glossary-data/d2.json?v=b7beb81a42ff",
+   "bytes": 50357,
+   "sha256": "2fb7722777aef303b571f6d05c9923a4d584a8a39df883496a1ee09c92c43fec"
   },
   {
    "path": "glossary-data/d3.json",
-   "url": "https://alterapso.com/glossary-data/d3.json?v=e49c278f5d7f",
-   "bytes": 36980,
-   "sha256": "22e917929ae33d20520e257e62f172de7c689a60cd0baf178772314b5f3e3bec"
+   "url": "https://alterapso.com/glossary-data/d3.json?v=b7beb81a42ff",
+   "bytes": 38377,
+   "sha256": "7c368115e5740d7c3d41a8c1d098a5d6b85fc8a5ecf50869eadf8de0dc35eeb2"
   },
   {
    "path": "glossary-data/d4.json",
-   "url": "https://alterapso.com/glossary-data/d4.json?v=e49c278f5d7f",
-   "bytes": 34952,
-   "sha256": "7eadc1c145e4cf464444cae07a40d64415789e3a62ccf2dc90b887dc3422f9d9"
+   "url": "https://alterapso.com/glossary-data/d4.json?v=b7beb81a42ff",
+   "bytes": 35880,
+   "sha256": "8171f828a078d8417e37fb63f708624889f1a96216329200ba10efe5289e4a6e"
   },
   {
    "path": "glossary-data/d5.json",
-   "url": "https://alterapso.com/glossary-data/d5.json?v=e49c278f5d7f",
-   "bytes": 43067,
-   "sha256": "4f5f2e97e4929e7721ff3eb4f85f98cfdb7beec681d977654229612254d996dc"
+   "url": "https://alterapso.com/glossary-data/d5.json?v=b7beb81a42ff",
+   "bytes": 43216,
+   "sha256": "df7b117f2ca7913c7e15f8c9b2a258872d0039a2177b6769a785aab6ea17e3de"
   },
   {
    "path": "glossary-data/d6.json",
-   "url": "https://alterapso.com/glossary-data/d6.json?v=e49c278f5d7f",
-   "bytes": 43970,
-   "sha256": "064330240f62b0ecb4da36324b5bb05de2ee73a7398e1f59adb5cb8a3d799bbb"
+   "url": "https://alterapso.com/glossary-data/d6.json?v=b7beb81a42ff",
+   "bytes": 44733,
+   "sha256": "7dce0e95f8df969df0e04e6392cf522ea878b7695147253dbc8dea4545ba7590"
   },
   {
    "path": "glossary-data/d7.json",
-   "url": "https://alterapso.com/glossary-data/d7.json?v=e49c278f5d7f",
-   "bytes": 38792,
-   "sha256": "0423043c7b74e4942ee89a3ad42e5c5eefddf0c64649b48568acf831418a0a23"
+   "url": "https://alterapso.com/glossary-data/d7.json?v=b7beb81a42ff",
+   "bytes": 38821,
+   "sha256": "981507fdf4b3b9c22016069f081719da691586f76342294e116c3fa3ef54e527"
   },
   {
    "path": "glossary-data/d8.json",
-   "url": "https://alterapso.com/glossary-data/d8.json?v=e49c278f5d7f",
-   "bytes": 28405,
-   "sha256": "d9ffd2364b4f25b1ce4f3f548fdbde1c4c269e217b7f34cb5051c12da8837ab9"
+   "url": "https://alterapso.com/glossary-data/d8.json?v=b7beb81a42ff",
+   "bytes": 28637,
+   "sha256": "b493aa2a25de7cd937b0deeaa121794f03d731023484d6e50e84e13c96671d18"
   },
   {
    "path": "glossary-data/d9.json",
-   "url": "https://alterapso.com/glossary-data/d9.json?v=e49c278f5d7f",
-   "bytes": 37146,
-   "sha256": "4c77994db5de90beb4f8b0cf026d320d518d42dd535bfa39d51f8c0568b2f4b5"
+   "url": "https://alterapso.com/glossary-data/d9.json?v=b7beb81a42ff",
+   "bytes": 37135,
+   "sha256": "2b4ac4811ec7c298b0ee4417a25fb7b05c7bd30e7a579041942ecce66006c59e"
   },
   {
    "path": "glossary-data/da.json",
-   "url": "https://alterapso.com/glossary-data/da.json?v=e49c278f5d7f",
-   "bytes": 23300,
-   "sha256": "f03100d17f62b5b85448eff312768b826427c7f86f8adf38746802a5c34d8355"
+   "url": "https://alterapso.com/glossary-data/da.json?v=b7beb81a42ff",
+   "bytes": 26176,
+   "sha256": "fd1d4ae7ea9fa0dade098adf77a4f8b7d5312aaa2d9e3bcf45bef9778f3b2f02"
   },
   {
    "path": "glossary-data/db.json",
-   "url": "https://alterapso.com/glossary-data/db.json?v=e49c278f5d7f",
-   "bytes": 24435,
-   "sha256": "666b8f2f3b6498ae2b49e538fab18bb50a6c1381848abf97037475dc14349678"
+   "url": "https://alterapso.com/glossary-data/db.json?v=b7beb81a42ff",
+   "bytes": 25403,
+   "sha256": "66820fe7b28d70d4cbf79883d60eab0cd2c1676aaedd0d71f8cfa37984ea785c"
   },
   {
    "path": "glossary-data/dc.json",
-   "url": "https://alterapso.com/glossary-data/dc.json?v=e49c278f5d7f",
-   "bytes": 19998,
-   "sha256": "6f9756bcbf944b75a3f13c0bfd3509b2675d84a417be5098e958926079d7e288"
+   "url": "https://alterapso.com/glossary-data/dc.json?v=b7beb81a42ff",
+   "bytes": 20152,
+   "sha256": "0814e4b8628a1be16283f659667420be2f8823dda84f7d19d90ca3b74aad77e0"
   },
   {
    "path": "glossary-data/dd.json",
-   "url": "https://alterapso.com/glossary-data/dd.json?v=e49c278f5d7f",
-   "bytes": 17260,
-   "sha256": "719f8b53ca18a2f615b3182f0b52d7d146b2add720d9de4143f4842ee70b8f06"
+   "url": "https://alterapso.com/glossary-data/dd.json?v=b7beb81a42ff",
+   "bytes": 18201,
+   "sha256": "c4dbfac78a928a6fefdea2ac9b7f472521435f038ccb574dad4c70bcb7ed885b"
   },
   {
    "path": "glossary-data/de.json",
-   "url": "https://alterapso.com/glossary-data/de.json?v=e49c278f5d7f",
-   "bytes": 17727,
-   "sha256": "b8b205676317f605906f32cefc5307bdfed80549c002dba80ec8093dab897f61"
+   "url": "https://alterapso.com/glossary-data/de.json?v=b7beb81a42ff",
+   "bytes": 17918,
+   "sha256": "19d0e024f58e7ae8f536ce29849a308f7dee38f750d53db3b0d6ce7b4e91e880"
   },
   {
    "path": "glossary-data/df.json",
-   "url": "https://alterapso.com/glossary-data/df.json?v=e49c278f5d7f",
-   "bytes": 15073,
-   "sha256": "fa13ab08334c82e01b0d38551c8205d29952e91c646ec7a41bd826b62361fce2"
+   "url": "https://alterapso.com/glossary-data/df.json?v=b7beb81a42ff",
+   "bytes": 16108,
+   "sha256": "b66b3bb48d201b67cd8b2c5c1a26df59166b3ac41f97e82d4fda62ee7b6bf43f"
   },
   {
    "path": "glossary-data/bestiary.json",
    "url": "https://alterapso.com/glossary-data/bestiary.json",
-   "bytes": 165587,
-   "sha256": "5910377f0ec8aab1a00da4a8a491b9349b97cf1f691ed741a62e6c6396d0945d"
+   "bytes": 165589,
+   "sha256": "042b2ee6c2bd93472f102855892fa18e87bb8fc780410f13a51b204c6b3709a9"
   },
   {
    "path": "glossary-data/gacha.json",
    "url": "https://alterapso.com/glossary-data/gacha.json",
-   "bytes": 122704,
-   "sha256": "c776565d1a6f38884a97831d6244e1727913186308754b011f118e147db0ba5f"
+   "bytes": 121876,
+   "sha256": "5ed3bd1781af01e440a3f8c11b85a5289d6f74d982b2eecc69f5cc7433feb396"
   },
   {
    "path": "news.json",
    "url": "https://alterapso.com/news.json",
-   "bytes": 9799,
-   "sha256": "3acc4c0db94d81337524c249011022c480f6e4373b90a1f98545d9d8e16f21ca"
+   "bytes": 16399,
+   "sha256": "e36401743da20bdde0d4938500b99635f8e75654ee7bf203bbeba8b1b0c11557"
   }
  ]
 }
