@@ -4351,5 +4351,471 @@
                 }
             }
         ]
+    },
+    "unitDescriptions": {
+        "01034E": {
+            "en": "Raises your ATP, MST, EVP, DFP, and LCK by 10. Also increases ATA by 20, resistances by 6, and cuts TP consumption by 25%.",
+            "cn": "ATP、MST、EVP、DFP、LCK 各提高 10，ATA 提高 20；火、冰、雷、光、暗抗性各提高 6，TP 消耗降低 25%。"
+        },
+        "010330": {
+            "en": "A reinforcing unit that boosts fire, ice, lightning, light and dark resistances by 3 when equipped.",
+            "cn": "装备后火、冰、雷、光、暗属性抗性各提高 3。"
+        },
+        "01031C": {
+            "en": "A reinforcing unit for protective gear. Boosts luck by 5 when equipped.",
+            "cn": "装备后幸运提高 5。"
+        },
+        "010306": {
+            "en": "A reinforcing unit for protective gear. Boosts mind energy by 15 when equipped.",
+            "cn": "装备后精神力提高 15。"
+        },
+        "010316": {
+            "en": "A reinforcing unit for protective gear. Boosts max TP by 20 when equipped.",
+            "cn": "装备后最大 TP 提高 20。"
+        },
+        "010370": {
+            "en": "An experimental unit. When PB reaches 100, consume all PB to increase potency.",
+            "cn": "实验型插件。PB 槽达到 100 时，消耗全部 PB 以提高威力。"
+        },
+        "01036F": {
+            "en": "An experimental unit. PB gauge increases by 2 per critical hit. PB Trigger chance is lowered to 25% if equipped with Verschmelz Legacy.",
+            "cn": "实验型插件。每次暴击使 PB 槽增加 2 点；与融合遗产同时装备时，PB 触发概率降至 25%。"
+        },
+        "010369": {
+            "en": "Significantly increases the performance of Blight Grenade.",
+            "cn": "大幅提升弱化榴弹的效果。"
+        },
+        "01035B": {
+            "en": "When equipped, this unit will increase ATP, MST, EVP, DFP, and LCK by 30. Also increases ATA by 2.",
+            "cn": "装备后 ATP、MST、EVP、DFP 和 LCK 提高 30，ATA 提高 2。"
+        },
+        "010345": {
+            "en": "When equipped, this medical unit will instantly cure Confusion.",
+            "cn": "装备后可立即解除混乱状态。"
+        },
+        "010346": {
+            "en": "When equipped, this medical unit will instantly cure the effects of being Frozen.",
+            "cn": "装备后可立即解除冻结状态。"
+        },
+        "010343": {
+            "en": "When equipped, this medical unit will instantly cure Paralysis.",
+            "cn": "装备后可立即解除麻痹状态。"
+        },
+        "010342": {
+            "en": "When equipped, this medical unit will instantly cure Poison.",
+            "cn": "装备后可立即解除中毒状态。"
+        },
+        "010347": {
+            "en": "When equipped, this medical unit will instantly cure the effects of a Short.",
+            "cn": "装备后可立即解除感电状态。"
+        },
+        "010344": {
+            "en": "When equipped, this medical unit will instantly cure Slow Motion.",
+            "cn": "装备后可立即解除缓速状态。"
+        },
+        "010340": {
+            "en": "A reinforcing unit for protective gear. Boosts attack speed when equipped.",
+            "cn": "装备后提高攻击速度。"
+        },
+        "01033D": {
+            "en": "A reinforcing unit for protective gear. Raises all techniques by 2 levels when equipped.",
+            "cn": "装备后全部魔法等级提高 2 级。"
+        },
+        "010310": {
+            "en": "A reinforcing unit for protective gear. Boosts max HP by 10 when equipped.",
+            "cn": "装备后最大生命值提高 10。"
+        },
+        "010352": {
+            "en": "Double's the wearer's LCK, and increases resistance to dark and light by 20.",
+            "cn": "使装备者的幸运值翻倍，暗属性与光属性抗性各提高 20。"
+        },
+        "010367": {
+            "en": "Class skill cooldown -20%. Stacks with other Skill units.",
+            "cn": "职业技能冷却时间缩短 20%，可与其他技能插件叠加。"
+        },
+        "010312": {
+            "en": "A reinforcing unit for protective gear. Boosts max HP by 40 when equipped.",
+            "cn": "装备后最大生命值提高 40。"
+        },
+        "01036A": {
+            "en": "Increases the performance of Elemental Bypass by adding damage bonus to all techniques and reduces casting time.",
+            "cn": "提升 Elemental Bypass 的效果：提高全部魔法的伤害，并缩短施法时间。"
+        },
+        "01030A": {
+            "en": "A reinforcing unit for protective gear. Boosts accuracy by 7 when equipped.",
+            "cn": "装备后命中力提高 7。"
+        },
+        "01030E": {
+            "en": "A reinforcing unit for protective gear. Boosts evasion by 30 when equipped.",
+            "cn": "装备后回避力提高 30。"
+        },
+        "01035C": {
+            "en": "Special unit for protective armor. Its boosts certain abilites by how many teammates and guild cards you have.",
+            "cn": "特殊防具插件。根据队伍人数和持有的公会卡数量，提高特定能力。"
+        },
+        "010309": {
+            "en": "A reinforcing unit for protective gear. Boosts accuracy by 5 when equipped.",
+            "cn": "装备后命中力提高 5。"
+        },
+        "01033F": {
+            "en": "A reinforcing unit for protective gear. Boosts attack speed slightly when equipped.",
+            "cn": "装备后略微提高攻击速度。"
+        },
+        "010319": {
+            "en": "A reinforcing unit for protective gear. Boosts defense by 20 when equipped.",
+            "cn": "装备后防御力提高 20。"
+        },
+        "010311": {
+            "en": "A reinforcing unit for protective gear. Boosts max HP by 20 when equipped.",
+            "cn": "装备后最大生命值提高 20。"
+        },
+        "01030D": {
+            "en": "A reinforcing unit for protective gear. Boosts evasion by 20 when equipped.",
+            "cn": "装备后回避力提高 20。"
+        },
+        "010305": {
+            "en": "A reinforcing unit for protective gear. Boosts mind energy by 10 when equipped.",
+            "cn": "装备后精神力提高 10。"
+        },
+        "010301": {
+            "en": "A reinforcing unit for protective gear. Boosts attack power by 10 when equipped.",
+            "cn": "装备后攻击力提高 10。"
+        },
+        "010315": {
+            "en": "A reinforcing unit for protective gear. Boosts max TP by 15 when equipped.",
+            "cn": "装备后最大 TP 提高 15。"
+        },
+        "010320": {
+            "en": "When equipped, this unit will increase ATP, MST, EVP, DFP, and LCK by 20. Also increases HP by 2.",
+            "cn": "装备后 ATP、MST、EVP、DFP 和 LCK 提高 20，HP 提高 2。"
+        },
+        "01030B": {
+            "en": "A reinforcing unit for protective gear. Boosts accuracy by 15 when equipped.",
+            "cn": "装备后命中力提高 15。"
+        },
+        "010341": {
+            "en": "A reinforcing unit for protective gear. Boosts attack speed significantly when equipped.",
+            "cn": "装备后大幅提高攻击速度。"
+        },
+        "01031B": {
+            "en": "A reinforcing unit for protective gear. Boosts defense by 50 when equipped.",
+            "cn": "装备后防御力提高 50。"
+        },
+        "010313": {
+            "en": "A reinforcing unit for protective gear. Boosts max HP by 80 when equipped.",
+            "cn": "装备后最大生命值提高 80。"
+        },
+        "01030F": {
+            "en": "A reinforcing unit for protective gear. Boosts evasion by 50 when equipped.",
+            "cn": "装备后回避力提高 50。"
+        },
+        "01031D": {
+            "en": "A reinforcing unit for protective gear. Boosts luck by 30 when equipped.",
+            "cn": "装备后幸运提高 30。"
+        },
+        "010307": {
+            "en": "A reinforcing unit for protective gear. Boosts mind energy by 40 when equipped.",
+            "cn": "装备后精神力提高 40。"
+        },
+        "010303": {
+            "en": "A reinforcing unit for protective gear. Boosts attack power by 50 when equipped.",
+            "cn": "装备后攻击力提高 50。"
+        },
+        "010365": {
+            "en": "Class skill cooldown -10%. Stacks with other Skill units.",
+            "cn": "职业技能冷却时间缩短 10%，可与其他技能插件叠加。"
+        },
+        "01033E": {
+            "en": "A reinforcing unit for protective gear. Raises all techniques by 3 levels when equipped.",
+            "cn": "装备后全部魔法等级提高 3 级。"
+        },
+        "010317": {
+            "en": "A reinforcing unit for protective gear. Boosts max TP by 25 when equipped.",
+            "cn": "装备后最大 TP 提高 25。"
+        },
+        "01035A": {
+            "en": "When equipped, this unit will increase ATP, MST, EVP, DFP, and LCK by 25. Also increases ATA by 2.",
+            "cn": "装备后 ATP、MST、EVP、DFP 和 LCK 提高 25，ATA 提高 2。"
+        },
+        "010356": {
+            "en": "A reinforcing unit for protective gear. Boosts ATA by 25 when equipped.",
+            "cn": "装备后命中力提高 25。"
+        },
+        "010353": {
+            "en": "Greatly increases the user's attack speed.",
+            "cn": "大幅提升装备者的攻击速度。"
+        },
+        "010358": {
+            "en": "A reinforcing unit for protective gear. Boosts DFP by 55 when equipped.",
+            "cn": "装备后防御力提高 55。"
+        },
+        "01035D": {
+            "en": "A reinforcing unit for protective gear. Boosts max HP by 100 when equipped.",
+            "cn": "装备后最大生命值提高 100。"
+        },
+        "010357": {
+            "en": "A reinforcing unit for protective gear. Boosts EVP by 55 when equipped.",
+            "cn": "装备后回避力提高 55。"
+        },
+        "010359": {
+            "en": "A reinforcing unit for protective gear. Boosts LCK by 40 when equipped.",
+            "cn": "装备后幸运提高 40。"
+        },
+        "010355": {
+            "en": "A reinforcing unit for protective gear. Boosts MST by 45 when equipped.",
+            "cn": "装备后精神力提高 45。"
+        },
+        "010354": {
+            "en": "A reinforcing unit for protective gear. Boosts ATP by 55 when equipped.",
+            "cn": "装备后攻击力提高 55。"
+        },
+        "01035F": {
+            "en": "A reinforcing unit that boosts fire, ice, lightning, light and dark resistances by 12 when equipped.",
+            "cn": "装备后火、冰、雷、光、暗属性抗性各提高 12。"
+        },
+        "010366": {
+            "en": "Class skill cooldown -15%. Stacks with other Skill units.",
+            "cn": "职业技能冷却时间缩短 15%，可与其他技能插件叠加。"
+        },
+        "010360": {
+            "en": "A reinforcing unit for protective gear. Raises all techniques by 4 levels when equipped.",
+            "cn": "装备后全部魔法等级提高 4 级。"
+        },
+        "01035E": {
+            "en": "A reinforcing unit for protective gear. Boosts max TP by 30 when equipped.",
+            "cn": "装备后最大 TP 提高 30。"
+        },
+        "01031F": {
+            "en": "When equipped, this unit will increase ATP, MST, EVP, DFP, and LCK by 10. Also increases ATA by 1.",
+            "cn": "装备后 ATP、MST、EVP、DFP 和 LCK 提高 10，ATA 提高 1。"
+        },
+        "010334": {
+            "en": "Draws ether from the air to recover one percent of max HP every 5 seconds while equipped.",
+            "cn": "装备期间每 5 秒恢复最大生命值的 1%。"
+        },
+        "010333": {
+            "en": "Draws ether from the air to recover one percent of max HP every 6 seconds while equipped.",
+            "cn": "装备期间每 6 秒恢复最大生命值的 1%。"
+        },
+        "010361": {
+            "en": "Draws ether from the air to recover one percent of max HP every 3 seconds while equipped.",
+            "cn": "装备期间每 3 秒恢复最大生命值的 1%。"
+        },
+        "010335": {
+            "en": "Draws ether from the air to recover one percent of max HP every 4 seconds while equipped.",
+            "cn": "装备期间每 4 秒恢复最大生命值的 1%。"
+        },
+        "010300": {
+            "en": "A reinforcing unit for protective gear. Boosts attack power by 5 when equipped.",
+            "cn": "装备后攻击力提高 5。"
+        },
+        "01034D": {
+            "en": "Lowers your ATP, MST, EVP, DFP, and LCK by 30. Also lowers ATA and all resistances by 10.",
+            "cn": "ATP、MST、EVP、DFP、LCK 各降低 30，ATA 与所有属性抗性各降低 10。"
+        },
+        "010314": {
+            "en": "A reinforcing unit for protective gear. Boosts max TP by 10 when equipped.",
+            "cn": "装备后最大 TP 提高 10。"
+        },
+        "010308": {
+            "en": "A reinforcing unit for protective gear. Boosts accuracy by 3 when equipped.",
+            "cn": "装备后命中力提高 3。"
+        },
+        "01031E": {
+            "en": "When equipped, this unit will increase ATP, MST, EVP, DFP, and LCK by 5.",
+            "cn": "装备后 ATP、MST、EVP、DFP 和 LCK 提高 5。"
+        },
+        "01031A": {
+            "en": "A reinforcing unit for protective gear. Boosts defense by 30 when equipped.",
+            "cn": "装备后防御力提高 30。"
+        },
+        "010373": {
+            "en": "Slowly heals friends who stand near you. HP+30 DFP+20 EVP+20",
+            "cn": "HP +30、DFP +20、EVP +20。缓慢治疗附近的队友。"
+        },
+        "01036D": {
+            "en": "Somehow, it speaks to you...",
+            "cn": "不知为何，它在对你说话……"
+        },
+        "010372": {
+            "en": "When worn, this unit awakens a deep ancestral memory within HUnewearls.",
+            "cn": "装备后会唤醒 HUnewearl 内心深处的祖先记忆。"
+        },
+        "010302": {
+            "en": "A reinforcing unit for protective gear. Boosts attack power by 15 when equipped.",
+            "cn": "装备后攻击力提高 15。"
+        },
+        "010339": {
+            "en": "Draws ether from the air to charge the PB gauge by one percent every 9 seconds while equipped.",
+            "cn": "装备期间每 9 秒为 PB 槽充能 1%。"
+        },
+        "01033B": {
+            "en": "Draws ether from the air to charge the PB gauge by one percent every 8 seconds while equipped.",
+            "cn": "装备期间每 8 秒为 PB 槽充能 1%。"
+        },
+        "01033A": {
+            "en": "Draws ether from the air to charge the PB gauge by one percent every 8.5 seconds while equipped.",
+            "cn": "装备期间每 8.5 秒为 PB 槽充能 1%。"
+        },
+        "010363": {
+            "en": "Draws ether from the air to charge the PB gauge by one percent every 7 seconds while equipped.",
+            "cn": "装备期间每 7 秒为 PB 槽充能 1%。"
+        },
+        "010332": {
+            "en": "A reinforcing unit that boosts fire, ice, lightning, light and dark resistances by 9 when equipped.",
+            "cn": "装备后火、冰、雷、光、暗属性抗性各提高 9。"
+        },
+        "010304": {
+            "en": "A reinforcing unit for protective gear. Boosts mind energy by 5 when equipped.",
+            "cn": "装备后精神力提高 5。"
+        },
+        "010350": {
+            "en": "Raises ATA by 30, EVP by 60, lowers DFP by 20 when equipped with a saber, sword, or twin sword.",
+            "cn": "装备光剑、大剑或双刀时，ATA 提高 30、EVP 提高 60，DFP 降低 20。"
+        },
+        "010326": {
+            "en": "A reinforcing unit for protective gear. Boosts ice resistance by 15 when equipped.",
+            "cn": "装备后冰属性抗性提高 15。"
+        },
+        "010323": {
+            "en": "A reinforcing unit for protective gear. Boosts fire resistance by 15 when equipped.",
+            "cn": "装备后火属性抗性提高 15。"
+        },
+        "010324": {
+            "en": "A reinforcing unit for protective gear. Boosts ice resistance by 5 when equipped.",
+            "cn": "装备后冰属性抗性提高 5。"
+        },
+        "01032D": {
+            "en": "A reinforcing unit for protective gear. Boosts dark resistance by 5 when equipped.",
+            "cn": "装备后暗属性抗性提高 5。"
+        },
+        "01032F": {
+            "en": "A reinforcing unit for protective gear. Boosts dark resistance by 15 when equipped.",
+            "cn": "装备后暗属性抗性提高 15。"
+        },
+        "01032E": {
+            "en": "A reinforcing unit for protective gear. Boosts dark resistance by 10 when equipped.",
+            "cn": "装备后暗属性抗性提高 10。"
+        },
+        "010321": {
+            "en": "A reinforcing unit for protective gear. Boosts fire resistance by 5 when equipped.",
+            "cn": "装备后火属性抗性提高 5。"
+        },
+        "010322": {
+            "en": "A reinforcing unit for protective gear. Boosts fire resistance by 10 when equipped.",
+            "cn": "装备后火属性抗性提高 10。"
+        },
+        "010325": {
+            "en": "A reinforcing unit for protective gear. Boosts ice resistance by 10 when equipped.",
+            "cn": "装备后冰属性抗性提高 10。"
+        },
+        "01032C": {
+            "en": "A reinforcing unit for protective gear. Boosts light resistance by 15 when equipped.",
+            "cn": "装备后光属性抗性提高 15。"
+        },
+        "01032A": {
+            "en": "A reinforcing unit for protective gear. Boosts light resistance by 5 when equipped.",
+            "cn": "装备后光属性抗性提高 5。"
+        },
+        "01032B": {
+            "en": "A reinforcing unit for protective gear. Boosts light resistance by 10 when equipped.",
+            "cn": "装备后光属性抗性提高 10。"
+        },
+        "010327": {
+            "en": "A reinforcing unit for protective gear. Boosts lightning resistance by 5 when equipped.",
+            "cn": "装备后雷属性抗性提高 5。"
+        },
+        "010329": {
+            "en": "A reinforcing unit for protective gear. Boosts lightning resistance by 15 when equipped.",
+            "cn": "装备后雷属性抗性提高 15。"
+        },
+        "010328": {
+            "en": "A reinforcing unit for protective gear. Boosts lightning resistance by 10 when equipped.",
+            "cn": "装备后雷属性抗性提高 10。"
+        },
+        "010375": {
+            "en": "Meseta you pick up is worth more. LCK+10 EVP+20 DFP+10",
+            "cn": "拾取的美塞塔价值提高。LCK +10、EVP +20、DFP +10。"
+        },
+        "010351": {
+            "en": "Raises ATA for Hunters and Forces using ranged attacks.",
+            "cn": "战士和法师使用远程攻击时，命中力提高。"
+        },
+        "010331": {
+            "en": "A reinforcing unit that boosts fire, ice, lightning, light and dark resistances by 6 when equipped.",
+            "cn": "装备后火、冰、雷、光、暗属性抗性各提高 6。"
+        },
+        "01034F": {
+            "en": "Raises ATA by 10 when equipped with a saber, sword, or twin sword.",
+            "cn": "装备光剑、大剑或双刀时，ATA 提高 10。"
+        },
+        "01030C": {
+            "en": "A reinforcing unit for protective gear. Boosts evasion by 10 when equipped.",
+            "cn": "装备后回避力提高 10。"
+        },
+        "010337": {
+            "en": "Draws ether from the air to recover 1 TP every 4.2 seconds while equipped.",
+            "cn": "装备期间每 4.2 秒恢复 1 点精神点。"
+        },
+        "010336": {
+            "en": "Draws ether from the air to recover 1 TP every 5 seconds while equipped.",
+            "cn": "装备期间每 5 秒恢复 1 点精神点。"
+        },
+        "010362": {
+            "en": "Draws ether from the air to recover 1 TP every 2.4 seconds while equipped.",
+            "cn": "装备期间每 2.4 秒恢复 1 点精神点。"
+        },
+        "010338": {
+            "en": "Draws ether from the air to recover 1 TP every 3.5 seconds while equipped.",
+            "cn": "装备期间每 3.5 秒恢复 1 点精神点。"
+        },
+        "01036B": {
+            "en": "Refills all traps by 1 after defeating 10 enemies. All traps will detonate upon placement.",
+            "cn": "每击败 10 个敌人，各类陷阱补充 1 个；放置陷阱后会立即引爆。"
+        },
+        "010349": {
+            "en": "When equipped, this unit will increase ATP, EVP, DFP, and LCK by 15. It also increases ATA by 1 and boosts attack speed.",
+            "cn": "装备后 ATP、EVP、DFP、LCK 各提高 15，ATA 提高 1，并提升攻击速度。"
+        },
+        "01034A": {
+            "en": "When equipped, this unit will increase the success rate of special attacks.",
+            "cn": "装备后提高特殊攻击的成功率。"
+        },
+        "01034B": {
+            "en": "When equipped, this unit will increase the success rate of special attacks.",
+            "cn": "装备后提高特殊攻击的成功率。"
+        },
+        "01034C": {
+            "en": "When equipped, this unit decreases techinque casting time.",
+            "cn": "装备后缩短魔法的咏唱时间。"
+        },
+        "01036E": {
+            "en": "An experimental unit. It grants absolute critical hits at the cost of 35% potency.",
+            "cn": "实验型插件。攻击必定暴击，但伤害威力降低 35%。"
+        },
+        "010368": {
+            "en": "War Cry grants 1.2x ATP. Does not stack.",
+            "cn": "War Cry 使 ATP 提高至 1.2 倍；效果不可叠加。"
+        },
+        "010374": {
+            "en": "Keeps your hands warm. Prevents freezing. ATP+20 ATA+5 EVP+15",
+            "cn": "保持双手温暖，免疫冻结。ATP +20、ATA +5、EVP +15。"
+        },
+        "010318": {
+            "en": "A reinforcing unit for protective gear. Boosts defense by 10 when equipped.",
+            "cn": "装备后防御力提高 10。"
+        },
+        "010371": {
+            "en": "A ring shared by two hearts. Both rings in one party give more damage, EXP and Meseta and +5 to all resistances.",
+            "cn": "一对心意相通者共享的戒指。同一队伍中两人都佩戴时，伤害、经验值和美塞塔获取量提高，所有抗性 +5。"
+        },
+        "01033C": {
+            "en": "A reinforcing unit for protective gear. Raises all techniques by 1 level when equipped.",
+            "cn": "装备后全部魔法等级提高 1 级。"
+        },
+        "010348": {
+            "en": "ATA increases by 30 if used with a Kusanagi.",
+            "cn": "与草薙搭配使用时，ATA 提高 30。"
+        }
     }
 }
