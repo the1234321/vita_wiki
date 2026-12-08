@@ -1323,7 +1323,7 @@
         "00030A": "埃奇·奎利亚",
         "00070F": "恩菲尔德",
         "00060A": "H44 密苏里",
-        "002003": "灵魂凤凰",
+        "002003": "凰魂者",
         "000710": "Ult的纪念品",
         "00DD0D": "瓦尔炮击形态",
         "010164": "D-PARTS ver3.00",
@@ -2664,7 +2664,7 @@
         "Reaches 30% farther and hits up to 5 enemies.": "攻击距离增加30%，最多命中5名敌人。",
         "Swings leave the purple flames of Soul Banish.": "挥击会留下诫魂者的紫色火焰。",
         "Special attack: Anga Redda. A rising spin that deals twice the damage of a heavy attack. No combo can follow it. It costs 35 TP.": "特殊攻击：安迦·雷达。向上旋转攻击，造成重攻击2倍的伤害。之后无法衔接连击。消耗35 TP。",
-        "Catalyst: Death Game (HUcast only). Defeat 1,000 enemies with Soul Phoenix as a HUcast to unlock it for your account. Other classes get no catalyst effect.": "催化剂：死亡游戏（仅机械男战士）。使用灵魂凤凰击败1,000名敌人，即可为账号解锁此效果。其他职业无法触发催化效果。",
+        "Catalyst: Death Game (HUcast only). Defeat 1,000 enemies with Soul Phoenix as a HUcast to unlock it for your account. Other classes get no catalyst effect.": "催化剂：死亡游戏（仅机械男战士）。使用凰魂者击败1,000名敌人，即可为账号解锁此效果。其他职业无法触发催化效果。",
         "Death Game: defeating an enemy powers up your next Anga Redda. It deals three times the damage of a heavy attack and sends a dark wave ahead as far as a rifle reaches. The wave hits every enemy in it and paralyzes the ones it does not defeat.": "死亡游戏：击败敌人后，下一次安迦·雷达会得到强化，造成重攻击3倍的伤害，并向前发射射程与步枪相同的暗黑波。波及的所有敌人都会受到攻击；未被击败的敌人会陷入麻痹。",
         "Use Kireek's Soul on an equipped Soul Banish as a Lv.125+ HUcast. Percentages are kept and the new weapon starts at +0.": "等级125以上的机械男战士可对已装备的诫魂者使用奇雷克之魂。百分比属性会保留，新武器从+0开始。",
         "A normal or heavy arrow that hits an enemy restores 5 TP.": "普通攻击或重攻击的箭矢每命中敌人一次，恢复5 TP。",
@@ -2706,7 +2706,7 @@
         "Percentages are kept and the new weapon starts at +0.": "百分比属性会保留，新武器从+0开始。",
         "It is used up.": "使用后会消耗。",
         "Project C.A.R.D. Genesis: each of the 10 clear boxes after the Dioscuri can also give Illegal Parts, 1 in 400 for each player who gets that box's item.": "《Project C.A.R.D. Genesis》：击败狄俄斯库里双子后的10个通关箱子也有机会开出非法零件；每名获得该箱物品的玩家，概率为1/400。",
-        "Use it on an equipped Soul Banish as a Lv.125+ HUcast to make Soul Phoenix.": "等级125以上的机械男战士可对已装备的诫魂者使用此物品，制作灵魂凤凰。",
+        "Use it on an equipped Soul Banish as a Lv.125+ HUcast to make Soul Phoenix.": "等级125以上的机械男战士可对已装备的诫魂者使用此物品，制作凰魂者。",
         "Open an Altera X-mas Present from your inventory: 2.66% chance.": "从背包中开启V服圣诞礼物：概率为2.66%。",
         "Stacks up to 99.": "最多可堆叠99个。",
         "Donate it from the main menu (Team, then Point Regist), in a game or in a lobby. Each one adds 500 Team Points.": "可在游戏中或大厅里，从主菜单（公会→点数登记）捐赠。每个可增加500点公会点数。",
@@ -2727,7 +2727,11 @@
         "One per account. It cannot be traded.": "每个账号限得一个，无法交易。",
         "Soul of Steel (Episode 1) in Prestige mode: the reward for the true ending, once per account, in place of the Meseta. With a full inventory it goes to your bank. On other difficulties the clerk pays the usual Meseta.": "《钢铁之魂》（EP1）威望难度：达成真结局后，每个账号可获得一次此奖励，替代美塞塔。若背包已满，奖励会送入仓库。其他难度下，工作人员仍会发放通常的美塞塔。",
         "Use it on an equipped regular rifle at its max grind as a Lv.125+ RAmar to make Enfield.": "等级125以上的人类男枪手可对已装备且强化至最大值的普通步枪使用此物品，制作恩菲尔德。",
-        "Use it on an equipped regular handgun at its max grind as a Lv.125+ RAmarl to make H44 Missouri.": "等级125以上的人类女枪手可对已装备且强化至最大值的普通手枪使用此物品，制作H44密苏里。"
+        "Use it on an equipped regular handgun at its max grind as a Lv.125+ RAmarl to make H44 Missouri.": "等级125以上的人类女枪手可对已装备且强化至最大值的普通手枪使用此物品，制作H44密苏里。",
+        "Special attack: needs at least 10% of the Photon Blast gauge and uses all of it. The mag attacks more often for 2 seconds per 1% used, up to 200 seconds. Using it again adds to the time left.": "特殊攻击：需要至少10%的光子爆发槽，并会消耗全部槽量。每消耗1%，玛古攻击频率提高效果持续2秒，最长200秒。再次使用会延长剩余时间。",
+        "Soul of Steel: while the special attack lasts, normal and heavy attacks become Spread shot: 5 Spread Needle shots that fly twice as fast and can paralyze enemies.": "钢铁之魂：特殊攻击效果持续期间，普通攻击和重攻击会变为散射：发射5发魔弹弓子弹，飞行速度加倍，并可使敌人麻痹。",
+        "Not obtainable right now.": "目前无法获得。",
+        "It was made available during pre-alpha stage of Altera server, but has since been removed.": "曾在Altera服务器预先测试阶段开放获取，之后已被移除。"
     },
     "unique": {
         "001000": [

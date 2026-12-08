@@ -9,8 +9,7 @@
   const $ = selector => document.querySelector(selector);
   const el = $('#content'), search = $('#search'), tip = $('#tooltip'), status = $('#status');
   const detailCache = new Map(), itemMap = new Map(), enemyMap = new Map(), itemNameMap = new Map(), enemyNameMap = new Map();
-  const legendaryIds = new Set(['00070E','000D09','000D0B','001D00','001E00','002002','003300','003601','008B05','00C001','010160','010162','010227','0102A9','030E01','03100B']);
-  const syntheticUniqueIds = new Set(['00DD0A','008B05','002002','006E02','006E03','00B102','00B101','00DD0B','00070E','002602','002601','000D07','000D09','000D04','000D08','000D06']);
+  const legendaryIds = new Set();
   const state = { view: 'drops', query: '', filters: { ep: '1', diff: '3', unique: 'all', classes: [] }, skillClass: 'HU', skillCategory: '' };
   const skillTooltipEntries = new Map();
   const equipmentClasses=[
@@ -145,12 +144,14 @@
   const uniqueList = (item,detail) => {
     const value=detail?.un??detail?.us??null;
     const entries=(Array.isArray(value)?value:(value?[value]:[])).filter(entry=>entry?.l!=='Weapon type');
-    if(!entries.length&&item?.o&&detail?.sp){
+    const customSpecial=(detail?.ef||[]).find(text=>/^\s*Special attack\s*:/i.test(String(text)));
+    if(!entries.length&&item?.o&&(detail?.sp||customSpecial)){
       const effects=(detail.ef||[]).filter(text=>/special attack|special:/i.test(text));
-      entries.push({l:'Unique EX',n:detail.sp,t:effects.length?effects:detail.ef||[]});
+      entries.push({l:'Unique EX',n:detail.sp||'Unique EX',t:effects.length?effects:detail.ef||[],synthetic:true});
     }
     return entries;
   };
+  const isUniqueItem = (item,detail) => Boolean(item?.u) || uniqueList(item,detail).length>0;
   const normalizeSpecialName=value=>(String(value||'').toLocaleLowerCase().match(/[a-z0-9]+/g)||[]).filter(word=>!['and','piercing','volley','volleys'].includes(word)).sort().join('');
   const uniqueText = (id, entry, index, field) => {
     const sourceKey=field==='name'?'n':field==='type'?'l':'t';
@@ -239,7 +240,7 @@
   }
   async function ensureGacha() {
     if(gacha)return;
-    if(!gachaPromise)gachaPromise=fetch(`${ROOT}gacha.json`).then(response=>{if(!response.ok)throw Error('gacha unavailable');return response.json();}).then(data=>{gacha=data;});
+    if(!gachaPromise)gachaPromise=fetch(`${ROOT}gacha.json`).then(response=>{if(!response.ok)throw Error('gacha unavailable');return response.json();}).then(data=>{gacha=data;legendaryIds.clear();for(const id of data.legendary||[])legendaryIds.add(String(id).toUpperCase());});
     await gachaPromise;
   }
   async function ensureSkillData(){
@@ -293,6 +294,7 @@
     }
     if(state.view==='drops')await ensureGacha();
     if(language==='cn')await ensureTranslations();
+    if(state.view==='items'&&(state.filters.unique==='yes'||state.filters.classes.length)&&!allDetailsIndexed)await ensureSearchDetails();
     configureNav(); filtersUI(); render();
     const id = new URLSearchParams(location.hash.split('?')[1] || '').get('id');
     if (state.view === 'items' && id) {
@@ -363,7 +365,7 @@
   }
   function dropCardHtml(drop){
     const id=String(drop.id||'').toUpperCase(),item=itemMap.get(id),category=drop.category?`${esc(term(drop.category))} · `:'',rate=drop.rateText||(Number.isFinite(Number(drop.probability))?`${fraction(drop.probability)} · ${percent(drop.probability)}`:''),quantity=drop.quantity?` · ×${esc(drop.quantity)}`:'';
-    const matched=searchMatches(item?.n,item?itemLabel(item):id,id,drop.category,rate),className=drop.category==='Legendary'||drop.tier===4?'legendary':rarity(id);
+    const matched=searchMatches(item?.n,item?itemLabel(item):id,id,drop.category,rate),className=rarity(id);
     return `<div class="drop ${matched?'search-hit':''}" data-item-id="${esc(id)}"><span class="icon-slot"><img loading="lazy" src="${iconUrl(item?.a)}" onerror="this.hidden=true"></span><div class="drop-info"><div class="item-name ${className}">${highlight(itemName(id))}</div><span class="rate">${category?highlight(term(drop.category))+' · ':''}${highlight(rate)}${quantity}</span></div></div>`;
   }
   function specialDropHtml(sections){
@@ -520,8 +522,7 @@
   let currentSourceItemId='';
   function itemRow(item) {
     const id=item.c.toUpperCase(), info=detailCache.get(id);
-    const rawUnique=info?.un??info?.us,hasRealUnique=(Array.isArray(rawUnique)?rawUnique:(rawUnique?[rawUnique]:[])).some(entry=>entry?.l!=='Weapon type');
-    const uniques=uniqueList(item,info),synthetic=Boolean(item.o&&info?.sp&&!hasRealUnique);
+    const uniques=uniqueList(item,info),synthetic=uniques.some(entry=>entry.synthetic);
     const matchingSpecial=Boolean(info?.sp&&uniques.some(entry=>{
       const name=String(entry.n||'').trim();
       if(name.toLocaleLowerCase()===String(info.sp).trim().toLocaleLowerCase())return true;
@@ -550,7 +551,7 @@
     for(const item of index.items){
       if(item.t==='Technique Disk')continue;
       const detail=detailCache.get(item.c.toUpperCase());
-      if(state.filters.unique==='yes'&&(allDetailsIndexed?!uniqueList(item,detail).length:!item.u&&!syntheticUniqueIds.has(item.c.toUpperCase())))continue;
+      if(state.filters.unique==='yes'&&!isUniqueItem(item,detail))continue;
       if(state.filters.classes.length&&allDetailsIndexed&&!state.filters.classes.some(id=>(detail?.cl||[]).map(String).includes(id)))continue;
       const haystack=`${searchNames(item.n)} ${item.c} ${searchNames(item.g)} ${searchNames(item.t)} ${searchNames(categoryFor(item))} ${searchNames(typeFor(item))} ${itemLabel(item)}`;
       if(state.query&&!haystack.toLocaleLowerCase().includes(state.query.toLocaleLowerCase())&&!detailSearchMatches(item,detailCache.get(item.c.toUpperCase())))continue;
@@ -579,7 +580,7 @@
     await Promise.all(items.map(item=>loadDetail(item.c)));
     if(!mount.isConnected)return;
     const visible=items.filter(item=>{
-      const detail=detailCache.get(item.c.toUpperCase()),hasUnique=uniqueList(item,detail).length>0;
+      const detail=detailCache.get(item.c.toUpperCase()),hasUnique=isUniqueItem(item,detail);
       const uniqueMatch=state.filters.unique==='all'||(state.filters.unique==='yes'?hasUnique:!hasUnique);
       const available=Array.isArray(detail?.cl)?detail.cl.map(String):[],classMatch=!state.filters.classes.length||state.filters.classes.some(id=>available.includes(id));
       return uniqueMatch&&classMatch;
@@ -765,7 +766,7 @@
   function showUniqueTip(id,index,x,y){
     const item=itemMap.get(id),detail=detailCache.get(id),entry=uniqueList(item,detail)[index];
     if(!entry)return;
-    const synthetic=Boolean(item?.o&&detail?.sp&&entry.n===detail.sp);
+    const synthetic=Boolean(entry.synthetic);
     const title=synthetic?term(entry.n):uniqueText(id,entry,index,'name');
     const kind=synthetic?term(entry.l||'Unique EX'):uniqueText(id,entry,index,'type');
     const description=synthetic?(Array.isArray(entry.t)?entry.t.map(term):term(entry.t)):uniqueText(id,entry,index,'description');
