@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Append missing glossary translations to cn.json.
+"""Append missing glossary translations to cn.json and items-cn.json.
 
 Usage:
-    python alterapso/sync_cn.py [--dry-run] [--data PATH] [--cn PATH] [--dict PATH]
+    python alterapso/sync_cn.py [--dry-run] [--data PATH] [--cn PATH] [--items PATH] [--dict PATH]
 
 By default, paths are relative to this script. Existing translations are never
 overwritten. New entries are appended in source discovery order.
@@ -76,8 +76,9 @@ def read_dictionary(path: Path) -> tuple[dict[str, str], dict[str, str]]:
 
 
 class CatalogSync:
-    def __init__(self, cn: dict[str, Any], dictionary: tuple[dict[str, str], dict[str, str]]) -> None:
+    def __init__(self, cn: dict[str, Any], items: dict[str, Any], dictionary: tuple[dict[str, str], dict[str, str]]) -> None:
         self.cn = cn
+        self.items = items
         self.dictionary_exact, self.dictionary_normalized = dictionary
         self.item_names: set[str] = set()
         self.keyed_enemy_names: set[str] = set()
@@ -101,10 +102,10 @@ class CatalogSync:
         translation = self.dictionary_exact.get(english_name)
         if translation is None:
             translation = self.dictionary_normalized.get(english_name.casefold(), english_name)
-        current = self.cn["items"].get(item_id)
+        current = self.items.get(item_id)
         if current is not None and (not isinstance(current, str) or current.strip()):
             return
-        self.cn["items"][item_id] = translation
+        self.items[item_id] = translation
         detail = f"{english_name} -> {translation}" if translation != english_name else english_name
         self.record("items", item_id, detail)
 
@@ -346,10 +347,11 @@ class CatalogSync:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Append missing glossary translations to cn.json.")
-    parser.add_argument("--dry-run", action="store_true", help="Report missing entries without writing cn.json.")
+    parser = argparse.ArgumentParser(description="Append missing glossary translations to cn.json and items-cn.json.")
+    parser.add_argument("--dry-run", action="store_true", help="Report missing entries without writing translation files.")
     parser.add_argument("--data", type=Path, help="Glossary data directory; defaults to alterapso_data/glossary-data.")
     parser.add_argument("--cn", type=Path, help="Translation file; defaults to the project cn.json.")
+    parser.add_argument("--items", type=Path, help="Item translations file; defaults to the project items-cn.json.")
     parser.add_argument(
         "--dict", dest="dictionary", type=Path,
         help="English-Chinese dictionary; defaults to ../PSOBB_Vita_CN_txt/dict.txt.",
@@ -357,17 +359,17 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def write_atomically(cn_path: Path, cn: dict[str, Any]) -> None:
-    output = json.dumps(cn, ensure_ascii=False, indent=4) + "\n"
+def write_json_atomically(path: Path, value: dict[str, Any]) -> None:
+    output = json.dumps(value, ensure_ascii=False, indent=4) + "\n"
     temp_path: Path | None = None
     try:
         with tempfile.NamedTemporaryFile(
-            mode="w", encoding="utf-8", newline="\n", dir=cn_path.parent,
-            prefix=f".{cn_path.name}.", suffix=".tmp", delete=False,
+            mode="w", encoding="utf-8", newline="\n", dir=path.parent,
+            prefix=f".{path.name}.", suffix=".tmp", delete=False,
         ) as stream:
             temp_path = Path(stream.name)
             stream.write(output)
-        os.replace(temp_path, cn_path)
+        os.replace(temp_path, path)
     finally:
         if temp_path and temp_path.exists():
             temp_path.unlink()
@@ -379,21 +381,27 @@ def main() -> int:
     project_dir = script_dir.parent
     data_dir = (args.data or script_dir / "alterapso_data" / "glossary-data").resolve()
     cn_path = (args.cn or project_dir / "cn.json").resolve()
+    items_path = (args.items or project_dir / "items-cn.json").resolve()
     dictionary_path = (args.dictionary or project_dir.parent / "PSOBB_Vita_CN_txt" / "dict.txt").resolve()
 
     cn = require_object(read_json(cn_path), "cn.json")
-    for section in ("items", "enemies", "categories", "types", "terms", "unique"):
+    items = require_object(read_json(items_path), "items-cn.json") if items_path.exists() else {}
+    legacy_items = require_object(cn.pop("items", {}), "cn.json.items")
+    for item_id, translation in legacy_items.items():
+        items.setdefault(item_id, translation)
+    for section in ("enemies", "categories", "types", "terms", "unique"):
         require_object(cn.get(section), f"cn.json.{section}")
 
     dictionary = read_dictionary(dictionary_path)
-    sync = CatalogSync(cn, dictionary)
+    sync = CatalogSync(cn, items, dictionary)
     sync.scan(data_dir)
-    if not sync.additions:
-        print("cn.json is up to date. No entries were added.")
+    if not sync.additions and not legacy_items:
+        print("cn.json and items-cn.json are up to date. No entries were added.")
         return 0
 
     if not args.dry_run:
-        write_atomically(cn_path, cn)
+        write_json_atomically(cn_path, cn)
+        write_json_atomically(items_path, items)
 
     verb = "Would add" if args.dry_run else "Added"
     print(f"{verb} {len(sync.additions)} translation entries:")
@@ -401,7 +409,8 @@ def main() -> int:
         print(f"  {section}: {count}")
     for section, key, detail in sync.additions:
         suffix = f" — {detail}" if detail else ""
-        print(f"  {section}.{key}{suffix}")
+        target = "items-cn.json" if section == "items" else "cn.json"
+        print(f"  {target}.{key}{suffix}")
     return 0
 
 
@@ -409,5 +418,5 @@ if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except (RuntimeError, OSError) as exc:
-        print(f"cn.json scan failed: {exc}", file=sys.stderr)
+        print(f"Translation scan failed: {exc}", file=sys.stderr)
         raise SystemExit(1)

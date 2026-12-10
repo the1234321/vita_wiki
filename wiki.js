@@ -22,7 +22,7 @@
   const classEnglishDescriptions={HUmar:'Human male hunter',HUnewearl:'Newman female hunter',HUcast:'Android male hunter',HUcaseal:'Android female hunter',RAmar:'Human male ranger',RAmarl:'Human female ranger',RAcast:'Android male ranger',RAcaseal:'Android female ranger',FOmar:'Human male force',FOmarl:'Human female force',FOnewm:'Newman male force',FOnewearl:'Newman female force'};
   const classDetails=Object.fromEntries(equipmentClasses.flatMap(group=>group.jobs).map(([id,short,description])=>[id,{short,description,englishDescription:classEnglishDescriptions[id],tone:id.startsWith('HU')?'hunter':id.startsWith('RA')?'ranger':'force'}]));
   const routeMemory = {};
-  let index, gacha, magData, magPromise, bestiaryEnemies, bestiaryPromise, bestiaryEnemyOrder = new Map(), skillData, skillPromise, translations = {}, language = localStorage.getItem('wiki-language') || 'en', gachaPromise;
+  let index, gacha, magData, magPromise, bestiaryEnemies, bestiaryPromise, bestiaryEnemyOrder = new Map(), skillData, skillPromise, translations = {}, itemTranslations = {}, language = localStorage.getItem('wiki-language') || 'en', gachaPromise;
   let uniqueTranslationIndex = null, termTranslationIndex = null, taskItemAliasIndex = null, taskItemAliasLanguage = '', searchDetailsPromise = null, allDetailsIndexed = false;
   const openCategories = new Set(), openTypes = new Set();
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -106,7 +106,7 @@
     if (normalizedMapped) return normalizedMapped;
     const uniqueMapped = uniqueSourceTranslation(value);
     if (uniqueMapped) return uniqueMapped;
-    const item=itemNameMap.get(value);if(item)return mappedText(translations.items?.[item.c.toUpperCase()])?.trim()||value;
+    const item=itemNameMap.get(value);if(item)return mappedText(itemTranslations[item.c.toUpperCase()])?.trim()||value;
     const enemyForm=enemyNameMap.get(value);if(enemyForm){const entry=translations.enemies?.[enemyForm.enemy.k],mapped=enemyForm.form==='ultimate'?entry?.ultimate:entry?.normal;return mappedText(mapped)?.trim()||value;}
     return fallbackCn(value);
   };
@@ -132,7 +132,7 @@
   }
   const itemLabel = item => {
     if (language !== 'cn') return item.n;
-    return mappedText(translations.items?.[item.c.toUpperCase()])?.trim() || fallbackCn(item.n);
+    return mappedText(itemTranslations[item.c.toUpperCase()])?.trim() || fallbackCn(item.n);
   };
   const enemyLabel = (enemy, form='normal') => {
     const source=form==='ultimate'&&enemy?.u?enemy.u:enemy?.n;
@@ -191,9 +191,14 @@
     if (!ensureTranslations.promise) ensureTranslations.promise=fetch('cn.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('Chinese translations unavailable');return response.json();}).then(data=>{translations=data;uniqueTranslationIndex=null;termTranslationIndex=null;});
     await ensureTranslations.promise;
   }
+  async function ensureItemTranslations() {
+    if (Object.keys(itemTranslations).length) return;
+    if (!ensureItemTranslations.promise) ensureItemTranslations.promise=fetch('items-cn.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw Error('Item translations unavailable');return response.json();}).then(data=>{itemTranslations=data;});
+    await ensureItemTranslations.promise;
+  }
   async function applyLanguage(next) {
     language = next === 'cn' ? 'cn' : 'en';
-    if(language==='cn')await ensureTranslations();
+    if(language==='cn')await Promise.all([ensureTranslations(),ensureItemTranslations()]);
     if(language==='en'&&state.view==='skills'){
       history.replaceState(null,'','#drops');
       state.view='drops';
@@ -293,7 +298,7 @@
       state.filters = { ...state.filters, ...(saved?.filters || {}) };
     }
     if(state.view==='drops')await ensureGacha();
-    if(language==='cn')await ensureTranslations();
+    if(language==='cn')await Promise.all([ensureTranslations(),ensureItemTranslations()]);
     if(state.view==='items'&&state.filters.unique==='yes')await Promise.all([ensureGacha(),allDetailsIndexed?Promise.resolve():ensureSearchDetails()]);
     else if(state.view==='items'&&state.filters.classes.length&&!allDetailsIndexed)await ensureSearchDetails();
     configureNav(); filtersUI(); render();
@@ -734,7 +739,7 @@
   function renderItemTip(id) {
     const item=itemMap.get(id),detail=detailCache.get(id),stats=Object.entries(detail?.st||{}).map(([key,value])=>`${statName(key)}: ${Array.isArray(value)?value.join('–'):value}`).join(' · '),magHtml=item?.g==='Mags'?magTipHtml(id):'';
     const unitDescription=item?.g==='Units'?(translations.unitDescriptions?.[id]?.[language==='cn'?'cn':'en']||''):'';
-    const nameCn=mappedText(translations.items?.[id])?.trim()||item?.n||id,nameEn=item?.n||id;
+    const nameCn=mappedText(itemTranslations[id])?.trim()||item?.n||id,nameEn=item?.n||id;
     const nameHtml=nameCn!==nameEn?`${highlight(nameCn)}<small class="tip-item-name-en">${highlight(nameEn)}</small>`:highlight(nameEn);
     const preview=item?.e?`<div class="item-tip-preview"><img src="https://alterapso.com/glossary-data/equip/${encodeURIComponent(id)}.webp" alt="" onerror="this.closest('.item-tip-preview')?.remove();this.closest('.item-tooltip-layout')?.classList.remove('item-tooltip-layout--preview')"></div>`:'';
     const metaHtml=stats?`<div class="tip-meta">${highlight(stats)}${detail?.rq?.length?`<br>${t('requirements','Requirements')}: ${highlight(detail.rq.map(formatRequirement).join(', '))}`:''}${detail?.cl?.length?`<br>${t('classes','Classes')}: ${highlight(detail.cl.map(term).join(', '))}`:''}${detail?.mg!=null?`<br>${t('maxGrind','Max grind')}: +${highlight(detail.mg)}`:''}</div>`:detail?.rq?.length?`<div class="tip-meta">${t('requirements','Requirements')}: ${highlight(detail.rq.map(formatRequirement).join(', '))}</div>`:'';
@@ -746,7 +751,7 @@
   function showItemTip(id,x,y) {
     tip.dataset.current=id;
     renderItemTip(id);
-    if(!Object.keys(translations).length)ensureTranslations().then(()=>{if(tip.style.display==='block'&&tip.dataset.current===id){renderItemTip(id);positionTip(x,y);}}).catch(error=>console.warn('Could not load item name translations',error));
+    Promise.all([Object.keys(translations).length?Promise.resolve():ensureTranslations(),Object.keys(itemTranslations).length?Promise.resolve():ensureItemTranslations()]).then(()=>{if(tip.style.display==='block'&&tip.dataset.current===id){renderItemTip(id);positionTip(x,y);}}).catch(error=>console.warn('Could not load item tooltip translations',error));
     if(!detailCache.has(id))loadDetail(id).then(()=>{if(tip.style.display==='block'&&tip.dataset.current===id){renderItemTip(id);positionTip(x,y);}});
     const item=itemMap.get(id);if(item?.g==='Mags'&&!magData&&tip.dataset.magRequested!==id){tip.dataset.magRequested=id;loadMagData().then(()=>{if(tip.dataset.magRequested===id)delete tip.dataset.magRequested;if(tip.style.display==='block'&&tip.dataset.current===id){renderItemTip(id);positionTip(x,y);}}).catch(error=>{if(tip.dataset.magRequested===id)delete tip.dataset.magRequested;console.error('MAG data loading failed',error);});}
   }
@@ -832,7 +837,7 @@
       $('#daily-boosts')?.addEventListener('mouseenter',loadDailyForecastImages);
       $('#daily-boosts')?.addEventListener('focusin',loadDailyForecastImages);
       const indexLoad=fetch(`${ROOT}index.json`);
-      const translationLoad=language==='cn'?ensureTranslations():Promise.resolve();
+      const translationLoad=language==='cn'?Promise.all([ensureTranslations(),ensureItemTranslations()]):Promise.resolve();
       const gachaLoad=location.hash.startsWith('#drops')||!location.hash?ensureGacha():Promise.resolve();
       const [indexResponse]=await Promise.all([indexLoad,translationLoad,gachaLoad]);
       if(!indexResponse.ok)throw Error('Could not load wiki index');
@@ -848,7 +853,7 @@
   let debounce;
   search.addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(async()=>{
     state.query=search.value.trim();
-    if(state.query&&/[^\x00-\x7F]/.test(state.query)&&!Object.keys(translations).length){try{await ensureTranslations();}catch(error){console.error(error);}}
+    if(state.query&&/[^\x00-\x7F]/.test(state.query)){try{await Promise.all([Object.keys(translations).length?Promise.resolve():ensureTranslations(),Object.keys(itemTranslations).length?Promise.resolve():ensureItemTranslations()]);}catch(error){console.error(error);}}
     if(state.view==='items'&&state.query&&(state.filters.classes.length||state.filters.unique==='yes'))await ensureSearchDetails();
     render();
     if(state.view==='items'&&state.query&&!allDetailsIndexed){const queryAtStart=state.query;ensureSearchDetails().then(()=>{if(state.view==='items'&&state.query===queryAtStart)render();}).catch(error=>console.error('Search detail loading failed',error));}
