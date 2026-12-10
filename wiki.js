@@ -151,7 +151,7 @@
     }
     return entries;
   };
-  const isUniqueItem = (item,detail) => Boolean(item?.u) || uniqueList(item,detail).length>0;
+  const isUniqueItem = (item,detail) => Boolean(item?.u) || legendaryIds.has(String(item?.c||'').toUpperCase()) || uniqueList(item,detail).length>0;
   const normalizeSpecialName=value=>(String(value||'').toLocaleLowerCase().match(/[a-z0-9]+/g)||[]).filter(word=>!['and','piercing','volley','volleys'].includes(word)).sort().join('');
   const uniqueText = (id, entry, index, field) => {
     const sourceKey=field==='name'?'n':field==='type'?'l':'t';
@@ -294,7 +294,8 @@
     }
     if(state.view==='drops')await ensureGacha();
     if(language==='cn')await ensureTranslations();
-    if(state.view==='items'&&(state.filters.unique==='yes'||state.filters.classes.length)&&!allDetailsIndexed)await ensureSearchDetails();
+    if(state.view==='items'&&state.filters.unique==='yes')await Promise.all([ensureGacha(),allDetailsIndexed?Promise.resolve():ensureSearchDetails()]);
+    else if(state.view==='items'&&state.filters.classes.length&&!allDetailsIndexed)await ensureSearchDetails();
     configureNav(); filtersUI(); render();
     const id = new URLSearchParams(location.hash.split('?')[1] || '').get('id');
     if (state.view === 'items' && id) {
@@ -732,13 +733,20 @@
   }
   function renderItemTip(id) {
     const item=itemMap.get(id),detail=detailCache.get(id),stats=Object.entries(detail?.st||{}).map(([key,value])=>`${statName(key)}: ${Array.isArray(value)?value.join('–'):value}`).join(' · '),magHtml=item?.g==='Mags'?magTipHtml(id):'';
-    const unitDescription=item?.g==='Units'?(translations.unitDescriptions?.[id]?.[language==='cn'?'cn':'en']||detail?.d||''):'';
+    const unitDescription=item?.g==='Units'?(translations.unitDescriptions?.[id]?.[language==='cn'?'cn':'en']||''):'';
+    const nameCn=mappedText(translations.items?.[id])?.trim()||item?.n||id,nameEn=item?.n||id;
+    const nameHtml=nameCn!==nameEn?`${highlight(nameCn)}<small class="tip-item-name-en">${highlight(nameEn)}</small>`:highlight(nameEn);
+    const preview=item?.e?`<div class="item-tip-preview"><img src="https://alterapso.com/glossary-data/equip/${encodeURIComponent(id)}.webp" alt="" onerror="this.closest('.item-tip-preview')?.remove();this.closest('.item-tooltip-layout')?.classList.remove('item-tooltip-layout--preview')"></div>`:'';
+    const metaHtml=stats?`<div class="tip-meta">${highlight(stats)}${detail?.rq?.length?`<br>${t('requirements','Requirements')}: ${highlight(detail.rq.map(formatRequirement).join(', '))}`:''}${detail?.cl?.length?`<br>${t('classes','Classes')}: ${highlight(detail.cl.map(term).join(', '))}`:''}${detail?.mg!=null?`<br>${t('maxGrind','Max grind')}: +${highlight(detail.mg)}`:''}</div>`:detail?.rq?.length?`<div class="tip-meta">${t('requirements','Requirements')}: ${highlight(detail.rq.map(formatRequirement).join(', '))}</div>`:'';
+    const effectsHtml=[unitDescription?`<section class="tip-effects unit-description"><h4>${language==='cn'?'插件说明':'Unit description'}</h4><div class="tip-effect-entry">${highlight(unitDescription)}</div></section>`:'',detail?.ef?.length?`<section class="tip-effects"><h4>${t('effectDetails','Effect details')}</h4>${bulletLines(detail.ef).map(effect=>`<div class="tip-effect-entry">- ${highlight(term(effect))}</div>`).join('')}</section>`:'',magHtml].join('');
     tip.classList.toggle('tooltip--mag',Boolean(magHtml));
-    tip.innerHTML=`<div class="tip-head"><span class="icon-slot icon-slot--large"><img src="${iconUrl(item?.a)}" onerror="this.hidden=true"></span><div class="${rarity(id)}">${highlight(item?itemLabel(item):id)}<div class="sub">${highlight(term(item?.g||''))} · ${highlight(term(item?.t||''))} · ${item?.s||0}★</div></div></div>${unitDescription?`<section class="tip-effects unit-description"><h4>${language==='cn'?'插件说明':'Unit description'}</h4><div class="tip-effect-entry">${highlight(unitDescription)}</div></section>`:''}${stats?`<div class="tip-meta">${highlight(stats)}${detail?.rq?.length?`<br>${t('requirements','Requirements')}: ${highlight(detail.rq.map(formatRequirement).join(', '))}`:''}${detail?.cl?.length?`<br>${t('classes','Classes')}: ${highlight(detail.cl.map(term).join(', '))}`:''}${detail?.mg!=null?`<br>${t('maxGrind','Max grind')}: +${highlight(detail.mg)}`:''}</div>`:detail?.rq?.length?`<div class="tip-meta">${t('requirements','Requirements')}: ${highlight(detail.rq.map(formatRequirement).join(', '))}</div>`:''}${detail?.sp?`<div class="tip-meta">EX · ${highlight(term(detail.sp))}</div>`:''}${detail?.ef?.length?`<section class="tip-effects"><h4>${t('effectDetails','Effect details')}</h4>${bulletLines(detail.ef).map(effect=>`<div class="tip-effect-entry">- ${highlight(term(effect))}</div>`).join('')}</section>`:''}${magHtml}`;
+    tip.classList.add('tooltip--item');
+    tip.innerHTML=`<div class="item-tooltip-layout${preview?' item-tooltip-layout--preview':''}"><div class="item-tooltip-main"><div class="tip-head"><span class="icon-slot icon-slot--large"><img src="${iconUrl(item?.a)}" onerror="this.hidden=true"></span><div class="${rarity(id)}">${nameHtml}<div class="sub">${highlight(term(item?.g||''))} · ${highlight(term(item?.t||''))} · ${item?.s||0}★</div></div></div>${metaHtml}${detail?.sp?`<div class="tip-meta item-tip-ex">EX · ${highlight(term(detail.sp))}</div>`:''}</div>${preview}${effectsHtml?`<div class="item-tooltip-wide">${effectsHtml}</div>`:''}</div>`;
   }
   function showItemTip(id,x,y) {
     tip.dataset.current=id;
     renderItemTip(id);
+    if(!Object.keys(translations).length)ensureTranslations().then(()=>{if(tip.style.display==='block'&&tip.dataset.current===id){renderItemTip(id);positionTip(x,y);}}).catch(error=>console.warn('Could not load item name translations',error));
     if(!detailCache.has(id))loadDetail(id).then(()=>{if(tip.style.display==='block'&&tip.dataset.current===id){renderItemTip(id);positionTip(x,y);}});
     const item=itemMap.get(id);if(item?.g==='Mags'&&!magData&&tip.dataset.magRequested!==id){tip.dataset.magRequested=id;loadMagData().then(()=>{if(tip.dataset.magRequested===id)delete tip.dataset.magRequested;if(tip.style.display==='block'&&tip.dataset.current===id){renderItemTip(id);positionTip(x,y);}}).catch(error=>{if(tip.dataset.magRequested===id)delete tip.dataset.magRequested;console.error('MAG data loading failed',error);});}
   }
@@ -762,7 +770,7 @@
     tip.style.left=`${Math.max(8,Math.min(innerWidth-rect.width-8,left))}px`;
     tip.style.top=`${Math.max(8,Math.min(innerHeight-rect.height-8,preferredTop))}px`;
   }
-  function hideTooltip(){tip.dataset.current='';tip.classList.remove('tooltip--enemy','tooltip--skill','tooltip--mag');tip.style.display='none';tip.setAttribute('aria-hidden','true');tip.replaceChildren();}
+  function hideTooltip(){tip.dataset.current='';tip.classList.remove('tooltip--enemy','tooltip--skill','tooltip--mag','tooltip--item');tip.style.display='none';tip.setAttribute('aria-hidden','true');tip.replaceChildren();}
   function showUniqueTip(id,index,x,y){
     const item=itemMap.get(id),detail=detailCache.get(id),entry=uniqueList(item,detail)[index];
     if(!entry)return;
@@ -849,13 +857,13 @@
     if(event.target.matches('[data-class-filter]')){
       const id=event.target.dataset.classFilter;
       state.filters.classes=event.target.checked?[...new Set([...state.filters.classes,id])]:state.filters.classes.filter(value=>value!==id);
-      if(state.filters.classes.length||state.filters.unique==='yes'){status.textContent=language==='cn'?'正在按筛选条件统计…':'Updating equipment counts…';ensureSearchDetails().then(()=>{if(state.view==='items')render();}).catch(error=>console.error('Equipment filter index failed',error));}
+      if(state.filters.classes.length||state.filters.unique==='yes'){status.textContent=language==='cn'?'正在按筛选条件统计…':'Updating equipment counts…';Promise.all([ensureSearchDetails(),state.filters.unique==='yes'?ensureGacha():Promise.resolve()]).then(()=>{if(state.view==='items')render();}).catch(error=>console.error('Equipment filter index failed',error));}
       else render();
       return;
     }
     if(!event.target.matches('[data-filter]'))return;
     state.filters[event.target.dataset.filter]=event.target.dataset.filter==='unique'?(event.target.checked?'yes':'all'):event.target.value;
-    if(state.filters.classes.length||state.filters.unique==='yes'){status.textContent=language==='cn'?'正在按筛选条件统计…':'Updating equipment counts…';ensureSearchDetails().then(()=>{if(state.view==='items')render();}).catch(error=>console.error('Equipment filter index failed',error));}
+    if(state.filters.classes.length||state.filters.unique==='yes'){status.textContent=language==='cn'?'正在按筛选条件统计…':'Updating equipment counts…';Promise.all([ensureSearchDetails(),state.filters.unique==='yes'?ensureGacha():Promise.resolve()]).then(()=>{if(state.view==='items')render();}).catch(error=>console.error('Equipment filter index failed',error));}
     else render();
   });
   document.addEventListener('click',event=>{

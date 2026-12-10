@@ -718,6 +718,31 @@ body.wiki-scrolling .daily-boosts:hover .daily-forecast,body.wiki-scrolling .dai
 .unique-filter{gap:7px;padding-inline:10px}
 .unique-filter span{color:#ffd700;font-size:12px;font-weight:700;text-shadow:0 0 6px #ffd70066;white-space:nowrap}
 .unique-filter input{accent-color:#ffd700}
+
+/* Equipment tooltip: item details and preview share the top row; effects use full width below. */
+.tooltip--item,
+.tooltip--item.tooltip--mag { width: max-content; max-width: min(900px, calc(100vw - 16px)); max-height: none; overflow: visible; }
+.item-tooltip-layout { display: grid; width: max-content; max-width: 100%; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.item-tooltip-layout--preview { width: min(860px, calc(100vw - 44px)); grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr); gap: 12px; }
+.item-tooltip-main { min-width: 0; }
+.item-tooltip-main .tip-head { align-items: center; }
+.item-tooltip-main .tip-head > .rare,
+.item-tooltip-main .tip-head > .legendary { min-width: 0; }
+.tip-item-name-en { display: block; margin-top: 2px; color: #a9bdce; font-size: 11px; font-weight: 500; }
+.item-tip-preview { display: flex; min-width: 0; min-height: 220px; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #2d4659; border-radius: 5px; background: radial-gradient(ellipse at center, #20394a, #101c28 76%); }
+.item-tip-preview img { display: block; width: 100%; height: 100%; min-height: 220px; max-height: 320px; object-fit: contain; }
+.item-tip-ex { margin-top: 5px; }
+.item-tooltip-wide { grid-column: 1 / -1; min-width: 0; }
+.item-tooltip-wide .tip-effects { overflow-wrap: anywhere; }
+.tooltip--item .mag-feed-wrap { max-width: 100%; overflow: visible; }
+.tooltip--item .mag-feed { width: 100%; table-layout: fixed; }
+.tooltip--item .mag-feed th,
+.tooltip--item .mag-feed td { white-space: normal; overflow-wrap: anywhere; }
+@media(max-width:620px){
+  .item-tooltip-layout--preview { width: min(560px, calc(100vw - 36px)); grid-template-columns: minmax(0, 1fr); }
+  .item-tip-preview { min-height: 180px; }
+  .item-tip-preview img { min-height: 180px; max-height: 240px; }
+}
 @media(min-width:801px){.class-filter span{font-size:11px}}
 
 /* Align all equipment filters to the search control's height. */
