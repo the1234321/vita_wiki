@@ -1801,6 +1801,60 @@
         },
         "DOL_VAVEER": {
             "normal": ""
+        },
+        "VANDA": {
+            "normal": ""
+        },
+        "VANDA_MERHA": {
+            "normal": ""
+        },
+        "JISHAGARA": {
+            "normal": ""
+        },
+        "NAVA_LUDDA": {
+            "normal": ""
+        },
+        "ALPHA_SAVAGE_WOLF": {
+            "normal": ""
+        },
+        "ALPHA_BARBAROUS_WOLF": {
+            "normal": ""
+        },
+        "LU_DUGGO_POLAR": {
+            "normal": ""
+        },
+        "BIL_DE_VEAR": {
+            "normal": ""
+        },
+        "BIL_DE_MELAN": {
+            "normal": ""
+        },
+        "BEAD_GROODE": {
+            "normal": ""
+        },
+        "DILLA_GRIENA": {
+            "normal": ""
+        },
+        "GRAVIT_S7": {
+            "normal": ""
+        },
+        "GOHMA_DILLA": {
+            "normal": ""
+        },
+        "RARANZ": {
+            "normal": ""
+        },
+        "OMEGA_BARANZ": {
+            "normal": ""
+        },
+        "OMEGA_BRINGER": {
+            "normal": ""
+        },
+        "DATA_CASTOR": {
+            "normal": ""
+        },
+        "DATA_POLLUX": {
+            "normal": ""
         }
     },
     "categories": {
@@ -2731,7 +2785,26 @@
         "Special attack: needs at least 10% of the Photon Blast gauge and uses all of it. The mag attacks more often for 2 seconds per 1% used, up to 200 seconds. Using it again adds to the time left.": "特殊攻击：需要至少10%的光子爆发槽，并会消耗全部槽量。每消耗1%，玛古攻击频率提高效果持续2秒，最长200秒。再次使用会延长剩余时间。",
         "Soul of Steel: while the special attack lasts, normal and heavy attacks become Spread shot: 5 Spread Needle shots that fly twice as fast and can paralyze enemies.": "钢铁之魂：特殊攻击效果持续期间，普通攻击和重攻击会变为散射：发射5发魔弹弓子弹，飞行速度加倍，并可使敌人麻痹。",
         "Not obtainable right now.": "目前无法获得。",
-        "It was made available during pre-alpha stage of Altera server, but has since been removed.": "曾在Altera服务器预先测试阶段开放获取，之后已被移除。"
+        "It was made available during pre-alpha stage of Altera server, but has since been removed.": "曾在Altera服务器预先测试阶段开放获取，之后已被移除。",
+        "Reward containers": "",
+        "They appear when he is defeated: 12 in the raid, 8 in Polar Rumblings. Each container rolls once for each player in the fight: an item from one of these tiers at the rate shown, or else 500 to 5,000 Meseta.": "",
+        "8 reward containers": "",
+        "They appear when he is defeated in Polar Rumblings. On this difficulty each container may give each player in the fight one random drop, like an ordinary box.": "",
+        "Raid reward": "",
+        "Rolled once for each run. On a hit it drops as one item for the whole party when Omega Baranz is defeated, and the first player to pick it up keeps it. It comes with 0 to 20 extra DFP.": "",
+        "Rolled once for each run. On a hit it drops as one item for the whole party when Omega Bringer is defeated, and the first player to pick it up keeps it. Use it on an equipped Bringer's Rifle to turn it into Bringer Rifle (Omega).": "",
+        "Rolled once for each run. On a hit it drops as one item for the whole party when the twins are defeated, and the first player to pick it up keeps it. Use it on an equipped Shot, Spread, Cannon, Launcher or Arms to turn it into Castor Arms.": "",
+        "10 clear boxes": "",
+        "They open after both twins are defeated. Each box rolls once for each player in the party and gives that player an item of their own: a rare item at 1 in 64, an uncommon item at 1 in 22, or else a common reward.": "",
+        "Rare items, 1 in 64 per box": "",
+        "Each one is 1 in 1,280 per box for each player. Weapons come with up to two attributes of up to 50% and 10 to 30 Hit.": "",
+        "Uncommon items, 1 in 22 per box": "",
+        "Each one is 1 in 330 per box for each player. Weapons come with up to two attributes of up to 50% and up to 10 Hit.": "",
+        "Common rewards": "",
+        "Otherwise the box gives one of these, each as likely: 10,000 to 30,000 Meseta, 3 of one Material, 5 of one Mag Feed Device, 1 to 3 Trigrinders or 1 to 3 Photon Shards.": "",
+        "Also in each box": "",
+        "Each player who gets an item from a box also has these rolls for it, on top of the item.": "",
+        "Rolled once for each run. On a hit it drops as one item for the whole party when the twins are defeated, and the first player to pick it up keeps it. Use it on an equipped Partisan, Halbert, Glaive, Berdys or Gungnir to turn it into Pollux Gungnir.": ""
     },
     "unique": {
         "001000": [
