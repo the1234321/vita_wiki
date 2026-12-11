@@ -1,11 +1,9 @@
 {
  "site": "https://alterapso.com",
- "fetched_at": "2026-12-10T00:45:38+00:00",
+ "fetched_at": "2026-12-11T00:53:44+00:00",
  "glossary_version": "d8d8e1fcdcdd",
  "items": 1245,
- "changed": [
-  "glossary-data/bestiary.json"
- ],
+ "changed": [],
  "images": null,
  "files": [
   {

@@ -10,7 +10,7 @@
   const el = $('#content'), search = $('#search'), tip = $('#tooltip'), status = $('#status');
   const detailCache = new Map(), itemMap = new Map(), enemyMap = new Map(), itemNameMap = new Map(), enemyNameMap = new Map();
   const legendaryIds = new Set();
-  const state = { view: 'drops', query: '', filters: { ep: '1', diff: '3', unique: 'all', classes: [] }, skillClass: 'HU', skillCategory: '' };
+  const state = { view: 'drops', query: '', filters: { ep: '1', diff: '3', unique: 'all', classes: [], kinds: [] }, skillClass: 'HU', skillCategory: '' };
   const skillTooltipEntries = new Map();
   const equipmentClasses=[
     {group:'human-men',name:'人类男',tone:'hunter',jobs:[['HUmar','废柴','人类男战士'],['RAmar','军哥','人类男枪手'],['FOmar','农夫','人类男法师'],['FOnewm','猴子','新人类男法师']]},
@@ -236,7 +236,7 @@
     if (state.view === 'drops') {
       dropNav.hidden=false;
       dropNav.innerHTML=`<div class="drop-nav-row"><span>${t('episodeLabel','Episode')}</span>${[['1','Episode 1'],['2','Episode 2'],['4','Episode 4']].map(([v,n])=>`<button type="button" data-drop-ep="${v}" class="drop-tab ${state.filters.ep===v?'active':''}">${t(`ep${v}`,n)}</button>`).join('')}</div><div class="drop-nav-row"><span>${t('difficultyLabel','Difficulty')}</span>${[['0','Normal'],['1','Hard'],['2','Very Hard'],['3','Ultimate']].map(([v,n])=>`<button type="button" data-drop-diff="${v}" class="drop-tab ${state.filters.diff===v?'active':''}">${t(`diff${v}`,n)}</button>`).join('')}</div>`;
-      filters.replaceChildren();
+      filters.innerHTML=`<div class="monster-filters" role="group" aria-label="${esc(t('typeFilterLabel','Monster type'))}">${[['0','Regular'],['3','Rare'],['1','Big'],['2','Boss']].map(([kind,fallback])=>`<label class="monster-kind-filter monster-kind-filter--${kind}"><input type="checkbox" data-kind-filter="${kind}" ${state.filters.kinds.includes(Number(kind))?'checked':''}><span>${t(`kind${kind}`,fallback)}</span></label>`).join('')}</div>`;
     } else {
       dropNav.hidden=true;
       dropNav.replaceChildren();
@@ -328,7 +328,7 @@
           const tier=Number(row[1]),fixedRate=gacha.rates?.[rateType]?.[tier]?.[Number(diff)];
           return {id:row[0],probability:Array.isArray(fixedRate)&&fixedRate[1]?Number(fixedRate[0])/Number(fixedRate[1]):row[2],rateText:Array.isArray(fixedRate)&&fixedRate[1]?fixedDropRate(fixedRate):null,category:gacha.names?.[tier]||'Rare',tier};
         }),
-        ...(pool.l || []).map(row => ({ id: row[0], probability: row[1], category: gacha.names?.[4] || 'Legendary' })),
+        ...(pool.l || []).map(row => ({ id: row[0], probability: row[1], category: gacha.names?.[4] || 'Legendary', tier: 4 })),
         ...(pool.s || []).map(row => ({ id: row[0], probability: row[1], category: '' }))
       ];
       if(!drops.length)continue;
@@ -347,13 +347,14 @@
       const sourcePool=gacha.pools?.[`${source.k}|${episode}|${difficulty}`];
       const searchable=`${searchNames(enemy.n)} ${searchNames(enemy.u)} ${source.k} AAR ${fraction(sourcePool?.p)} ${specialGroups.flatMap(section=>[searchNames(section.h),searchNames(section.t),...(section.g||[]).flatMap(group=>[searchNames(group.n),searchNames(group.w),...(group.i||[]).flatMap(drop=>[searchNames(itemMap.get(String(drop.c).toUpperCase())?.n),drop.c,drop.r?.join('/'),drop.q])])]).join(' ')}`;
       if(state.query&&!searchable.toLocaleLowerCase().includes(state.query.toLocaleLowerCase()))continue;
-      const group=groups.get(source.k)||{enemy,kind:Number(source.b?2:0),drops:[],aar:null};
+      const group=groups.get(source.k)||{enemy,kind:Number(sourcePool?.k??(enemy.b?2:0)),drops:[],aar:null};
       if(Number(sourcePool?.p)>0)group.aar=Number(sourcePool.p);
       group.specialGroups=specialGroups;groups.set(source.k,group);
     }
     const qualityRank=drop=>drop.category==='Legendary'?4:({ 'Ultra rare':3,'Super rare':2,'Rare':1,'Common rare':0 }[drop.category]??-1);
     for(const group of groups.values())group.drops.sort((a,b)=>qualityRank(b)-qualityRank(a));
-    return [...groups.values()].filter(group=>group.drops.length||group.specialGroups?.some(section=>section.g?.some(tier=>tier.i?.length))).sort((a,b) =>
+    const selectedKinds=state.filters.kinds||[];
+    return [...groups.values()].filter(group=>(group.drops.length||group.specialGroups?.some(section=>section.g?.some(tier=>tier.i?.length)))&&(!selectedKinds.length||selectedKinds.includes(Number(group.kind)))).sort((a,b) =>
       (bestiaryEnemyOrder.get(a.enemy.k) ?? Number.MAX_SAFE_INTEGER) - (bestiaryEnemyOrder.get(b.enemy.k) ?? Number.MAX_SAFE_INTEGER)
     );
   }
@@ -372,7 +373,10 @@
   function dropCardHtml(drop){
     const id=String(drop.id||'').toUpperCase(),item=itemMap.get(id),category=drop.category?`${esc(term(drop.category))} · `:'',rate=drop.rateText||(Number.isFinite(Number(drop.probability))?`${fraction(drop.probability)} · ${percent(drop.probability)}`:''),quantity=drop.quantity?` · ×${esc(drop.quantity)}`:'';
     const matched=searchMatches(item?.n,item?itemLabel(item):id,id,drop.category,rate),className=rarity(id);
-    return `<div class="drop ${matched?'search-hit':''}" data-item-id="${esc(id)}"><span class="icon-slot"><img loading="lazy" src="${iconUrl(item?.a)}" onerror="this.hidden=true"></span><div class="drop-info"><div class="item-name ${className}">${highlight(itemName(id))}</div><span class="rate">${category?highlight(term(drop.category))+' · ':''}${highlight(rate)}${quantity}</span></div></div>`;
+    const categoryName=String(drop.category||'').toLowerCase();
+    const categoryTier=drop.tier!=null&&Number.isInteger(Number(drop.tier))?Number(drop.tier):gacha?.names?.findIndex(name=>String(name).toLowerCase()===categoryName);
+    const qualityClass=legendaryIds.has(id)||categoryTier===4||categoryName==='legendary'?'drop-quality-legendary':categoryTier===1||categoryName==='rare'?'drop-quality-rare':categoryTier===2||categoryTier===3||['super rare','ultra rare'].includes(categoryName)?'drop-quality-ultra':'';
+    return `<div class="drop ${qualityClass} ${matched?'search-hit':''}" data-item-id="${esc(id)}"><span class="icon-slot"><img loading="lazy" src="${iconUrl(item?.a)}" onerror="this.hidden=true"></span><div class="drop-info"><div class="item-name ${className}">${highlight(itemName(id))}</div><span class="rate">${category?highlight(term(drop.category))+' · ':''}${highlight(rate)}${quantity}</span></div></div>`;
   }
   function specialDropHtml(sections){
     const blocks=[];
@@ -859,6 +863,12 @@
     if(state.view==='items'&&state.query&&!allDetailsIndexed){const queryAtStart=state.query;ensureSearchDetails().then(()=>{if(state.view==='items'&&state.query===queryAtStart)render();}).catch(error=>console.error('Search detail loading failed',error));}
   },160);});
   document.addEventListener('change',event=>{
+    if(event.target.matches('[data-kind-filter]')){
+      const kind=Number(event.target.dataset.kindFilter);
+      state.filters.kinds=event.target.checked?[...new Set([...(state.filters.kinds||[]),kind])]: (state.filters.kinds||[]).filter(value=>value!==kind);
+      render();
+      return;
+    }
     if(event.target.matches('[data-class-filter]')){
       const id=event.target.dataset.classFilter;
       state.filters.classes=event.target.checked?[...new Set([...state.filters.classes,id])]:state.filters.classes.filter(value=>value!==id);

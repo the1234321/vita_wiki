@@ -743,6 +743,46 @@ body.wiki-scrolling .daily-boosts:hover .daily-forecast,body.wiki-scrolling .dai
   .item-tip-preview { min-height: 180px; }
   .item-tip-preview img { min-height: 180px; max-height: 240px; }
 }
+
+/* Drop monster filters line up with the search control, like equipment filters. */
+.toolbar-row:has(.monster-filters) { flex-wrap: nowrap; gap: 8px; }
+.toolbar-row:has(.monster-filters) > .search { height: 44px; min-height: 44px; }
+#filters:has(.monster-filters) { display: flex; flex: 0 0 auto; align-items: center; }
+.monster-filters { display: flex; height: 44px; align-items: center; gap: 5px; white-space: nowrap; }
+.monster-kind-filter { display: inline-flex; height: 44px; min-width: 70px; align-items: center; justify-content: center; gap: 6px; padding: 0 9px; border: 1px solid #30465b; border-radius: 5px; background: #111c29; cursor: pointer; user-select: none; }
+.monster-kind-filter input { width: 14px; height: 14px; margin: 0; accent-color: #8bbbd0; }
+.monster-kind-filter span { color: #cddae5; font-size: 12px; font-weight: 650; }
+.monster-kind-filter--0:has(input:checked) { border-color: #8b9eae; background: #253340; }
+.monster-kind-filter--3:has(input:checked) { border-color: #e8c758; background: #302b1d; }
+.monster-kind-filter--1:has(input:checked) { border-color: #59b8d7; background: #18303c; }
+.monster-kind-filter--2:has(input:checked) { border-color: #e38a73; background: #33231f; }
+.monster-kind-filter--0 input { accent-color: #aab9c7; }
+.monster-kind-filter--3 input { accent-color: #ffda65; }
+.monster-kind-filter--1 input { accent-color: #83dcff; }
+.monster-kind-filter--2 input { accent-color: #ff9b83; }
+.monster-kind-filter--3 span { color: #ffda65; }
+.monster-kind-filter--1 span { color: #83dcff; }
+.monster-kind-filter--2 span { color: #ff9b83; }
+
+/* Drop-quality borders stay restrained so item names and rates remain easy to scan. */
+.drop.drop-quality-rare { border-color: #9a6bc2; box-shadow: inset 0 0 0 1px #9a6bc222; }
+.drop.drop-quality-ultra { border-color: #d8b54b; box-shadow: inset 0 0 0 1px #d8b54b2b; }
+.drop.drop-quality-legendary {
+  border: 1px solid transparent;
+  background: linear-gradient(#152332, #152332) padding-box, linear-gradient(110deg, #ff6565, #ffc45e, #fff176, #72e89a, #61d8ff, #b58aff, #ff75c8) border-box;
+}
+.drop.drop-quality-legendary:hover { filter: brightness(1.12); }
+.drop.search-hit { border-color: #f5d34e; }
+.drop.drop-quality-rare.search-hit,
+.drop.drop-quality-ultra.search-hit,
+.drop.drop-quality-legendary.search-hit { outline: 1px solid #f5d34e; outline-offset: 1px; }
+@media(max-width:800px) {
+  .toolbar-row:has(.monster-filters) { flex-wrap: wrap; }
+  .toolbar-row:has(.monster-filters) > .search { flex: 1 1 100%; width: 100%; }
+  #filters:has(.monster-filters) { flex: 0 0 100%; justify-content: center; }
+  .monster-filters { max-width: 100%; flex-wrap: wrap; justify-content: center; height: auto; }
+  .monster-kind-filter { height: 40px; min-height: 40px; }
+}
 @media(min-width:801px){.class-filter span{font-size:11px}}
 
 /* Align all equipment filters to the search control's height. */

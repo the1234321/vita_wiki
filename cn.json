@@ -15,6 +15,7 @@
         "diff2": "VH",
         "diff3": "U",
         "typeall": "所有类型",
+        "typeFilterLabel": "怪物类型",
         "type0": "普通怪",
         "type1": "大型怪",
         "type2": "头目",
