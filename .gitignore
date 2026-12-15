@@ -5,6 +5,7 @@ logs
 *.log
 history
 *.pyc
+alterapso/alterapso_data/secret-doctor/SecretDoctor*.js
 
 # Prerequisites
 *.d
