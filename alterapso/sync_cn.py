@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Append missing glossary translations to cn.json and items-cn.json.
+"""Append missing glossary and Secret Doctor translations to cn.json and items-cn.json.
 
 Usage:
     python alterapso/sync_cn.py [--dry-run] [--data PATH] [--cn PATH] [--items PATH] [--dict PATH]
@@ -108,6 +108,102 @@ class CatalogSync:
         self.items[item_id] = translation
         detail = f"{english_name} -> {translation}" if translation != english_name else english_name
         self.record("items", item_id, detail)
+
+    def translated_source(self, source: str) -> str:
+        """Use dict.txt when possible; otherwise preserve English for manual translation."""
+        translation = self.dictionary_exact.get(source)
+        if translation is None:
+            translation = self.dictionary_normalized.get(source.casefold())
+        return translation if translation is not None else source
+
+    def fill_secret_doctor_value(self, target: dict[str, Any], key: str, source: str,
+                                 section: str, detail: str = "", value: str | None = None,
+                                 record_key: str | None = None) -> None:
+        """Append new source text, and fill existing blanks only when dict.txt has a match."""
+        if key not in target:
+            target[key] = value if value is not None else self.translated_source(source)
+            self.record(section, record_key or key, detail or source)
+            return
+        current = target[key]
+        if isinstance(current, str) and not current.strip():
+            if value is not None and value != source:
+                target[key] = value
+                self.record(section, record_key or key, f"{source} -> {value}")
+                return
+            translation = self.dictionary_exact.get(source)
+            if translation is None:
+                translation = self.dictionary_normalized.get(source.casefold())
+            if translation:
+                target[key] = translation
+                self.record(section, record_key or key, f"{source} -> {translation}")
+
+    def scan_secret_doctor(self, path: Path) -> None:
+        """Add translated labels/descriptions for all official Secret Doctor entries."""
+        if not path.exists():
+            print(f"Secret Doctor data not found; skipped: {path}")
+            return
+        data = require_object(read_json(path), "secret_doctor.json")
+        classes = data.get("classes")
+        android = data.get("android")
+        groups = data.get("group")
+        sections = data.get("sections")
+        nodes = data.get("nodes")
+        if not all(isinstance(value, list) for value in (classes, android, groups, sections, nodes)):
+            raise RuntimeError("secret_doctor.json is missing classes/android/group/sections/nodes arrays")
+        if len(classes) != len(android) or len(classes) != len(groups):
+            raise RuntimeError("secret_doctor.json class metadata arrays have different lengths")
+
+        translations = self.cn.setdefault("secretDoctor", {})
+        if not isinstance(translations, dict):
+            raise RuntimeError("cn.json.secretDoctor must be an object")
+        for key in ("classes", "sections", "nodes", "extraNodes"):
+            if key not in translations:
+                translations[key] = {}
+            if not isinstance(translations[key], dict):
+                raise RuntimeError(f"cn.json.secretDoctor.{key} must be an object")
+
+        for class_name in classes:
+            if isinstance(class_name, str) and class_name:
+                self.fill_secret_doctor_value(
+                    translations["classes"], class_name, class_name, "secretDoctor",
+                    record_key=f"classes.{class_name}",
+                )
+        for section_name in sections:
+            if isinstance(section_name, str) and section_name:
+                self.fill_secret_doctor_value(
+                    translations["sections"], section_name, section_name, "secretDoctor",
+                    record_key=f"sections.{section_name}",
+                )
+
+        def add_nodes(raw_nodes: Any, target_key: str) -> None:
+            if not isinstance(raw_nodes, list):
+                raise RuntimeError(f"secret_doctor.json.{target_key} must be an array")
+            target = translations[target_key]
+            for node in raw_nodes:
+                if not isinstance(node, dict) or node.get("id") is None:
+                    continue
+                node_id = str(node["id"])
+                entry = target.setdefault(node_id, {})
+                if not isinstance(entry, dict):
+                    raise RuntimeError(f"cn.json.secretDoctor.{target_key}.{node_id} must be an object")
+                name = node.get("name") or node.get("short") or node_id
+                if isinstance(name, str):
+                    self.fill_secret_doctor_value(
+                        entry, "name", name, "secretDoctor", name,
+                        record_key=f"{target_key}.{node_id}.name",
+                    )
+                description = node.get("text")
+                if isinstance(description, str):
+                    translated_lines = []
+                    for line in description.splitlines():
+                        translated_lines.append(self.translated_source(line) if line else "")
+                    source_text = "\n".join(translated_lines)
+                    self.fill_secret_doctor_value(
+                        entry, "text", description, "secretDoctor", name,
+                        value=source_text, record_key=f"{target_key}.{node_id}.text",
+                    )
+        add_nodes(nodes, "nodes")
+        add_nodes(data.get("extra_nodes", []), "extraNodes")
 
     def add_term(self, value: Any) -> None:
         if not isinstance(value, str) or not value.strip():
@@ -350,6 +446,10 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Append missing glossary translations to cn.json and items-cn.json.")
     parser.add_argument("--dry-run", action="store_true", help="Report missing entries without writing translation files.")
     parser.add_argument("--data", type=Path, help="Glossary data directory; defaults to alterapso_data/glossary-data.")
+    parser.add_argument(
+        "--secret-doctor", type=Path,
+        help="Secret Doctor JSON; defaults to alterapso_data/secret-doctor/secret_doctor.json.",
+    )
     parser.add_argument("--cn", type=Path, help="Translation file; defaults to the project cn.json.")
     parser.add_argument("--items", type=Path, help="Item translations file; defaults to the project items-cn.json.")
     parser.add_argument(
@@ -364,7 +464,7 @@ def write_json_atomically(path: Path, value: dict[str, Any]) -> None:
     temp_path: Path | None = None
     try:
         with tempfile.NamedTemporaryFile(
-            mode="w", encoding="utf-8", newline="\n", dir=path.parent,
+            mode="w", encoding="utf-8", newline=os.linesep, dir=path.parent,
             prefix=f".{path.name}.", suffix=".tmp", delete=False,
         ) as stream:
             temp_path = Path(stream.name)
@@ -380,6 +480,7 @@ def main() -> int:
     script_dir = Path(__file__).resolve().parent
     project_dir = script_dir.parent
     data_dir = (args.data or script_dir / "alterapso_data" / "glossary-data").resolve()
+    secret_doctor_path = (args.secret_doctor or script_dir / "alterapso_data" / "secret-doctor" / "secret_doctor.json").resolve()
     cn_path = (args.cn or project_dir / "cn.json").resolve()
     items_path = (args.items or project_dir / "items-cn.json").resolve()
     dictionary_path = (args.dictionary or project_dir.parent / "PSOBB_Vita_CN_txt" / "dict.txt").resolve()
@@ -395,6 +496,7 @@ def main() -> int:
     dictionary = read_dictionary(dictionary_path)
     sync = CatalogSync(cn, items, dictionary)
     sync.scan(data_dir)
+    sync.scan_secret_doctor(secret_doctor_path)
     if not sync.additions and not legacy_items:
         print("cn.json and items-cn.json are up to date. No entries were added.")
         return 0

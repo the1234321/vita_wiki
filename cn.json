@@ -609,6 +609,9 @@
         },
         "DATA_POLLUX": {
             "normal": ""
+        },
+        "DYLA_BRAVAS": {
+            "normal": ""
         }
     },
     "categories": {
@@ -1558,7 +1561,272 @@
         "Otherwise the box gives one of these, each as likely: 10,000 to 30,000 Meseta, 3 of one Material, 5 of one Mag Feed Device, 1 to 3 Trigrinders or 1 to 3 Photon Shards.": "若未获得上述物品，箱子会等概率给予以下一种奖励：10,000至30,000美塞塔、3个同种素材、5个同种玛古饲料装置、1至3个三重强化剂，或1至3个光子碎片。",
         "Also in each box": "每个箱子还会额外判定",
         "Each player who gets an item from a box also has these rolls for it, on top of the item.": "每位从箱子中获得物品的玩家，还会在该物品之外获得以下独立掉落判定。",
-        "Rolled once for each run. On a hit it drops as one item for the whole party when the twins are defeated, and the first player to pick it up keeps it. Use it on an equipped Partisan, Halbert, Glaive, Berdys or Gungnir to turn it into Pollux Gungnir.": "每次突袭开始时判定一次。若判定成功，击败双子后会为全队掉落一件，由最先拾取的玩家获得。对已装备的长刀、护卫长刀、骑士长刀、将军长刀或战神长刀使用，可将其变为波鲁克斯冈格尼尔。"
+        "Rolled once for each run. On a hit it drops as one item for the whole party when the twins are defeated, and the first player to pick it up keeps it. Use it on an equipped Partisan, Halbert, Glaive, Berdys or Gungnir to turn it into Pollux Gungnir.": "每次突袭开始时判定一次。若判定成功，击败双子后会为全队掉落一件，由最先拾取的玩家获得。对已装备的长刀、护卫长刀、骑士长刀、将军长刀或战神长刀使用，可将其变为波鲁克斯冈格尼尔。",
+        "From the 12 reward containers after the fight. Each player gets their own roll. Rare drops are doubled in this raid, and doubled again on Prestige": "战斗结束后从12个奖励箱中掉落。每位玩家独立判定。本次突袭的稀有掉落率翻倍，声望模式下再翻倍。",
+        "Casting a technique or setting a Damage Trap starts Axeon Boost for 20 seconds: 40% more damage, 20% more range and +20 ATA, and you recover 10 TP every second.": "施放法术或设置伤害陷阱后，启动阿克西昂强化，持续20秒：伤害提高40%，攻击距离增加20%，命中+20，并且每秒恢复10 TP。",
+        "Equip Monkey King Bar at +10 and use Blue-black stone on it from your inventory; it becomes Black King Bar.": "装备强化至+10的猴王棒，并从物品栏对其使用蓝黑石，即可变为黑王棒。",
+        "Equip Flame Visit at +10 and use Photon Booster on it from your inventory; it becomes Burning Visit.": "装备强化至+10的火焰来访，并从物品栏对其使用光子增幅器，即可变为燃烧来访。",
+        "Equip one of these at +10: Shot, Spread, Cannon, Launcher or Arms. Use Parasitic Germ \"Castor\" on it from your inventory and it becomes Castor Arms.": "装备强化至+10的散弹枪、扩散枪、加农炮、发射器或机械臂之一。从物品栏对其使用寄生细菌“卡斯托尔”，即可变为卡斯托尔之臂。",
+        "Dropped by Giel Zohg himself. Each player gets their own roll. Rare drops are doubled in this raid, and doubled again on Prestige": "由吉尔·佐格本体掉落。每位玩家独立判定。本次突袭的稀有掉落率翻倍，声望模式下再翻倍。",
+        "Aural Geist": "灵体光环",
+        "Normal and heavy shots fire De Ragan's meteor fireball: a large ball that pierces up to 8 enemies and keeps burning the enemies inside it. Walls stop it, and it breaks the boxes in its path.": "普通攻击和重攻击会发射迪·拉根的陨星火球：大型火球可贯穿最多8名敌人，并持续灼烧其中的敌人。火球会被墙壁阻挡，并击碎路径上的箱子。",
+        "Special: Aural Geist. The Geist field comes with a ring of blue flames, and enemies inside the ring take damage every half second. It cannot be used as part of a combo.": "特殊攻击：灵体光环。灵体领域外围会出现一圈蓝色火焰，圈内敌人每半秒受到一次伤害。此攻击不能接入连招。",
+        "Catalyst: Maximum Support (FOmarl only). Restore a total of 6,000 TP with Aural Geist as a FOmarl to unlock it for your account. Other classes get no catalyst effect.": "催化效果：最大支援（仅限FOmarl）。使用灵体光环时，FOmarl累计恢复6,000 TP即可为账号解锁此效果。其他职业无法触发催化效果。",
+        "Maximum Support: Aural Geist also restores HP inside the ring, and each normal or heavy hit takes 12 seconds off its cooldown.": "最大支援：灵体光环还会为火焰圈内的角色恢复HP；每次普通攻击或重攻击命中，都会使其冷却时间缩短12秒。",
+        "Use Archived Synapse on an equipped Inferno Bazooka at +10 as a FOmarl, while wearing Benevolent Omamori and Smoking Plate+. Percentages are kept and the new weapon starts at +0. Archived Synapse drops from Polar Defense clear boxes and from the Dioscuri twins' boxes in Project C.A.R.D. Genesis.": "FOmarl装备强化至+10的地狱火箭筒，并穿戴慈爱御守与烟雾装甲+时，对其使用封存突触。百分比属性会保留，新武器从+0开始。封存突触可从极地防卫通关箱及《Project C.A.R.D. Genesis》中迪奥斯库里双子的箱子掉落。",
+        "Catalyst: Tentacle Line. Defeat 1,000 enemies with Cursed Barbatos to unlock it for your account.": "催化效果：触手连线。使用诅咒巴巴托斯击败1,000名敌人，即可为账号解锁此效果。",
+        "Tentacle Line: every third technique sends out a tentacle line that inflicts Jellen at your own Jellen level.": "触手连线：每施放第三次法术时发出触手连线，并以你自身的Jellen等级附加Jellen效果。",
+        "Prestige Hunter mode: Olga Flow drops it, 1 in 64 for each player in the game. Only a player who wins the roll sees the drop. Rare boosts do not change it.": "声望猎人模式：由奥尔加·弗洛掉落，每位玩家的概率为1/64。只有判定成功的玩家能看到掉落物。稀有掉落加成对此无效。",
+        "Equip Hitogata at +10 and use Book of HITOGATA on it from your inventory; it becomes Dancing Hitogata.": "装备强化至+10的人形，并从物品栏对其使用《人形之书》，即可变为舞动人形。",
+        "Equip one of these at +10: Rod, Pole, Pillar or Striker. Use Parasitic gene \"Flow\" on it from your inventory and it becomes Dark Bridge.": "装备强化至+10的长杖、法杖、石柱或打击杖之一。从物品栏对其使用寄生基因“弗洛”，即可变为暗黑之桥。",
+        "Equip one of these at +10: Sword, Gigush, Breaker, Claymore or Calibur. Use Parasitic gene \"Flow\" on it from your inventory and it becomes Dark Flow.": "装备强化至+10的剑、巨剑、破坏者、双刃大剑或大剑之一。从物品栏对其使用寄生基因“弗洛”，即可变为暗黑流。",
+        "Equip one of these at +10: Shot, Spread, Cannon, Launcher or Arms. Use Parasitic gene \"Flow\" on it from your inventory and it becomes Dark Meteor.": "装备强化至+10的散弹枪、扩散枪、加农炮、发射器或机械臂之一。从物品栏对其使用寄生基因“弗洛”，即可变为暗黑陨星。",
+        "Catalyst: Feather Gale. Defeat 1,000 enemies with Divine Raikou to unlock it for your account.": "催化效果：羽翼疾风。使用神圣雷光击败1,000名敌人，即可为账号解锁此效果。",
+        "Feather Gale: every third Charge Shot I sends five Feather Gales, each at a different enemy. Each can inflict Shock.": "羽翼疾风：每第三次蓄力射击I会发射五道羽翼疾风，分别追踪不同敌人。每道都可能附加麻痹。",
+        "Prestige Hunter mode: Gal Gryphon drops it, 1 in 64 for each player in the game. Only a player who wins the roll sees the drop. Rare boosts do not change it.": "声望猎人模式：由伽尔·格里芬掉落，每位玩家的概率为1/64。只有判定成功的玩家能看到掉落物。稀有掉落加成对此无效。",
+        "Catalyst: Magma Wake. Defeat 1,000 enemies with Dragonic Edge to unlock it for your account.": "催化效果：岩浆苏醒。使用龙之刃击败1,000名敌人，即可为账号解锁此效果。",
+        "Magma Wake: every third throw leaves erupting magma and a burst at the end of its path.": "岩浆苏醒：每第三次投掷都会在路径上留下喷发的岩浆，并在路径终点引发爆发。",
+        "Prestige Hunter mode: Gol Dragon drops it, 1 in 64 for each player in the game. Only a player who wins the roll sees the drop. Rare boosts do not change it.": "声望猎人模式：由戈尔龙掉落，每位玩家的概率为1/64。只有判定成功的玩家能看到掉落物。稀有掉落加成对此无效。",
+        "Equip Last Swan at +10 and use Master Raven on it from your inventory; it becomes Dual Bird.": "装备强化至+10的末日天鹅，并从物品栏对其使用大师渡鸦，即可变为双鸟。",
+        "Equip Master Raven at +10 and use Last Swan on it from your inventory; it becomes Dual Bird.": "装备强化至+10的大师渡鸦，并从物品栏对其使用末日天鹅，即可变为双鸟。",
+        "Use Illegal Parts on an equipped regular mechgun (Mechgun, Assault, Repeater, Gatling or Vulcan) at +10 as a Lv.125+ HUcaseal. Percentages are kept and the new weapon starts at +0.": "Lv.125以上的HUcaseal装备强化至+10的普通机枪（机枪、突击机枪、连发机枪、加特林或火神炮）时，对其使用非法零件。百分比属性会保留，新武器从+0开始。",
+        "Rising Edge": "上升斩",
+        "Catalyst: Dark Sweep. Defeat 1,000 enemies with Elder Pain to unlock it for your account.": "催化效果：暗黑横扫。使用巨躯之痛击败1,000名敌人，即可为账号解锁此效果。",
+        "Dark Sweep: a fully charged Rising Edge also sweeps a dark beam.": "暗黑横扫：上升斩蓄满力后还会横扫发出一道暗黑光束。",
+        "Prestige Hunter mode: Dark Falz drops it, 1 in 64 for each player in the game. Only a player who wins the roll sees the drop. Rare boosts do not change it.": "声望猎人模式：由暗黑佛掉落，每位玩家的概率为1/64。只有判定成功的玩家能看到掉落物。稀有掉落加成对此无效。",
+        "Special attack: Anga Grudda. One press plays six strikes all around you, each hitting up to 6 enemies once, even an enemy with several body parts. The four spinning strikes each deal 40% of a heavy attack, the upward throw a full heavy attack and the final slam twice a heavy attack. It costs 35 TP.": "特殊攻击：安加·格鲁达。按下一次会向周围发动六段攻击，每段最多命中6名敌人一次，即使敌人有多个部位也只计算一次。四次旋转攻击各造成重攻击40%的伤害，向上挑击造成一次完整重攻击伤害，最后的猛砸造成两倍重攻击伤害。消耗35 TP。",
+        "Dropped by Dol Vaveer himself. Each player gets their own roll. Rare drops are doubled in this raid, and doubled again on Prestige": "由多尔·瓦维尔本体掉落。每位玩家独立判定。本次突袭的稀有掉落率翻倍，声望模式下再翻倍。",
+        "Big Game Hunter: 20% more damage to bosses. Each shot hits a boss only once.": "大型猎手：对头目造成的伤害提高20%。每发子弹对头目只命中一次。",
+        "Use Yasminkov Parts on an equipped regular rifle (Rifle, Sniper, Blaster, Beam or Laser) at +10 as a Lv.125+ RAmar. Percentages are kept and the new weapon starts at +0.": "Lv.125以上的RAmar装备强化至+10的普通步枪（步枪、狙击枪、爆能枪、光束枪或镭射枪）时，对其使用雅斯米诺科夫零件。百分比属性会保留，新武器从+0开始。",
+        "Cannot attack: normal and heavy attacks are disabled.": "无法攻击：普通攻击与重攻击均不可用。",
+        "Recovers 1 TP every 0.1 seconds, and techniques deal 30% more damage.": "每0.1秒恢复1点TP，法术伤害提高30%。",
+        "Foie becomes a flamethrower that keeps burning the enemies in front of you while the button is held. It uses 24 TP a second while held.": "火球术变为火焰喷射器：按住按键时持续灼烧前方敌人，每秒消耗24 TP。",
+        "Barta becomes a stream of ice on your target for 5 seconds, and Zonde a stream of lightning for 5 seconds that jumps to up to 4 targets. Each costs 2.8 times its usual TP. With no target, the stream goes straight ahead.": "冻气术会对目标持续喷射寒冰5秒；闪电术会持续释放闪电5秒，并最多跳跃攻击4个目标。每秒消耗量为原法术的2.8倍。没有目标时，射流会直线向前。",
+        "Catalyst: Ruler of Elements (FOnewearl only). Defeat 1,000 enemies with Eternal Psychodrive equipped as a FOnewearl to unlock it for your account. Other classes get no catalyst effect.": "催化效果：元素支配者（仅限FOnewearl）。FOnewearl装备永恒「意念」击败1,000名敌人，即可为账号解锁此效果。其他职业无法触发催化效果。",
+        "Ruler of Elements: during Elemental Bypass, recover 1 more TP every 0.1 seconds, and technique hits take 0.5 seconds off its cooldown.": "元素支配者：元素穿透期间，每0.1秒额外恢复1点TP；法术每次命中使其冷却时间缩短0.5秒。",
+        "Use Archived Synapse on an equipped Caduceus at +10 as a FOnewearl, while wearing Rupika and Mother Garb+. Percentages are kept and the new weapon starts at +0. Archived Synapse drops from Polar Defense clear boxes and from the Dioscuri twins' boxes in Project C.A.R.D. Genesis.": "FOnewearl装备强化至+10的神谕杖，并穿戴露碧卡与母亲的外套+时，对其使用封存突触。百分比属性会保留，新武器从+0开始。封存突触可从极地防卫通关箱及《Project C.A.R.D. Genesis》中迪奥斯库里双子的箱子掉落。",
+        "Vivi Danga": "维维·丹加",
+        "Equip Club at +10 and use Berserker's Horn on it from your inventory; it becomes Gigas Spinner.": "装备强化至+10的短杖，并从物品栏对其使用狂战士之角，即可变为巨神旋风。",
+        "Catalyst: Waterspout Guard. Defeat 1,000 enemies with Gran Orca to unlock it for your account.": "催化效果：水龙卷守护。使用巨型虎鲸击败1,000名敌人，即可为账号解锁此效果。",
+        "Waterspout Guard: a Just Guard raises a waterspout around you.": "水龙卷守护：成功精准防御时，会在你周围升起一道水龙卷。",
+        "Prestige Hunter mode: Barba Ray drops it, 1 in 64 for each player in the game. Only a player who wins the roll sees the drop. Rare boosts do not change it.": "声望猎人模式：由巴尔巴雷掉落，每位玩家概率为1/64。只有判定成功的玩家能看到掉落物。稀有掉落加成对此无效。",
+        "Ultimate and Prestige": "究极与声望难度",
+        "During the Christmas event. Dropped by Dyla Bravas himself, 1 in 51 in Prestige Hunter mode. Each player gets their own roll. Rare boosts do not change it": "圣诞活动期间，由迪拉·布拉瓦斯本体掉落。声望猎人模式下概率为1/51，每位玩家独立判定。稀有掉落加成对此无效。",
+        "Catalyst: Frost Mark. Defeat 1,000 enemies with Gravidion to unlock it for your account.": "催化效果：寒霜印记。使用重力子炮击败1,000名敌人，即可为账号解锁此效果。",
+        "Frost Mark: enemies a frost meteor hits take 20% more ice technique damage for 6 seconds.": "寒霜印记：被冰霜陨星命中的敌人受到冰属性法术伤害提高20%，持续6秒。",
+        "Prestige Hunter mode: Sil Dragon drops it, 1 in 64 for each player in the game. Only a player who wins the roll sees the drop. Rare boosts do not change it.": "声望猎人模式：由冰龙掉落，每位玩家概率为1/64。只有判定成功的玩家能看到掉落物。稀有掉落加成对此无效。",
+        "Equip Handgun:Milla at +10 and use Handgun:Guld on it from your inventory; it becomes Guld Milla.": "装备强化至+10的手枪：米拉，并从物品栏对其使用手枪：古尔德，即可变为古尔德·米拉。",
+        "Equip Handgun:Guld at +10 and use Handgun:Milla on it from your inventory; it becomes Guld Milla.": "装备强化至+10的手枪：古尔德，并从物品栏对其使用手枪：米拉，即可变为古尔德·米拉。",
+        "From the 12 reward containers after the fight. Each player gets their own roll. Random special. Rare drops are doubled in this raid, and doubled again on Prestige": "战斗结束后从12个奖励箱中掉落。每位玩家独立判定。特殊效果随机。本次突袭的稀有掉落率翻倍，声望模式下再翻倍。",
+        "Special attack: hold the button to mark up to 6 enemies in front of you, the enemy you are locked on to first, then let go to shoot every target in quick succession at three times the power. It costs 15 TP.": "特殊攻击：按住按键标记前方最多6名敌人，优先标记锁定目标；松开后迅速依次射击所有目标，威力为三倍。消耗15 TP。",
+        "Quickdraw: locking on is twice as fast and lock-on shots deal double damage. Each lock-on shot hits an enemy once, and a hit also inflicts Jellen and Zalure at your own Jellen and Zalure levels (Lv.1 if you have not learned them). The lock-on cannot be part of a combo, and the camera pulls back while you hold it.": "快速瞄准：锁定速度加倍，锁定射击伤害加倍。每发锁定射击对每名敌人只命中一次，命中时还会按你自身的Jellen与Zalure等级附加这两种效果（未学习时按Lv.1计算）。锁定射击不能接入连招；按住时镜头会拉远。",
+        "Use Yasminkov Parts on an equipped regular handgun (Handgun, Autogun, Lockgun, Railgun or Raygun) at +10 as a Lv.125+ RAmarl. Percentages are kept and the new weapon starts at +0.": "Lv.125以上的RAmarl装备强化至+10的普通手枪（手枪、自动枪、锁定枪、轨道枪或光线枪）时，对其使用雅斯米诺科夫零件。百分比属性会保留，新武器从+0开始。",
+        "Satellite Cannon": "卫星加农炮",
+        "Normal and heavy shots pierce every enemy in their path.": "普通攻击和重攻击会贯穿路径上的所有敌人。",
+        "Special attack: Satellite Cannon. Hold the special button to charge it. A full charge takes about 5 seconds. It costs 50 TP.": "特殊攻击：卫星加农炮。按住特殊攻击键蓄力，蓄满约需5秒，消耗50 TP。",
+        "Your TP does not recover while you hold the charge.": "蓄力期间不会恢复TP。",
+        "Released before a full charge, it fires one blast for 5x the damage of a normal special hit.": "未蓄满时松开，会发射一次爆破，伤害为普通特殊攻击命中的5倍。",
+        "Fully charged, it fires an orbital strike from above: a laser that lasts 3 seconds and deals 30x damage in 9 hits, up to 10 enemies and 3 body parts each.": "蓄满后会从上空发动轨道打击：激光持续3秒，共命中9次，总伤害为普通特殊攻击的30倍；最多攻击10名敌人，每名敌人最多命中3个部位。",
+        "It lands on the enemy you lock on to, or straight ahead if you are not locked on.": "攻击会落在锁定的敌人身上；未锁定时则落在正前方。",
+        "Prestige Hunter mode: Saint-Milion, Shambertin or Kondrieu drops it, 1 in 64 for each player in the game. Only a player who wins the roll sees the drop. Rare boosts do not change it.": "声望猎人模式：由圣米利昂、尚伯丁或孔德留掉落，每位玩家概率为1/64。只有判定成功的玩家能看到掉落物。稀有掉落加成对此无效。",
+        "Equip Panzer Faust at +10 and use Photon Booster on it from your inventory; it becomes Iron Faust.": "装备强化至+10的装甲拳套，并从物品栏对其使用光子增幅器，即可变为铁拳套。",
+        "Equip one of these at +10: Wand, Staff, Baton or Scepter. Use magic rock \"Heart Key\" on it from your inventory and it becomes Magical Piece.": "装备强化至+10的魔杖、法杖、短杖或权杖之一。从物品栏对其使用魔石“心之钥”，即可变为魔法碎片。",
+        "Bogga Zubba": "博加·祖巴",
+        "Raises max TP by 20.": "最大TP提高20。",
+        "Gi-techs deal 25% more damage.": "中级群体法术伤害提高25%。",
+        "Special combo: Bogga Danga, Bogga Danga, then an instant Bogga Zubba, one at each step of a combo. 8 hits at 1.3 times the power, each reaching up to 3 enemies. Each part costs 15 TP.": "特殊连招：依次输入博加·丹加、博加·丹加，再立即施放博加·祖巴，每招占连招的一段。共造成8次命中，每次威力为1.3倍，且最多攻击3名敌人。每段消耗15 TP。",
+        "Each normal hit on an enemy restores 5% of your maximum TP, each heavy hit 10%.": "普通攻击每次命中敌人恢复最大TP的5%，重攻击每次命中恢复10%。",
+        "Catalyst: Martial Caster (FOmar only). Defeat 1,000 enemies with Master Galactis as a FOmar to unlock it for your account. Other classes get no catalyst effect.": "催化效果：武斗施法者（仅限FOmar）。FOmar装备银河大师击败1,000名敌人，即可为账号解锁此效果。其他职业无法触发催化效果。",
+        "Martial Caster: casting a Gi-tech gives your fists its element for 30 seconds. Hits deal 50% extra damage of that element and can inflict its status effect. Bosses are never frozen or shocked by it.": "武斗施法者：施放中级群体法术后，双拳获得对应元素，持续30秒。命中时该元素伤害提高50%，并可能附加对应异常状态。头目不会因此被冻结或麻痹。",
+        "Martial Caster with Gifoie: every special combo starts a ring of fire around you for 6 seconds. Enemies inside take fire damage every 1.5 seconds and burn.": "武斗施法者与火墙术：每次特殊连招都会在你周围生成火环，持续6秒。环内敌人每1.5秒受到火焰伤害并陷入燃烧。",
+        "Martial Caster with Gibarta: every special combo starts a ring of ice around you for 6 seconds. Enemies inside take ice damage every 1.5 seconds and can freeze.": "武斗施法者与冰箭术：每次特殊连招都会在你周围生成冰环，持续6秒。环内敌人每1.5秒受到冰属性伤害，并可能被冻结。",
+        "Martial Caster with Gizonde: hold the special to dash to the enemy and keep punching until you let go or run out of TP. Lightning surrounds you, strikes the enemy and jumps to up to 10 more targets. It uses 30 TP a second. While you hold it, a punch lands every 0.25 seconds at 50% power.": "武斗施法者与群雷术：按住特殊攻击键冲向敌人并持续出拳，直到松开按键或TP耗尽。闪电环绕自身，击中目标后最多再跳跃攻击10名敌人，每秒消耗30 TP。按住期间每0.25秒打出一拳，威力为50%。",
+        "Martial Caster: when an enemy's physical attack or technique hits you while you are attacking, you parry it, even if you would have evaded it. For 1 second you take no damage and cannot be knocked down, and your hits deal 30% more damage for 10 seconds. A FOmar with the Martial Force class mod parries with that instead.": "武斗施法者：攻击时若被敌人的物理攻击或法术命中，会自动招架，即使原本可以闪避也会触发。招架后1秒内不受伤害且不会被击倒，攻击伤害提高30%，持续10秒。安装武斗法师职业模组的FOmar会改为由该模组触发招架。",
+        "Use Archived Synapse on an equipped Crazy Galactis at +10 as a FOmar, while wearing Benevolent Omamori, Centurion/Ability and Mother Garb+. Percentages are kept and the new weapon starts at +0. Archived Synapse drops from Polar Defense clear boxes and from the Dioscuri twins' boxes in Project C.A.R.D. Genesis.": "FOmar装备强化至+10的疯狂银河大师，并穿戴慈爱御守、百夫长/能力与母亲的外套+时，对其使用封存突触。百分比属性会保留，新武器从+0开始。封存突触可从极地防卫通关箱及《Project C.A.R.D. Genesis》中迪奥斯库里双子的箱子掉落。",
+        "Equip one of these at +10: Partisan, Halbert, Glaive, Berdys or Gungnir. Use Parasitic Germ \"Pollux\" on it from your inventory and it becomes Pollux Gungnir.": "装备强化至+10的长刀、护卫长刀、骑士长刀、将军长刀或战神长刀之一。从物品栏对其使用寄生细菌“波吕克斯”，即可变为波吕克斯战神长刀。",
+        "Equip Maser Beam at +10 and use Photon Booster on it from your inventory; it becomes Power Maser.": "装备强化至+10的梅瑟光束枪，并从物品栏对其使用光子增幅器，即可变为强力梅瑟枪。",
+        "Equip one of these at +10: Slicer, Spinner, Cutter, Sawcer or Diska. Use Magic Stone \"Iritista\" on it from your inventory and it becomes Rainbow Baton.": "装备强化至+10的飞盘、旋刃、切割盘、锯盘或飞盘枪之一。从物品栏对其使用魔石“伊利提斯塔”，即可变为彩虹短杖。",
+        "Catalyst: Overload Floor. Defeat 1,000 enemies with Satellite Starmine to unlock it for your account.": "催化效果：过载地板。使用卫星星雷击败1,000名敌人，即可为账号解锁此效果。",
+        "Overload Floor: each laser fence also lays a floor panel that shocks enemies standing on it.": "过载地板：每道激光栅栏还会在地面生成电击区域，使站在上面的敌人麻痹。",
+        "Prestige Hunter mode: Vol Opt drops it, 1 in 64 for each player in the game. Only a player who wins the roll sees the drop. Rare boosts do not change it.": "声望猎人模式：由波鲁欧普掉落，每位玩家概率为1/64。只有判定成功的玩家能看到掉落物。稀有掉落加成对此无效。",
+        "Equip Frozen Shooter at +10 and use Photon Booster on it from your inventory; it becomes Snow Queen.": "装备强化至+10的冰冻射手，并从物品栏对其使用光子增幅器，即可变为雪之女王。",
+        "Equip Soul Eater at +10 and use D-Photon Core on it from your inventory; it becomes Soul Banish.": "装备强化至+10的噬魂者，并从物品栏对其使用D光子核心，即可变为灵魂放逐。",
+        "Death Game: defeating an enemy powers up your next Anga Redda. It deals four times the damage of a heavy attack and sends a dark wave ahead as far as a rifle reaches. The wave hits every enemy in it and paralyzes the ones it does not defeat.": "死亡游戏：击败敌人会强化你的下一次安加·雷达。该攻击造成重攻击4倍伤害，并向前发出射程与步枪相同的暗黑波动。波动会命中其中所有敌人，并麻痹未被击败的敌人。",
+        "With the catalyst, normal and heavy attacks fire three arrows at full power that home in on the enemy you are locked on to, or fly straight ahead without a lock. They also break boxes, and they no longer explode. When more than one arrow of a shot hits the same enemy, the second deals 60% damage and the third 25%. A boss and all its parts count as one enemy.": "获得催化效果后，普通攻击和重攻击会以完整威力发射三支箭，追踪锁定的敌人；未锁定时则直线飞行。箭矢也能击碎箱子，且不再爆炸。同一轮中多支箭命中同一敌人时，第二支造成60%伤害，第三支造成25%伤害。头目及其所有部位视为同一名敌人。",
+        "Dropped by Duga Dunga himself. Each player gets their own roll. Rare drops are doubled in this raid, and doubled again on Prestige": "由杜加·丹加本体掉落。每位玩家独立判定。本次突袭的稀有掉落率翻倍，声望模式下再翻倍。",
+        "Equip one of these at +10: Cane, Stick, Mace or Club. Use magic rock \"Moola\" on it from your inventory and it becomes Summit Moon.": "装备强化至+10的手杖、短棍、钉头锤或短杖之一。从物品栏对其使用魔石“穆拉”，即可变为月之巅。",
+        "While empowered, each orb fires the same flame at the enemy you are locked on to, or else the nearest enemy, every 0.25 seconds for half a normal attack's damage, with the Hell special. A bar beside you shows the time left.": "强化期间，每个光球每0.25秒会向锁定目标（未锁定时则向最近的敌人）发射相同火焰，造成普通攻击一半的伤害，并附带地狱特殊效果。你身旁的计量条会显示剩余时间。",
+        "Catalyst: Neifirst Awakening. Defeat 700 enemies with your own techniques while holding Twin Nei Claws (Real) to unlock it for your account.": "催化效果：妮菲斯特觉醒。装备双妮爪（真）时使用自己的法术击败700名敌人，即可为账号解锁此效果。",
+        "Neifirst Awakening: Zonde's own bolt deals another 50% more damage, and every damaging technique ignores 50% of the enemy's resistance to its element. Foverse, Sabarta and the Zonde field get 15% more damage in total, in place of the claws' 50% and the catalyst's 50%.": "妮菲斯特觉醒：闪电术本身的电击额外造成50%伤害；所有造成伤害的法术无视敌人对其属性50%的抗性。环火术、冰锥术和闪电领域的总伤害加成改为15%，不再获得爪类武器的50%加成和催化效果的50%加成。",
+        "Neifirst Awakening: Foie becomes Foverse. Flames circle you for 120 seconds and strike every enemy close to you twice a second for a quarter of a Lv.30 Foie hit. They break boxes too. Casting it again starts the 120 seconds over. It costs 40 TP.": "妮菲斯特觉醒：火球术变为环火术。火焰环绕你120秒，每秒两次攻击附近所有敌人，每次伤害相当于Lv.30火球术的四分之一，也能击碎箱子。再次施放会重置持续时间。消耗40 TP。",
+        "Neifirst Awakening: Barta becomes Sabarta, a cone of ice in front of you that hits the 5 nearest enemies, up to 3 body parts each, 4 times a second. Hold the button to keep it going for up to 60 seconds and turn while holding it. It uses 20 TP a second while held.": "妮菲斯特觉醒：冻气术变为冰锥术，在你前方形成冰锥，每秒攻击4次，命中最近的5名敌人，每名敌人最多命中3个部位。按住按键可持续施放最多60秒，并可在按住时转向。持续期间每秒消耗20 TP。",
+        "Neifirst Awakening: Zonde leaves a field of lightning at its first target for 10 seconds. Every half second up to 12 enemies inside are struck for 20% of a Zonde hit. It costs 20 TP.": "妮菲斯特觉醒：闪电术会在首个目标处留下闪电领域，持续10秒。领域内最多12名敌人每半秒受到一次攻击，伤害为闪电术的20%。消耗20 TP。",
+        "Neifirst Awakening: each enemy the special hits restores 5% of your maximum TP, up to 5 enemies.": "妮菲斯特觉醒：特殊攻击每命中一名敌人，恢复最大TP的5%，最多计算5名敌人。",
+        "Equip one of these at +10: Wand, Staff, Baton or Scepter. Use Star Amplifier on it from your inventory and it becomes Twinkle Star.": "装备强化至+10的魔杖、法杖、短杖或权杖之一。从物品栏对其使用星之增幅器，即可变为闪耀之星。",
+        "Each bullet hits one enemy.": "每发子弹只命中一名敌人。",
+        "Special attack: needs at least 10% of the Photon Blast gauge and uses all of it. The mag attacks more often for 2 seconds per 1% used, up to 200 seconds. Using it again adds to the time left. While it lasts, normal and heavy attacks deal 40% of their usual damage. The mag's shots are unchanged.": "特殊攻击：光子爆发槽至少蓄满10%才能使用，并会消耗全部槽量。每消耗1%可使玛古在2秒内更频繁地攻击，最多持续200秒。再次使用会延长剩余时间。效果期间，普通攻击和重攻击伤害降为原来的40%，玛古射击不变。",
+        "Soul of Steel: while the special attack lasts, normal and heavy attacks become Spread shot: 5 Spread Needle shots that fly twice as fast and can paralyze enemies. Each shot hits one enemy. A boss takes up to 3 shots of each volley, at 80% power, and the other shots fly on to the next enemy.": "钢铁之魂：特殊攻击持续期间，普通攻击和重攻击变为扩散射击：发射5发扩散针，飞行速度加倍且可能麻痹敌人。每发只命中一名敌人。每轮最多有3发以80%威力命中头目，其余子弹会继续飞向下一名敌人。",
+        "Use Ult's Data on an equipped Laser at +10 with an Elenor Mag and D-PARTS ver3.00 equipped, as a Lv.125+ RAcaseal. Percentages are kept and the new weapon starts at +0. Ult's Data is not used up.": "Lv.125以上的RAcaseal装备强化至+10的镭射枪、埃莉诺玛古和D-PARTS ver3.00时，对镭射枪使用Ult数据。百分比属性会保留，新武器从+0开始。Ult数据不会被消耗。",
+        "Heavy attack: a fast, unseen shell with a large muzzle blast. It explodes on the first enemy, wall, floor or box it hits and damages up to 3 enemies, or up to 3 parts of a boss at 80% power. The blast breaks boxes.": "重攻击：发射一枚高速、不可见且枪口焰很大的炮弹。炮弹碰到首个敌人、墙壁、地面或箱子时爆炸，最多伤害3名敌人；攻击头目时最多命中3个部位，威力为80%。爆炸会击碎箱子。",
+        "Use Illegal Parts on an equipped regular shot (Shot, Spread, Cannon, Launcher or Arms) at +10 while wearing Quebbler Gear, as a Lv.125+ RAcast. Percentages are kept and the new weapon starts at +0.": "Lv.125以上的RAcast穿戴奎布勒装备并装备强化至+10的普通散弹枪（散弹枪、扩散枪、加农炮、发射器或机械臂）时，对其使用非法零件。百分比属性会保留，新武器从+0开始。",
+        "Lock-on barrage: hold the heavy attack to mark up to 6 enemies in front of you, the enemy you are locked on to first. Let go to fire a homing rocket at each, with heavy-attack power.": "锁定齐射：按住重攻击标记前方最多6名敌人，优先标记锁定目标。松开后向每个目标发射一枚追踪火箭，威力等同重攻击。",
+        "Cannot attack: normal and heavy attacks are disabled, and it has no special attack.": "无法攻击：普通攻击与重攻击均不可用，也没有特殊攻击。",
+        "Recovers 1 TP every 0.1 seconds.": "每0.1秒恢复1点TP。",
+        "Techniques ignore 25% of the enemy's resistance to their element.": "法术无视敌人对其属性25%的抗性。",
+        "Catalyst: God Caster (FOnewm only). Defeat 1,000 enemies with Zero Cane equipped as a FOnewm to unlock it for your account. Other classes get no catalyst effect.": "催化效果：神之施法者（仅限FOnewm）。FOnewm装备零式手杖击败1,000名敌人，即可为账号解锁此效果。其他职业无法触发催化效果。",
+        "God Caster: during Elemental Bypass, recover 1 more TP every 0.1 seconds and Ra-techs deal 25% more damage. 6 Ra-tech casts empower the cane for 60 seconds.": "神之施法者：元素穿透期间，每0.1秒额外恢复1点TP，强力范围法术伤害提高25%。施放6次强力范围法术后，手杖强化60秒。",
+        "While empowered, Rafoie becomes a charged Ilfoie: a meteor flies from above you to the enemy you are locked on to, or to a spot ahead of you without a lock, and explodes with twice the blast of Rafoie, hitting every enemy inside once.": "强化期间，炎狱术变为蓄力陨石术：陨石从你上方落向锁定的敌人；未锁定时则落在前方一点。爆炸范围为炎狱术的两倍，范围内所有敌人各受到一次攻击。",
+        "While empowered, Rabarta becomes a freezing smoke around you for 10 seconds that damages enemies inside it and can freeze them.": "强化期间，极冰术变为环绕自身的寒冰烟雾，持续10秒，对其中敌人造成伤害并可能将其冻结。",
+        "While empowered, Razonde becomes Zondeel: a field of lightning for 10 seconds that strikes enemies inside it twice a second and pulls them to its centre. Bosses are not pulled.": "强化期间，雷暴术变为闪电领域：持续10秒，每秒攻击领域内敌人两次，并将其吸向中心。头目不会被吸引。",
+        "Use Archived Synapse on an equipped Summit Moon at +10 as a FOnewm, while wearing Three Seals and Mother Garb+. Percentages are kept and the new weapon starts at +0. Archived Synapse drops from Polar Defense clear boxes and from the Dioscuri twins' boxes in Project C.A.R.D. Genesis.": "FOnewm装备强化至+10的月之巅，并穿戴三重封印与母亲的外套+时，对其使用封存突触。百分比属性会保留，新武器从+0开始。封存突触可从极地防卫通关箱及《Project C.A.R.D. Genesis》中迪奥斯库里双子的箱子掉落。",
+        "No DFP or EVP of its own.": "自身不提供防御或回避。",
+        "Worn together with the El Dorado Shield: this armor adds +70 DFP, +70 EVP and +5 ATA (the pair: +140 DFP, +140 EVP, +10 ATA), and the pair gives +15% technique damage.": "与黄金多罗盾牌同时装备：此铠甲提供+70防御、+70回避和+5命中（套装合计+140防御、+140回避、+10命中），并使法术伤害提高15%。",
+        "Worn together with the El Dorado Shield: equip any weapon your class can use whatever your race or sex, with no weapon stat requirements. Some weapons resist its madness.": "与黄金多罗盾牌同时装备：不受种族或性别限制，可装备本职业能使用的任何武器，且无武器属性要求。部分武器不会受其狂乱效果影响。",
+        "Meseton can drop it on Ultimate, beside its main reward: 1 in 164.": "究极难度下，梅瑟坦可能在主要奖励之外额外掉落此物，概率为1/164。",
+        "Worn together with the El Dorado Armor: this shield adds +70 DFP, +70 EVP and +5 ATA (the pair: +140 DFP, +140 EVP, +10 ATA), and the pair gives +15% technique damage.": "与黄金多罗铠甲同时装备：此盾牌提供+70防御、+70回避和+5命中（套装合计+140防御、+140回避、+10命中），并使法术伤害提高15%。",
+        "Worn together with the El Dorado Armor: equip any weapon your class can use whatever your race or sex, with no weapon stat requirements. Some weapons resist its madness.": "与黄金多罗铠甲同时装备：不受种族或性别限制，可装备本职业能使用的任何武器，且无武器属性要求。部分武器不会受其狂乱效果影响。",
+        "Prestige Hunter mode: De Rol Le drops it, 1 in 64 for each player in the game. Only a player who wins the roll sees the drop. Rare boosts do not change it.": "声望猎人模式：由迪·洛尔·雷掉落，每位玩家概率为1/64。只有判定成功的玩家能看到掉落物。稀有掉落加成对此无效。",
+        "Each enemy you defeat restores 2% of maximum TP. Battle units do not stack; only the strongest counts.": "每击败一名敌人，恢复最大TP的2%。战斗单元效果不叠加，只生效最高的一项。",
+        "Each enemy you defeat restores 1% of maximum TP. Battle units do not stack; only the strongest counts.": "每击败一名敌人，恢复最大TP的1%。战斗单元效果不叠加，只生效最高的一项。",
+        "Each enemy you defeat restores 3% of maximum TP. Battle units do not stack; only the strongest counts.": "每击败一名敌人，恢复最大TP的3%。战斗单元效果不叠加，只生效最高的一项。",
+        "Each enemy you defeat restores 5% of maximum TP. Battle units do not stack; only the strongest counts.": "每击败一名敌人，恢复最大TP的5%。战斗单元效果不叠加，只生效最高的一项。",
+        "Newmans only: HUnewearl, FOnewm and FOnewearl can equip it.": "仅新人类可装备：HUnewearl、FOnewm和FOnewearl。",
+        "With a claw or twin claws equipped, techniques cost 25% less TP and ATA goes up by 15.": "装备爪或双爪时，法术消耗的TP减少25%，命中提高15。",
+        "Wearing more than one does not stack.": "同时装备多个不会叠加效果。",
+        "Android only. Recovers 1 TP every second.": "仅机器人可装备。每秒恢复1点TP。",
+        "Techniques deal 10% more damage.": "法术伤害提高10%。",
+        "During War Cry, damage does not make you flinch or knock you down. Damage and death remain possible.": "战吼期间，受到攻击不会硬直或被击倒，但仍会受到伤害，也仍可能死亡。",
+        "Any enemy or box can drop it in normal and solo games, on every difficulty: 1 in 48,000.": "任意难度的普通模式或单人模式中，任何敌人或箱子均有可能掉落，概率为1/48,000。",
+        "Equip the weapon at +10, wear the listed gear, then use Archived Synapse from your item menu. The weapon becomes that Force's signature weapon.": "将武器强化至+10并穿戴指定装备，然后从物品菜单使用封存突触。该武器会变为对应Force的专属武器。",
+        "FOmar: Crazy Galactis, with Benevolent Omamori, Centurion/Ability and Mother Garb+, becomes Master Galactis.": "FOmar：疯狂银河大师搭配慈爱御守、百夫长/能力和母亲的外套+，可变为银河大师。",
+        "FOmarl: Inferno Bazooka, with Benevolent Omamori and Smoking Plate+, becomes Coup De Grace.": "FOmarl：地狱火箭筒搭配慈爱御守和烟雾装甲+，可变为致命一击。",
+        "FOnewm: Summit Moon, with Three Seals and Mother Garb+, becomes Zero Cane.": "FOnewm：月之巅搭配三重封印和母亲的外套+，可变为零式手杖。",
+        "FOnewearl: Caduceus, with Rupika and Mother Garb+, becomes Eternal Psychodrive.": "FOnewearl：神谕杖搭配露碧卡和母亲的外套+，可变为永恒「意念」。",
+        "Percentages and hit are kept, and the new weapon starts at +0.": "百分比属性和命中值会保留，新武器从+0开始。",
+        "The weapon must be identified. With the wrong class, missing gear or a low grind, nothing is used up.": "武器必须已鉴定。若职业不符、装备不齐或强化等级不足，物品不会被消耗。",
+        "One is used each time. It can be traded.": "每次使用消耗一个。可以交易。",
+        "Polar Defense on Ultimate and Prestige: each clear box, 1 in 2,400 for each player.": "究极与声望难度的极地防卫：每个通关箱对每位玩家的概率为1/2,400。",
+        "Project C.A.R.D. Genesis: each clear box after the Dioscuri, 1 in 1,600 for each player who gets that box's item.": "《Project C.A.R.D. Genesis》：击败迪奥斯库里后，每个通关箱对获得该箱物品的每位玩家概率为1/1,600。",
+        "Used at Lise in the lobby, not from the Item Pack: each try raises an unequipped weapon by +1, up to +10. A try can fail; a failed try uses the grinder and the Meseta.": "在大厅找莉泽使用，不可从物品栏直接使用：每次尝试可将未装备武器的强化等级提高+1，最高+10。尝试可能失败；失败仍会消耗强化剂和美塞塔。",
+        "A Digrinder adds 10% to the chance of success.": "使用二重强化剂可使成功率提高10%。",
+        "Heals 60% of your maximum HP over 10 seconds instead of at once.": "不再立即恢复，而是在10秒内恢复最大HP的60%。",
+        "A new heal of the same kind replaces the one already running. Different kinds add up.": "同类治疗效果会覆盖当前生效的效果；不同种类的效果可以叠加。",
+        "Using it also unlocks \"Wedding March\" in your Soundtrack, the song list under your Mag, for your whole account.": "使用后还会为整个账号解锁曲目《婚礼进行曲》，可在玛古下方的曲目列表中找到。",
+        "Using it also unlocks \"Reunion System\" in your Soundtrack, the song list under your Mag, for your whole account.": "使用后还会为整个账号解锁曲目《重逢系统》，可在玛古下方的曲目列表中找到。",
+        "Using it also unlocks \"Pinnacles\" in your Soundtrack, the song list under your Mag, for your whole account.": "使用后还会为整个账号解锁曲目《巅峰》，可在玛古下方的曲目列表中找到。",
+        "Using it also unlocks \"Fight inside the Spaceship\" in your Soundtrack, the song list under your Mag, for your whole account.": "使用后还会为整个账号解锁曲目《宇宙船内战斗》，可在玛古下方的曲目列表中找到。",
+        "Using it also unlocks \"Day Light\" in your Soundtrack, the song list under your Mag, for your whole account.": "使用后还会为整个账号解锁曲目《日光》，可在玛古下方的曲目列表中找到。",
+        "Using it also unlocks \"Burning Rangers\" in your Soundtrack, the song list under your Mag, for your whole account.": "使用后还会为整个账号解锁曲目《燃烧游侠》，可在玛古下方的曲目列表中找到。",
+        "Using it also unlocks \"Open Your Heart\" in your Soundtrack, the song list under your Mag, for your whole account.": "使用后还会为整个账号解锁曲目《敞开心扉》，可在玛古下方的曲目列表中找到。",
+        "Using it also unlocks \"Live & Learn\" in your Soundtrack, the song list under your Mag, for your whole account.": "使用后还会为整个账号解锁曲目《活出精彩》，可在玛古下方的曲目列表中找到。",
+        "Using it also unlocks \"NiGHTS\" in your Soundtrack, the song list under your Mag, for your whole account.": "使用后还会为整个账号解锁曲目《NiGHTS》，可在玛古下方的曲目列表中找到。",
+        "Using it also unlocks \"Ending Theme (Piano ver.)\" in your Soundtrack, the song list under your Mag, for your whole account.": "使用后还会为整个账号解锁曲目《结局主题（钢琴版）》，可在玛古下方的曲目列表中找到。",
+        "Using it also unlocks \"Heart to Heart\" in your Soundtrack, the song list under your Mag, for your whole account.": "使用后还会为整个账号解锁曲目《心心相印》，可在玛古下方的曲目列表中找到。",
+        "Using it also unlocks \"Strange Blue\" in your Soundtrack, the song list under your Mag, for your whole account.": "使用后还会为整个账号解锁曲目《奇异的蓝》，可在玛古下方的曲目列表中找到。",
+        "Use it on an equipped regular mechgun at +10 as a Lv.125+ HUcaseal to make Edge Quolia.": "Lv.125以上的HUcaseal装备强化至+10的普通机枪时，对其使用，即可变为刃之库奥莉亚。",
+        "Use it on an equipped regular shot at +10 while wearing Quebbler Gear, as a Lv.125+ RAcast, to make Varl Artillery Mode.": "Lv.125以上的RAcast穿戴奎布勒装备并装备强化至+10的普通散弹枪时，对其使用，即可变为瓦尔炮击模式。",
+        "Heals 30% of your maximum HP over 10 seconds instead of at once.": "不再立即恢复，而是在10秒内恢复最大HP的30%。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"And... Fish Hits\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《还有……鱼上钩了》。唱片会被消耗。",
+        "Play the song from the Soundtrack row under your Mag. It replaces the game music everywhere until you stop it or log out, and fades out when you choose YES to Quit Game.": "从玛古下方的曲目栏播放歌曲。歌曲会替换游戏中的所有音乐，直到你停止播放或登出；选择“是”退出游戏时，歌曲会渐弱结束。",
+        "Once the song is unlocked, other copies of this disc show greyed out and cannot be used, and the Prize Counter no longer sells it to you.": "解锁歌曲后，其他同款唱片会显示为灰色且无法使用，奖品柜台也不再向你出售。",
+        "Buy it at the Prize Counter in Casino Voloyal (lobby 16) for 50 casino coins, in the Music Discs list. It is not sold again once your account has unlocked its song.": "可在沃洛亚尔赌场（大厅16）的奖品柜台“音乐唱片”列表中花费50枚赌场代币购买。账号解锁对应歌曲后，柜台不再出售该唱片。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Battle Mode 1\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《战斗模式1》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Battle Mode 2\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《战斗模式2》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Blue Stars\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《蓝色群星》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Burning Rangers\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《燃烧游侠》。唱片会被消耗。",
+        "DISK Vol.3 \"Burning Rangers\" unlocks the same song.": "音乐唱片Vol.3《燃烧游侠》也会解锁同一首歌曲。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Casino Voloyal\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《沃洛亚尔赌场》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Caves\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《洞窟》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Central Control Area\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《中央控制区》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Challenge Mode 1\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《挑战模式1》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Challenge Mode 2\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《挑战模式2》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Character Select\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《角色选择》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Christmas Lobby\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《圣诞大厅》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Clast Edge\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《克拉斯特之刃》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Crater Interior\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《陨石坑内部》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Crater Route\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《陨石坑路线》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Dark Falz's Lair\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《暗黑佛的巢穴》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Day Light\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《日光》。唱片会被消耗。",
+        "DISK Vol.2 \"Day Light\" unlocks the same song.": "音乐唱片Vol.2《日光》也会解锁同一首歌曲。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Dol Vaveer\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《多尔·瓦维尔》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Easter Lobby\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《复活节大厅》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Ending Theme (Piano ver.)\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《结局主题（钢琴版）》。唱片会被消耗。",
+        "DISK Vol.7 \"Ending Theme (Piano ver.)\" unlocks the same song.": "音乐唱片Vol.7《结局主题（钢琴版）》也会解锁同一首歌曲。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Episode I Ending\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《EP1结局》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Episode II Ending\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《EP2结局》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Episode II Opening\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《EP2开场》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Episode IV Ending\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《EP4结局》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Fight inside the Spaceship\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《宇宙船内战斗》。唱片会被消耗。",
+        "DISK Vol.12 \"Fight inside the Spaceship\" unlocks the same song.": "音乐唱片Vol.12《宇宙船内战斗》也会解锁同一首歌曲。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Forest\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《森林》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Giel Zohg\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《吉尔·佐格》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Gigant Mass\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《巨人之躯》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Halloween Lobby\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《万圣节大厅》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Heart to Heart\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《心心相印》。唱片会被消耗。",
+        "DISK Vol.8 \"Heart to Heart\" unlocks the same song.": "音乐唱片Vol.8《心心相印》也会解锁同一首歌曲。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Hunter's Guild\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《猎人公会》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Lab\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《实验室》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Live & Learn\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《活出精彩》。唱片会被消耗。",
+        "DISK Vol.5 \"Live & Learn\" unlocks the same song.": "音乐唱片Vol.5《活出精彩》也会解锁同一首歌曲。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Lobby\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《大厅》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Medical Center\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《医疗中心》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Mines\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《矿区》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Naked Sky\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《裸露天空》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"NiGHTS\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《NiGHTS》。唱片会被消耗。",
+        "DISK Vol.6 \"NiGHTS\" unlocks the same song.": "音乐唱片Vol.6《NiGHTS》也会解锁同一首歌曲。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Open Your Heart\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《敞开心扉》。唱片会被消耗。",
+        "DISK Vol.4 \"Open Your Heart\" unlocks the same song.": "音乐唱片Vol.4《敞开心扉》也会解锁同一首歌曲。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Opening\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《开场曲》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Pinnacles\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《巅峰》。唱片会被消耗。",
+        "DISK Vol.11 \"Pinnacles\" unlocks the same song.": "音乐唱片Vol.11《巅峰》也会解锁同一首歌曲。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Pioneer 2\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《先驱者2号》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Polar Defense 1\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《极地防卫1》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Polar Defense 2\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《极地防卫2》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Polar Rumblings\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《极地轰鸣》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Principal's Office\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《校长办公室》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Quest Theme 1\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《任务主题1》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Quest Theme 2\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《任务主题2》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Reunion System\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《重逢系统》。唱片会被消耗。",
+        "DISK Vol.10 \"Reunion System\" unlocks the same song.": "音乐唱片Vol.10《重逢系统》也会解锁同一首歌曲。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Ruins\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《遗迹》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Seabed\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《海底》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Shops\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《商店》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Strange Blue\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《奇异的蓝》。唱片会被消耗。",
+        "DISK Vol.9 \"Strange Blue\" unlocks the same song.": "音乐唱片Vol.9《奇异的蓝》也会解锁同一首歌曲。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Subterranean Desert\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《地下沙漠》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Title Theme\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《标题主题》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Tower of Caelum\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《卡埃卢姆之塔》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Valentine Lobby\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《情人节大厅》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"VR Spaceship\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《VR宇宙船》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"VR Temple\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《VR神殿》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"VR Training\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《VR训练》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Vs. Barba Ray\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《对战巴尔巴雷》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Vs. Dark Falz (Final Form)\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《对战暗黑佛（最终形态）》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Vs. Dark Falz\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《对战暗黑佛》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Vs. De Rol Le\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《对战迪·洛尔·雷》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Vs. Dragon\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《对战龙》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Vs. Gal Gryphon\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《对战伽尔·格里芬》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Vs. Gol Dragon\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《对战戈尔龙》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Vs. Olga Flow (Final Form)\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《对战奥尔加·弗洛（最终形态）》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Vs. Olga Flow\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《对战奥尔加·弗洛》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Vs. Saint-Milion (Final)\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《对战圣米利昂（最终形态）》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Vs. Saint-Milion\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《对战圣米利昂》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Vs. Vol Opt (Second Form)\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《对战波鲁欧普（第二形态）》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Vs. Vol Opt\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《对战波鲁欧普》。唱片会被消耗。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Wedding March\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《婚礼进行曲》。唱片会被消耗。",
+        "DISK Vol.1 \"Wedding March\" unlocks the same song.": "音乐唱片Vol.1《婚礼进行曲》也会解锁同一首歌曲。",
+        "Use it from your item menu, in a game or a lobby, to unlock the song \"Zarathustra\" for your whole account. The disc is used up.": "在游戏中或大厅内从物品菜单使用，可为整个账号解锁歌曲《查拉图斯特拉》。唱片会被消耗。",
+        "Paganini takes 4 for +1% or 20 for +5% to one attribute, up to 100%.": "帕加尼尼可消耗4个使一项属性提高1%，或消耗20个提高5%，属性最高可达100%。",
+        "Paganini takes 1 for +30% to one attribute, up to 100%.": "帕加尼尼可消耗1个使一项属性提高30%，属性最高可达100%。",
+        "Bound to your account: it moves between your characters, your bank and the Common Bank, but it cannot be traded, dropped, mailed, gifted or sold.": "绑定账号：可在账号角色、个人仓库和共用仓库之间转移，但不能交易、丢弃、邮寄、赠送或出售。",
+        "Heals 100% of maximum HP over 10 seconds for the whole party instead of at once.": "不再立即恢复，而是在10秒内为全队恢复各自最大HP的100%。",
+        "Resta heals over 10 seconds: 20% of maximum HP at Lv.1 up to 80% at Lv.30. Only its level counts, not MST.": "圣泉术改为在10秒内恢复HP：Lv.1恢复最大HP的20%，Lv.30恢复80%。效果只取决于技能等级，与精神值无关。",
+        "A FOmarl with the Giresta class mod casts Giresta instead: 100% at Lv.1 up to 150% at Lv.30, and it can overheal up to 50% extra HP.": "安装再生术职业模组的FOmarl会改为施放再生术：Lv.1恢复100%，Lv.30恢复150%，并可额外过量治疗最多50% HP。",
+        "A Trigrinder adds 20% to the chance of success.": "使用三重强化剂可使成功率提高20%。",
+        "Heals 100% of your maximum HP over 10 seconds instead of at once.": "不再立即恢复，而是在10秒内恢复最大HP的100%。",
+        "Use it on an equipped Laser at +10 with an Elenor Mag and D-PARTS ver3.00 equipped, as a Lv.125+ RAcaseal, to make Ult Memento.": "Lv.125以上的RAcaseal装备强化至+10的镭射枪、埃莉诺玛古和D-PARTS ver3.00时，对镭射枪使用，即可变为终极纪念。",
+        "Use it on an equipped regular rifle at +10 as a Lv.125+ RAmar to make Enfield.": "Lv.125以上的RAmar装备强化至+10的普通步枪时，对其使用，即可变为恩菲尔德。",
+        "Use it on an equipped regular handgun at +10 as a Lv.125+ RAmarl to make H44 Missouri.": "Lv.125以上的RAmarl装备强化至+10的普通手枪时，对其使用，即可变为H44密苏里。"
     },
     "unique": {
         "001000": [
@@ -1753,6 +2021,24 @@
                         "Rockets of one volley that reach the same enemy deal 100%, 50%, 25% and 12.5% damage, in the order they land."
                     ]
                 }
+            },
+            {
+                "name": "追踪齐射",
+                "type": "套装效果",
+                "description": [
+                    "装备巴兰兹装甲时：命中+20，伤害提升20%，且远距离攻击不再损失命中率。",
+                    "此时四枚火箭会追踪你瞄准的敌人，并优先分散攻击不同目标：先攻击锁定目标及其周围敌人；未锁定时则只追踪正前方的敌人。火箭最多飞行450单位，遇墙停止。",
+                    "同一轮齐射中命中同一敌人的火箭，按命中顺序分别造成100%、50%、25%和12.5%的伤害。"
+                ],
+                "source": {
+                    "name": "Homing volley",
+                    "type": "Set bonus",
+                    "description": [
+                        "With Baranz Cladding equipped: +20 ATA, 20% more damage, and no accuracy loss over distance.",
+                        "Its four rockets then home in on the enemies you aim at, spreading over different enemies first: your locked enemy and the enemies around it, or without a lock only enemies straight ahead. They fly up to 450 units and stop at walls.",
+                        "Rockets of one volley that reach the same enemy deal 100%, 50%, 25% and 12.5% damage, in the order they land."
+                    ]
+                }
             }
         ],
         "006D00": [
@@ -1921,6 +2207,24 @@
                         "With the Tellusis Mag: +40% attack speed, with or without the set."
                     ]
                 }
+            },
+            {
+                "name": "黄金之波",
+                "type": "独特特殊攻击",
+                "description": [
+                    "同时装备黄金多罗铠甲和黄金多罗盾牌时：挥剑动作与攻击距离变为剑类，剑刃长度增加至1.4倍并带有金色轮廓。",
+                    "装备该套装时，每次普通攻击或重攻击还会向前发射一道水平剑气。剑气可贯穿最多5名敌人，并击碎路径上的箱子，造成挥击伤害的一半；武器本身的挥击仍会命中。",
+                    "装备该套装时，特殊攻击消耗最大HP的15%（HP不高于该数值时无法使用），并以扇形发射五道黄金暗黑流波，伤害与暗黑流相同。"
+                ],
+                "source": {
+                    "name": "El Dorado waves",
+                    "type": "Unique special",
+                    "description": [
+                        "With El Dorado Armor and El Dorado Shield worn: sword motions and reach, and a blade 1.4 times longer with a gold outline.",
+                        "With the set, each normal or heavy swing also sends a flat sword beam forward. It pierces up to 5 enemies and boxes in its path for half the swing's damage, and the swing's own hit still lands.",
+                        "With the set, its special costs 15% of maximum HP (not usable at or below that) and fires five golden Dark Flow waves in a fan with Dark Flow's damage."
+                    ]
+                }
             }
         ],
         "00B000": [
@@ -2087,6 +2391,24 @@
                         "You cannot attack until both discs return, and the special cannot be used in a combo."
                     ]
                 }
+            },
+            {
+                "name": "手里剑投掷",
+                "type": "独特特殊攻击",
+                "description": [
+                    "特殊攻击会同时投出两枚圆盘。它们会在你周围120单位范围内追踪敌人，持续20秒；优先攻击你首先锁定的敌人，两枚圆盘会优先选择不同目标。附近没有敌人时会击碎箱子，随后返回。",
+                    "每枚圆盘命中造成普通攻击伤害的1.25倍，命中率与普通攻击相同；同一枚圆盘每隔0.5秒可再次命中同一敌人。",
+                    "两枚圆盘全部返回前无法攻击，且该特殊攻击不能接在连招中使用。"
+                ],
+                "source": {
+                    "name": "Chakram throw",
+                    "type": "Unique special",
+                    "description": [
+                        "Special throws both discs. They hunt enemies within 120 units of you for 20 seconds, the enemy you are locked on to first, each preferring a different enemy and breaking boxes when no enemy is near, then fly back.",
+                        "Each disc hit deals 1.25x normal-attack damage with normal-attack accuracy, and a disc can hit the same enemy again after 0.5 seconds.",
+                        "You cannot attack until both discs return, and the special cannot be used in a combo."
+                    ]
+                }
             }
         ],
         "00C001": [
@@ -2145,6 +2467,24 @@
                         "Hold Normal or Heavy for 1 second, then release: you spin three times in 0.8 seconds, firing 36 shots in a full circle while sliding up to 45 units forward. Each enemy or box within Handgun range takes at most one normal-attack hit per spin.",
                         "You can move and roll while charging. A tap of up to 0.2 seconds fires a normal shot, and releasing between 0.2 and 1 second cancels the charge.",
                         "Built-in +20% attack speed adds to attack-speed units. It has no special attack."
+                    ]
+                }
+            },
+            {
+                "name": "蓄力旋转扫射",
+                "type": "独特攻击",
+                "description": [
+                    "按住普通攻击或重攻击1秒后松开：角色会在0.8秒内旋转三圈，向整整一圈范围发射36发子弹，并向前滑行最多45单位。手枪射程内的每个敌人或箱子每圈最多受到一次普通攻击命中。",
+                    "蓄力时可以移动和翻滚。按住不超过0.2秒会发射普通射击；按住超过0.2秒但不足1秒后松开则取消蓄力。",
+                    "没有特殊攻击。"
+                ],
+                "source": {
+                    "name": "Charged spin sweep",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Hold Normal or Heavy for 1 second, then release: you spin three times in 0.8 seconds, firing 36 shots in a full circle while sliding up to 45 units forward. Each enemy or box within Handgun range takes at most one normal-attack hit per spin.",
+                        "You can move and roll while charging. A tap of up to 0.2 seconds fires a normal shot, and releasing between 0.2 and 1 second cancels the charge.",
+                        "It has no special attack."
                     ]
                 }
             }
@@ -2251,6 +2591,20 @@
                     "type": "Unique attacks",
                     "description": [
                         "Every attack fires three bullets, straight ahead and about 12 degrees to each side, out to 170 units, each aimed at its own target. Its photon parts and bullets glow in shifting rainbow colours."
+                    ]
+                }
+            },
+            {
+                "name": "三向齐射",
+                "type": "独特攻击",
+                "description": [
+                    "每次攻击发射三发子弹：一发直射，两发分别偏向左右约12度，射程为170单位；每发子弹各自瞄准锁定目标附近的一个目标。未锁定时，特殊攻击的子弹会自行选择目标，其他子弹则直线飞行。光子部件与子弹会呈现不断变化的彩虹色光芒。"
+                ],
+                "source": {
+                    "name": "Three-ray volley",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Every attack fires three bullets, straight ahead and about 12 degrees to each side, out to 170 units, each aimed at its own target near your lock-on target. Without a lock, special attack bullets pick their own targets and the others fly straight. Its photon parts and bullets glow in shifting rainbow colours."
                     ]
                 }
             }
@@ -2677,6 +3031,24 @@
                         "Each flame hit on an enemy restores 1 TP. With Trailblazer Symbol equipped: two flames."
                     ]
                 }
+            },
+            {
+                "name": "火焰伙伴",
+                "type": "独特特殊攻击",
+                "description": [
+                    "普通攻击和重攻击会发射火焰弹，火焰弹可贯穿敌人，每名敌人最多命中一次，分别造成普通攻击或重攻击伤害，并可击碎箱子。",
+                    "特殊攻击：0.5秒后，一团火焰会出现在你身旁并持续20秒；再次使用特殊攻击会重新计时。火焰会飞向你周围85单位内的敌人，优先攻击你锁定的目标；附近没有敌人时则攻击箱子。每0.4秒造成半次普通攻击的伤害。",
+                    "火焰每次命中敌人都会恢复1点TP。装备开拓者徽章时会出现两团火焰。"
+                ],
+                "source": {
+                    "name": "Flame companion",
+                    "type": "Unique special",
+                    "description": [
+                        "Normal and heavy attacks fire a flame shot that passes through enemies, hitting each once with normal or heavy attack power, and breaks boxes.",
+                        "Special: after 0.5 seconds a flame appears beside you for 20 seconds; using the special again restarts the time. It flies to an enemy within 85 units of you, the one you are locked on to first, or a box when no enemy is near, and hits it every 0.4 seconds for half a normal attack's damage.",
+                        "Each flame hit on an enemy restores 1 TP. With Trailblazer Symbol equipped: two flames."
+                    ]
+                }
             }
         ],
         "0102A6": [
@@ -2781,6 +3153,24 @@
                         "Each orb hit on an enemy restores 1 TP. With Trailblazer Symbol equipped: two orbs."
                     ]
                 }
+            },
+            {
+                "name": "光球伙伴",
+                "type": "独特特殊攻击",
+                "description": [
+                    "普通攻击和重攻击会发射与开拓者埃克苏西亚相同的贯穿火焰弹，伤害为其对应攻击的75%。",
+                    "特殊攻击：0.5秒后，一个发光光球会出现在你身旁，并持续存在，直到你切换区域、卸下武器或被击倒。光球每0.4秒攻击你周围85单位内的敌人，优先攻击你锁定的目标，造成半次普通攻击的伤害。",
+                    "光球每次命中敌人都会恢复1点TP。装备开拓者徽章时会出现两个光球。"
+                ],
+                "source": {
+                    "name": "Orb companion",
+                    "type": "Unique special",
+                    "description": [
+                        "Normal and heavy attacks fire the same piercing flame shots as Trailblazer Exousia, at 75% of their damage.",
+                        "Special: after 0.5 seconds a glowing orb appears beside you and stays until you change area, unequip the weapon or are knocked out. It hits an enemy within 85 units of you, the one you are locked on to first, every 0.4 seconds for half a normal attack's damage.",
+                        "Each orb hit on an enemy restores 1 TP. With Trailblazer Symbol equipped: two orbs."
+                    ]
+                }
             }
         ],
         "008C07": [
@@ -2875,6 +3265,30 @@
                         "The rocket explodes on the first enemy or box it touches, hitting up to 5 enemies or boxes in the blast.",
                         "The heavy attack is a charged shot that pushes you back.",
                         "Special attack: Charge Shot II. It fires two slower charged rockets that home like the others, and pushes you back. It costs no TP and cannot be chained from normal or heavy attacks.",
+                        "Each charged rocket pierces the first 2 enemies or boxes it touches, then explodes in a big blast that hits up to 5 more.",
+                        "On the way, each charged rocket sets off small explosions that hit up to 5 enemies or boxes."
+                    ]
+                }
+            },
+            {
+                "name": "蓄力射击II",
+                "type": "独特特殊攻击",
+                "description": [
+                    "普通攻击和重攻击会发射一枚火箭。火箭会追踪你锁定的敌人；未锁定时则直线飞行。",
+                    "火箭碰到首个敌人或箱子时爆炸，爆炸最多命中5名敌人或箱子。",
+                    "重攻击为蓄力射击，会将你向后推。",
+                    "特殊攻击：蓄力射击II。发射两枚飞行较慢的蓄力火箭，追踪锁定目标；未锁定时追踪最近的敌人，并将你向后推。此攻击不消耗TP，且不能接在普通攻击或重攻击之后。",
+                    "每枚蓄力火箭可贯穿最先接触的2名敌人或箱子，随后发生大型爆炸，最多再命中5个目标。",
+                    "飞行途中，每枚蓄力火箭还会引发小型爆炸，最多命中5名敌人或箱子。"
+                ],
+                "source": {
+                    "name": "Charge Shot II",
+                    "type": "Unique special",
+                    "description": [
+                        "Normal and heavy attacks fire one rocket. It homes in on the enemy you are locked on to, or flies straight ahead without a lock.",
+                        "The rocket explodes on the first enemy or box it touches, hitting up to 5 enemies or boxes in the blast.",
+                        "The heavy attack is a charged shot that pushes you back.",
+                        "Special attack: Charge Shot II. It fires two slower charged rockets that home in on the enemy you are locked on to, or else the nearest enemy, and pushes you back. It costs no TP and cannot be chained from normal or heavy attacks.",
                         "Each charged rocket pierces the first 2 enemies or boxes it touches, then explodes in a big blast that hits up to 5 more.",
                         "On the way, each charged rocket sets off small explosions that hit up to 5 enemies or boxes."
                     ]
@@ -3293,6 +3707,24 @@
                         "With Ogre/Power++ equipped: the weapon's hits deal 20% more damage, your attack techniques deal 10% more (its Rafoie blasts too), and each landed hit costs 0.5% of maximum TP instead of 1%. Ogre/Power and Ogre/Power+ do not count."
                     ]
                 }
+            },
+            {
+                "name": "鞭击与维维丹加",
+                "type": "独特攻击",
+                "description": [
+                    "普通攻击和重攻击会挥鞭攻击手枪射程内的一名敌人。每次命中还会触发Lv.20炎狱术，对爆炸范围内最多5名敌人造成其通常伤害的30%。",
+                    "每次命中消耗最大TP的1%（向上取整）。即使TP耗尽仍可攻击。",
+                    "特殊攻击：维维丹加的旋转终结技。鞭子挥击三次，每次攻击手枪射程内你周围最多5名敌人，造成普通攻击伤害的130%；每次命中都会分别触发炎狱术。特殊攻击后无法继续连招。"
+                ],
+                "source": {
+                    "name": "Whip and Vivi Danga",
+                    "type": "Unique attacks",
+                    "description": [
+                        "Normal and heavy attacks crack the whip at one enemy up to Handgun range. Each landed hit also sets off a Lv.20 Rafoie that deals 30% of its usual damage to up to 5 enemies in the blast.",
+                        "Each landed hit costs 1% of maximum TP, rounded up. You can still attack with no TP.",
+                        "Special: the spinning finish of Vivi Danga. The whip cracks three times, and each crack hits up to 5 enemies around you within Handgun range at 130% of normal-attack power, each landed hit with its own Rafoie. Nothing follows the special in a combo."
+                    ]
+                }
             }
         ],
         "0102AB": [
@@ -3361,6 +3793,24 @@
                     "type": "Set bonus",
                     "description": [
                         "With POKIAKI equipped, POKIAKI's hits deal 50% more damage and its attacks, the special included, run twice as fast.",
+                        "Each kill with POKIAKI adds 5% POKIAKI damage, up to 6 stacks (30%). Every kill resets the stacks to 30 seconds.",
+                        "With Murderer's Gleam also equipped, POKIAKI gains its full-set bonus."
+                    ]
+                }
+            },
+            {
+                "name": "POKIAKI套装",
+                "type": "套装效果",
+                "description": [
+                    "装备POKIAKI时，POKIAKI造成的伤害提高50%。",
+                    "每次使用POKIAKI击杀敌人，POKIAKI伤害提高5%，最多叠加6层（共30%）。每次击杀都会将层数持续时间重置为30秒。",
+                    "同时装备杀手之光时，POKIAKI会获得完整套装效果。"
+                ],
+                "source": {
+                    "name": "POKIAKI set",
+                    "type": "Set bonus",
+                    "description": [
+                        "With POKIAKI equipped, POKIAKI's hits deal 50% more damage.",
                         "Each kill with POKIAKI adds 5% POKIAKI damage, up to 6 stacks (30%). Every kill resets the stacks to 30 seconds.",
                         "With Murderer's Gleam also equipped, POKIAKI gains its full-set bonus."
                     ]
@@ -3469,6 +3919,20 @@
                         "Use it on an equipped Partisan +35, Halbert +30, Glaive +25, Berdys +20 or Gungnir +10 (or higher) to turn it into Pollux Gungnir. Percentages carry over; grind and special reset."
                     ]
                 }
+            },
+            {
+                "name": "长枪转换",
+                "type": "独特效果",
+                "description": [
+                    "对已装备且强化至+10的长刀使用，可将其转换为波吕克斯长枪。百分比属性会保留；强化等级和特殊攻击会重置。"
+                ],
+                "source": {
+                    "name": "Gungnir conversion",
+                    "type": "Unique effect",
+                    "description": [
+                        "Use it on an equipped Partisan, Halbert, Glaive, Berdys or Gungnir at +10 to turn it into Pollux Gungnir. Percentages carry over; grind and special reset."
+                    ]
+                }
             }
         ],
         "008C0F": [
@@ -3517,6 +3981,20 @@
                     "type": "Unique effect",
                     "description": [
                         "Use it on an equipped Shot +20, Spread +20, Cannon +15, Launcher +15 or Arms +10 (or higher) to turn it into Castor Arms. Percentages carry over; grind and special reset."
+                    ]
+                }
+            },
+            {
+                "name": "枪械转换",
+                "type": "独特效果",
+                "description": [
+                    "对已装备且强化至+10的散弹枪使用，可将其转换为卡斯托多管枪。百分比属性会保留；强化等级和特殊攻击会重置。"
+                ],
+                "source": {
+                    "name": "Arms conversion",
+                    "type": "Unique effect",
+                    "description": [
+                        "Use it on an equipped Shot, Spread, Cannon, Launcher or Arms at +10 to turn it into Castor Arms. Percentages carry over; grind and special reset."
                     ]
                 }
             }
@@ -4018,27 +4496,27 @@
         "nodes": {
             "0": {
                 "name": "攻击力上限",
-                "text": "攻击力上限 +50 / +100 / +150。\n基础攻击力 +25 / +50 / +75。"
+                "text": "攻击力上限 +50 / +100 / +150。\r\n基础攻击力 +25 / +50 / +75。"
             },
             "1": {
                 "name": "防御力上限",
-                "text": "防御力上限 +10 / +20 / +30。\n基础防御力 +5 / +10 / +20。"
+                "text": "防御力上限 +10 / +20 / +30。\r\n基础防御力 +5 / +10 / +20。"
             },
             "2": {
                 "name": "命中力上限",
-                "text": "命中力上限 +2 / +4 / +6。\n基础命中力 +2 / +4 / +6。"
+                "text": "命中力上限 +2 / +4 / +6。\r\n基础命中力 +2 / +4 / +6。"
             },
             "3": {
                 "name": "精神力上限",
-                "text": "精神力上限 +50 / +100 / +150。\n基础精神力 +25 / +50 / +75。"
+                "text": "精神力上限 +50 / +100 / +150。\r\n基础精神力 +25 / +50 / +75。"
             },
             "4": {
                 "name": "回避力上限",
-                "text": "回避力上限 +50 / +100 / +150。\n基础回避力 +25 / +50 / +75。"
+                "text": "回避力上限 +50 / +100 / +150。\r\n基础回避力 +25 / +50 / +75。"
             },
             "5": {
                 "name": "战吼强化",
-                "text": "战吼的最终伤害提高\n+2% / +4% / +6%。"
+                "text": "战吼的最终伤害提高\r\n+2% / +4% / +6%。"
             },
             "6": {
                 "name": "精准防御反击",
@@ -4050,43 +4528,43 @@
             },
             "8": {
                 "name": "钢铁意志",
-                "text": "受到致命伤害时以 1 点 HP 存活。\n获得 15 秒无敌。\n每 300 秒可触发一次。"
+                "text": "受到致命伤害时以 1 点 HP 存活。\r\n获得 15 秒无敌。\r\n每 300 秒可触发一次。"
             },
             "9": {
                 "name": "翻滚精通",
-                "text": "翻滚冷却时间降低 0.3 / 0.6 / 1 秒。\n在回避力加成后计算，最低为 0.5 秒。\n技能插件不会影响闪避冷却。"
+                "text": "翻滚冷却时间降低 0.3 / 0.6 / 1 秒。\r\n在回避力加成后计算，最低为 0.5 秒。\r\n技能插件不会影响闪避冷却。"
             },
             "10": {
                 "name": "弱化爆发",
-                "text": "弱化爆发范围提高 10% / 20% / 30%。\n可与弱化附加插件叠加。"
+                "text": "弱化爆发范围提高 10% / 20% / 30%。\r\n可与弱化附加插件叠加。"
             },
             "11": {
                 "name": "陷阱技巧",
-                "text": "仅限机器人枪手。\n放置陷阱可使弱化冷却时间缩短 1 秒。"
+                "text": "仅限机器人枪手。\r\n放置陷阱可使弱化冷却时间缩短 1 秒。"
             },
             "12": {
                 "name": "漩涡改造",
-                "text": "弱化会将可移动敌人向内牵引。\n首领和固定不动的敌人不受牵引影响。"
+                "text": "弱化会将可移动敌人向内牵引。\r\n首领和固定不动的敌人不受牵引影响。"
             },
             "13": {
                 "name": "幻影闪避精通",
-                "text": "幻影闪避基础冷却为 5 秒；回避力达到 1500 时为 1 秒。\n精通效果再降低 0.3 / 0.6 / 1 秒。\n最终冷却最低为 1 秒。\n技能插件不会影响闪避冷却。"
+                "text": "幻影闪避基础冷却为 5 秒；回避力达到 1500 时为 1 秒。\r\n精通效果再降低 0.3 / 0.6 / 1 秒。\r\n最终冷却最低为 1 秒。\r\n技能插件不会影响闪避冷却。"
             },
             "14": {
                 "name": "幻影闪避距离",
-                "text": "幻影闪避移动距离提高\n+10% / +20% / +30%。"
+                "text": "幻影闪避移动距离提高\r\n+10% / +20% / +30%。"
             },
             "15": {
                 "name": "强攻强体风格",
-                "text": "施放强攻术或强体术时，会免费施放另一个术法，等级与已学习等级相同。\n未学习的术法不会施放。"
+                "text": "施放强攻术或强体术时，会免费施放另一个术法，等级与已学习等级相同。\r\n未学习的术法不会施放。"
             },
             "16": {
                 "name": "弱化风格",
-                "text": "施放降攻术或降防术时，会免费施放另一个术法，等级与已学习等级相同。\n未学习的术法不会施放。"
+                "text": "施放降攻术或降防术时，会免费施放另一个术法，等级与已学习等级相同。\r\n未学习的术法不会施放。"
             },
             "17": {
                 "name": "治疗风格",
-                "text": "施放圣泉术或状态术时，会免费施放另一个术法，等级与已学习等级相同。\n未学习的术法不会施放。"
+                "text": "施放圣泉术或状态术时，会免费施放另一个术法，等级与已学习等级相同。\r\n未学习的术法不会施放。"
             },
             "18": {
                 "name": "元素穿透圣光风格",
@@ -4094,11 +4572,11 @@
             },
             "19": {
                 "name": "元素穿透死咒风格",
-                "text": "元素穿透期间，死咒术可穿透并造成基础精神力伤害。\n即死触发概率保持不变。"
+                "text": "元素穿透期间，死咒术可穿透并造成基础精神力伤害。\r\n即死触发概率保持不变。"
             },
             "20": {
                 "name": "元素穿透 PB 充能",
-                "text": "元素穿透期间，每 0.1 秒增加 0.25% PB。\nPB 充能强化会使该速度翻倍。\nPB 能量不会超过 100%。"
+                "text": "元素穿透期间，每 0.1 秒增加 0.25% PB。\r\nPB 充能强化会使该速度翻倍。\r\nPB 能量不会超过 100%。"
             },
             "21": {
                 "name": "吸血打击",
@@ -4110,7 +4588,7 @@
             },
             "23": {
                 "name": "精准防御冲刺",
-                "text": "在 0.3 秒内双击 RT 可翻滚。\n前 0.2 秒处于无敌状态。\n按住 RT 可冲刺，速度为翻滚速度的 90%。\n松开按键停止。冷却时间：1.5 秒。"
+                "text": "在 0.3 秒内双击 RT 可翻滚。\r\n前 0.2 秒处于无敌状态。\r\n按住 RT 可冲刺，速度为翻滚速度的 90%。\r\n松开按键停止。冷却时间：1.5 秒。"
             },
             "24": {
                 "name": "流体补给",
@@ -4122,71 +4600,71 @@
             },
             "26": {
                 "name": "潜行模式",
-                "text": "弱化可使非首领敌人无法发现你，持续 7 秒。\n攻击不会打破隐匿状态。"
+                "text": "弱化可使非首领敌人无法发现你，持续 7 秒。\r\n攻击不会打破隐匿状态。"
             },
             "27": {
                 "name": "陷阱盛宴",
-                "text": "陷阱冷却时间减半。伤害陷阱威力为 28%，无视 50% 抗性并可攻击首领及其部位。\n首领受到的最终伤害降低 60%。\n弱化恢复 30 TP。"
+                "text": "陷阱冷却时间减半。伤害陷阱威力为 28%，无视 50% 抗性并可攻击首领及其部位。\r\n首领受到的最终伤害降低 60%。\r\n弱化恢复 30 TP。"
             },
             "34": {
                 "name": "绝对战吼",
-                "text": "战吼期间，格挡可降低固定伤害。\n精准防御时机正确时，还可完全抵消固定伤害。"
+                "text": "战吼期间，格挡可降低固定伤害。\r\n精准防御时机正确时，还可完全抵消固定伤害。"
             },
             "35": {
                 "name": "装备锁定",
-                "text": "防止敌人强制卸下你的装备。\n你仍可自行更换装备。"
+                "text": "防止敌人强制卸下你的装备。\r\n你仍可自行更换装备。"
             },
             "36": {
                 "name": "美塞塔吸取",
-                "text": "自动拾取房间内敌人或箱子掉落的美塞塔。\n超过钱包上限的部分会留在地面。"
+                "text": "自动拾取房间内敌人或箱子掉落的美塞塔。\r\n超过钱包上限的部分会留在地面。"
             },
             "37": {
                 "name": "磨刀石吸取",
-                "text": "自动拾取磨刀石。\n敌人或箱子掉落会依次存入公共仓库和角色仓库。\n两处仓库都满时，物品会留在地面。"
+                "text": "自动拾取磨刀石。\r\n敌人或箱子掉落会依次存入公共仓库和角色仓库。\r\n两处仓库都满时，物品会留在地面。"
             },
             "38": {
                 "name": "能力材料吸取",
-                "text": "自动拾取能力材料。\n敌人或箱子掉落会依次存入公共仓库和角色仓库。\n两处仓库都满时，物品会留在地面。"
+                "text": "自动拾取能力材料。\r\n敌人或箱子掉落会依次存入公共仓库和角色仓库。\r\n两处仓库都满时，物品会留在地面。"
             },
             "39": {
                 "name": "光子掉落吸取",
-                "text": "自动拾取光子掉落。\n敌人或箱子掉落会依次存入公共仓库和角色仓库。\n两处仓库都满时，物品会留在地面。"
+                "text": "自动拾取光子掉落。\r\n敌人或箱子掉落会依次存入公共仓库和角色仓库。\r\n两处仓库都满时，物品会留在地面。"
             },
             "40": {
                 "name": "光子碎片吸取",
-                "text": "自动拾取光子碎片。\n敌人或箱子掉落会依次存入公共仓库和角色仓库。\n两处仓库都满时，物品会留在地面。"
+                "text": "自动拾取光子碎片。\r\n敌人或箱子掉落会依次存入公共仓库和角色仓库。\r\n两处仓库都满时，物品会留在地面。"
             },
             "41": {
                 "name": "光子结晶吸取",
-                "text": "自动拾取光子结晶。\n敌人或箱子掉落会依次存入公共仓库和角色仓库。\n两处仓库都满时，物品会留在地面。"
+                "text": "自动拾取光子结晶。\r\n敌人或箱子掉落会依次存入公共仓库和角色仓库。\r\n两处仓库都满时，物品会留在地面。"
             },
             "42": {
                 "name": "玛古喂养装置吸取",
-                "text": "自动拾取玛古喂养装置。\n敌人或箱子掉落会依次存入公共仓库和角色仓库。\n两处仓库都满时，物品会留在地面。"
+                "text": "自动拾取玛古喂养装置。\r\n敌人或箱子掉落会依次存入公共仓库和角色仓库。\r\n两处仓库都满时，物品会留在地面。"
             },
             "43": {
                 "name": "道具扫描仪",
-                "text": "查看附近掉落道具的属性。\n购买后可随时开启或关闭。"
+                "text": "查看附近掉落道具的属性。\r\n购买后可随时开启或关闭。"
             },
             "44": {
                 "name": "短杖强化",
-                "text": "短杖攻击速度提高 60%。\n替代攻击速度插件加成，不与其叠加。"
+                "text": "短杖攻击速度提高 60%。\r\n替代攻击速度插件加成，不与其叠加。"
             },
             "45": {
                 "name": "长杖强化",
-                "text": "长杖攻击速度提高 60%。\n替代攻击速度插件加成，不与其叠加。"
+                "text": "长杖攻击速度提高 60%。\r\n替代攻击速度插件加成，不与其叠加。"
             },
             "46": {
                 "name": "魔杖强化",
-                "text": "魔杖攻击速度提高 60%。\n替代攻击速度插件加成，不与其叠加。"
+                "text": "魔杖攻击速度提高 60%。\r\n替代攻击速度插件加成，不与其叠加。"
             },
             "47": {
                 "name": "卡片强化",
-                "text": "卡片攻击速度提高 60%。\n替代攻击速度插件加成，不与其叠加。"
+                "text": "卡片攻击速度提高 60%。\r\n替代攻击速度插件加成，不与其叠加。"
             },
             "48": {
                 "name": "武器协同",
-                "text": "使用短杖、长杖、魔杖或卡片攻击恢复 TP 时，每次恢复会使元素穿透冷却缩短 0.1 秒。\nTP 满时无效。"
+                "text": "使用短杖、长杖、魔杖或卡片攻击恢复 TP 时，每次恢复会使元素穿透冷却缩短 0.1 秒。\r\nTP 满时无效。"
             },
             "49": {
                 "name": "同步支援",
@@ -4194,7 +4672,7 @@
             },
             "50": {
                 "name": "攻击转换",
-                "text": "光子爆发伤害按总攻击力计算。\n保留同步率和 IQ 加成。\n可随时开启或关闭。"
+                "text": "光子爆发伤害按总攻击力计算。\r\n保留同步率和 IQ 加成。\r\n可随时开启或关闭。"
             },
             "51": {
                 "name": "抗性穿透",
@@ -4218,31 +4696,31 @@
             },
             "56": {
                 "name": "迦拉风暴",
-                "text": "迦拉会使附近敌人陷入电麻。\n范围等同于 Lv.20 降攻术 / 降防术。"
+                "text": "迦拉会使附近敌人陷入电麻。\r\n范围等同于 Lv.20 降攻术 / 降防术。"
             },
             "57": {
                 "name": "皮拉混乱",
-                "text": "皮拉会使附近敌人陷入混乱。\n范围等同于 Lv.20 降攻术 / 降防术。"
+                "text": "皮拉会使附近敌人陷入混乱。\r\n范围等同于 Lv.20 降攻术 / 降防术。"
             },
             "58": {
                 "name": "莱拉医疗",
-                "text": "莱拉还会施放 Lv.7 状态术和复活术。\n被光子爆发波及的玩家会持续 30 秒，每 0.05 秒恢复 1 TP。"
+                "text": "莱拉还会施放 Lv.7 状态术和复活术。\r\n被光子爆发波及的玩家会持续 30 秒，每 0.05 秒恢复 1 TP。"
             },
             "59": {
                 "name": "米尤拉降攻降防",
-                "text": "米尤拉还会对附近敌人施放 Lv.20 降攻术和降防术。\n范围等同于 Lv.20 降攻术 / 降防术。"
+                "text": "米尤拉还会对附近敌人施放 Lv.20 降攻术和降防术。\r\n范围等同于 Lv.20 降攻术 / 降防术。"
             },
             "60": {
                 "name": "闪避穿行",
-                "text": "翻滚和幻影冲刺可以穿过敌人。\n墙壁和地形仍会阻挡移动。"
+                "text": "翻滚和幻影冲刺可以穿过敌人。\r\n墙壁和地形仍会阻挡移动。"
             },
             "61": {
                 "name": "防御保障",
-                "text": "成功精准防御后获得 1 / 2 / 3 秒无敌。\nLv.1：10 碎片\nLv.2：25 碎片\nLv.3：50 碎片。"
+                "text": "成功精准防御后获得 1 / 2 / 3 秒无敌。\r\nLv.1：10 碎片\r\nLv.2：25 碎片\r\nLv.3：50 碎片。"
             },
             "62": {
                 "name": "复活娃娃收集",
-                "text": "自动收集房间内敌人或箱子掉落的复活娃娃。\n先填满 3 个随身栏位，再依次存入公共仓库和角色仓库。"
+                "text": "自动收集房间内敌人或箱子掉落的复活娃娃。\r\n先填满 3 个随身栏位，再依次存入公共仓库和角色仓库。"
             },
             "63": {
                 "name": "复活娃娃自动补充",
@@ -4250,51 +4728,127 @@
             },
             "64": {
                 "name": "闪避安全",
-                "text": "延长翻滚开始时的无敌时间：\n+0.03 / 0.06 / 0.09 / 0.12 / 0.15 秒。\n战士需要先学习精准防御冲刺。"
+                "text": "延长翻滚开始时的无敌时间：\r\n+0.03 / 0.06 / 0.09 / 0.12 / 0.15 秒。\r\n战士需要先学习精准防御冲刺。"
             },
             "65": {
                 "name": "经验值强化",
-                "text": "该角色获得的经验值提高：\n+20% / +40% / +60% / +80% / +100%。"
+                "text": "该角色获得的经验值提高：\r\n+20% / +40% / +60% / +80% / +100%。"
             },
             "66": {
                 "name": "美塞塔强化",
-                "text": "该角色从掉落和任务奖励中获得的美塞塔提高：\n+20% / +40% / +60% / +80% / +100%。"
+                "text": "该角色从掉落和任务奖励中获得的美塞塔提高：\r\n+20% / +40% / +60% / +80% / +100%。"
             },
             "68": {
                 "name": "擦伤无效",
-                "text": "低于最大 HP 5% 的伤害会被完全抵消。\n固定伤害也适用。"
+                "text": "低于最大 HP 5% 的伤害会被完全抵消。\r\n固定伤害也适用。"
             },
             "69": {
                 "name": "群战突袭",
-                "text": "击败敌人后获得 5 / 8 / 10 秒无敌。\nLv.1：30 碎片\nLv.2：60 碎片\nLv.3：90 碎片。"
+                "text": "击败敌人后获得 5 / 8 / 10 秒无敌。\r\nLv.1：30 碎片\r\nLv.2：60 碎片\r\nLv.3：90 碎片。"
             },
             "70": {
                 "name": "群战毁灭者",
-                "text": "手持近战武器击败敌人时，敌人会爆炸并对周围造成重攻击伤害。\n伤害随总攻击力提高。\n适用于军刀、斧、长枪、剑、匕首、拳套、双刃、双剑、武士刀、爪和双爪。"
+                "text": "手持近战武器击败敌人时，敌人会爆炸并对周围造成重攻击伤害。\r\n伤害随总攻击力提高。\r\n适用于军刀、斧、长枪、剑、匕首、拳套、双刃、双剑、武士刀、爪和双爪。"
             },
             "71": {
                 "name": "闪避取消",
-                "text": "战吼期间，触发闪避不会再打断动作；被闪避的攻击仍会命中，但伤害降低 50%。\n需要先学习绝对战吼。"
+                "text": "战吼期间，触发闪避不会再打断动作；被闪避的攻击仍会命中，但伤害降低 50%。\r\n需要先学习绝对战吼。"
             },
             "72": {
                 "name": "火抗强化",
-                "text": "每级火抗 +10，最多 +50。\n每点抗性使燃烧触发概率和燃烧伤害各降低 1%（最多 50%）。\n抗性上限为 100。\nLv.1–2：5 / 10 碎片；Lv.3–5：15 / 20 / 25 碎片，且每级需要 1 个解火插件。"
+                "text": "每级火抗 +10，最多 +50。\r\n每点抗性使燃烧触发概率和燃烧伤害各降低 1%（最多 50%）。\r\n抗性上限为 100。\r\nLv.1–2：5 / 10 碎片；Lv.3–5：15 / 20 / 25 碎片，且每级需要 1 个解火插件。"
             },
             "73": {
                 "name": "冰抗强化",
-                "text": "每级冰抗 +10，最多 +50。\n每点抗性使冻结触发概率降低 1%。\n抗性上限为 100。\nLv.1–2：5 / 10 碎片；Lv.3–5：15 / 20 / 25 碎片，且每级需要 1 个解冻插件。"
+                "text": "每级冰抗 +10，最多 +50。\r\n每点抗性使冻结触发概率降低 1%。\r\n抗性上限为 100。\r\nLv.1–2：5 / 10 碎片；Lv.3–5：15 / 20 / 25 碎片，且每级需要 1 个解冻插件。"
             },
             "74": {
                 "name": "雷抗强化",
-                "text": "每级雷抗 +10，最多 +50。\n每点抗性使电麻和麻痹触发概率各降低 1%。\n抗性上限为 100。\nLv.1–2：5 / 10 碎片；Lv.3–5：15 / 20 / 25 碎片，且每级需要 1 个解麻插件。"
+                "text": "每级雷抗 +10，最多 +50。\r\n每点抗性使电麻和麻痹触发概率各降低 1%。\r\n抗性上限为 100。\r\nLv.1–2：5 / 10 碎片；Lv.3–5：15 / 20 / 25 碎片，且每级需要 1 个解麻插件。"
             },
             "75": {
                 "name": "光抗强化",
-                "text": "每级光抗 +10，最多 +50。\n每点抗性使混乱和缓速触发概率各降低 1%。\n抗性上限为 100。\nLv.1–2：5 / 10 碎片；Lv.3–5：15 / 20 / 25 碎片，且每级需要 1 个解混乱插件。"
+                "text": "每级光抗 +10，最多 +50。\r\n每点抗性使混乱和缓速触发概率各降低 1%。\r\n抗性上限为 100。\r\nLv.1–2：5 / 10 碎片；Lv.3–5：15 / 20 / 25 碎片，且每级需要 1 个解混乱插件。"
             },
             "76": {
                 "name": "暗抗强化",
-                "text": "每级暗抗 +10，最多 +50。\n即死攻击命中时不会死亡，而是保留相当于暗抗百分比的 HP。\n抗性上限为 100。\nLv.1–2：5 / 10 碎片；Lv.3–5：15 / 20 / 25 碎片，且每级需要 1 个解咒插件。"
+                "text": "每级暗抗 +10，最多 +50。\r\n即死攻击命中时不会死亡，而是保留相当于暗抗百分比的 HP。\r\n抗性上限为 100。\r\nLv.1–2：5 / 10 碎片；Lv.3–5：15 / 20 / 25 碎片，且每级需要 1 个解咒插件。"
+            },
+            "77": {
+                "name": "攻击速度",
+                "text": "攻击速度每级 +2%，\r\n最多 +10%。\r\n所有职业初始值均为 +10%。\r\n每次重生额外 +2%，\r\n最多 +20%。\r\nLv.1–5：10 / 20 / 30 /\r\n40 / 50 个碎片"
+            },
+            "78": {
+                "name": "施法速度",
+                "text": "施法速度每级 +2%，\r\n最多 +10%。法术蓄力和\r\n施放速度加快。\r\n所有职业初始值均为 +10%。\r\n每次重生额外 +2%，\r\n最多 +20%。\r\nLv.1–5：10 / 20 / 30 /\r\n40 / 50 个碎片"
+            },
+            "79": {
+                "name": "连锁触发",
+                "text": "投掷虚弱手雷后，\r\n自身开始连锁计数。\r\n枪械命中敌人时计数\r\n增加1，最多叠加至50。\r\n再次投掷虚弱手雷会\r\n结束连锁：连锁终结\r\n每层使伤害提高 +0.5%，\r\n持续10秒（50层 = +25%）。\r\n冷却时间30秒。"
+            },
+            "80": {
+                "name": "连锁终结回TP",
+                "text": "连锁终结会恢复\r\nTP。\r\n需要先解锁连锁触发。"
+            },
+            "81": {
+                "name": "连锁终结闪避",
+                "text": "每结束一层连锁，\r\n连锁触发的冷却时间\r\n缩短0.3秒，最多缩短\r\n15秒。\r\n需要先解锁连锁触发。"
+            },
+            "82": {
+                "name": "稳固姿态",
+                "text": "受到伤害减免达到\r\n35% / 30% / 25% 时才会\r\n被击倒（原为40%）。\r\nLv.1：10个碎片\r\nLv.2：25个碎片\r\nLv.3：50个碎片\r\n"
+            },
+            "83": {
+                "name": "再起",
+                "text": "成功防御或闪避后，\r\n受到的伤害降低\r\n15% / 30% / 45%，\r\n持续2秒。\r\nLv.1：10个碎片\r\nLv.2：25个碎片\r\nLv.3：50个碎片"
+            },
+            "84": {
+                "name": "勇气",
+                "text": "每次成功防御使伤害\r\n提高5%，持续60秒，\r\n最多叠加5次。"
+            },
+            "85": {
+                "name": "光子之舞",
+                "text": "成功防御或闪避后，\r\n你的下一次法术\r\n不消耗TP，施法速度\r\n加倍，无视敌人抗性，\r\n并造成双倍伤害。\r\n"
+            },
+            "86": {
+                "name": "巨神兵",
+                "text": "战吼最多可使所受\r\n伤害降低85%。\r\n战吼期间不会被\r\n任何效果冻结或减速。\r\n"
+            },
+            "87": {
+                "name": "闪避协议",
+                "text": "成功防御后，你会穿过\r\n敌人向后冲刺，并在\r\n身后立即设置冰冻陷阱。\r\n消耗的TP为冰冻陷阱的\r\n一半。之后10秒内：\r\n伤害加成 +15%。\r\n对受到异常状态影响的\r\n敌人获得额外 +20%\r\n伤害加成。\r\n"
+            },
+            "88": {
+                "name": "游侠节奏",
+                "text": "连续命中同一敌人会\r\n逐步提高伤害，最多\r\n增加 +15%。\r\n切换目标后加成重置。"
+            },
+            "89": {
+                "name": "战地医护",
+                "text": "你的圣泉术还会施放\r\n状态术。治疗到队友时，\r\n还会按你的技能等级\r\n施放强攻术和强体术。"
+            },
+            "90": {
+                "name": "爆破专家",
+                "text": "伤害陷阱无视敌人\r\n一半抗性，爆炸范围\r\n大幅扩大，且消耗\r\n20 TP。"
+            },
+            "91": {
+                "name": "虚弱子弹",
+                "text": "重攻击会标记敌人。\r\n全队对其造成的伤害\r\n提高 +8%，持续10秒。"
+            },
+            "92": {
+                "name": "武斗法师",
+                "text": "受到的伤害降低20%。\r\n装备近战武器后获得：\r\n+150攻击，+25命中。幻影\r\n冷却时间只需达到\r\n回避值的20%，即可\r\n获得完整效果。\r\n攻击时若敌人的攻击\r\n命中你，会自动招架，\r\n并在1秒内不受伤害。\r\n招架后伤害提高30%，\r\n持续10秒。"
+            },
+            "93": {
+                "name": "再生术",
+                "text": "圣泉术变为再生术。\r\n技能等级决定其在10秒\r\n内恢复100%至150% HP，\r\n最多可额外恢复50% HP。"
+            },
+            "94": {
+                "name": "过载施法",
+                "text": "按住施法键，直到\r\n施法完成，即可消耗\r\n双倍TP造成1.5倍伤害。"
+            },
+            "95": {
+                "name": "相位幻影",
+                "text": "使用幻影闪避后会留下\r\n残像，吸引敌人攻击，\r\n持续2秒。"
             }
         },
         "extraNodes": {
