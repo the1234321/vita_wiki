@@ -1826,7 +1826,48 @@
         "Heals 100% of your maximum HP over 10 seconds instead of at once.": "不再立即恢复，而是在10秒内恢复最大HP的100%。",
         "Use it on an equipped Laser at +10 with an Elenor Mag and D-PARTS ver3.00 equipped, as a Lv.125+ RAcaseal, to make Ult Memento.": "Lv.125以上的RAcaseal装备强化至+10的镭射枪、埃莉诺玛古和D-PARTS ver3.00时，对镭射枪使用，即可变为Ult的纪念品。",
         "Use it on an equipped regular rifle at +10 as a Lv.125+ RAmar to make Enfield.": "Lv.125以上的RAmar装备强化至+10的普通步枪时，对其使用，即可变为恩菲尔德。",
-        "Use it on an equipped regular handgun at +10 as a Lv.125+ RAmarl to make H44 Missouri.": "Lv.125以上的RAmarl装备强化至+10的普通手枪时，对其使用，即可变为H44 密苏里。"
+        "Use it on an equipped regular handgun at +10 as a Lv.125+ RAmarl to make H44 Missouri.": "Lv.125以上的RAmarl装备强化至+10的普通手枪时，对其使用，即可变为H44 密苏里。",
+        "Worn with POKIAKI or POKIAKI (True): +30% attack speed.": "与波基亚基或真·波基亚基同时装备时：攻击速度提高30%。",
+        "Worn together with the El Dorado Shield: this armor adds +90 DFP, +90 EVP and +5 ATA (the pair: +180 DFP, +180 EVP, +10 ATA), and the pair gives +15% technique damage.": "与黄金国之盾同时装备时：此铠甲提供防御力+90、回避力+90、命中率+5（成套时合计防御力+180、回避力+180、命中率+10），并使成套法术伤害提高15%。",
+        "Worn together with the El Dorado Armor: this shield adds +90 DFP, +90 EVP and +5 ATA (the pair: +180 DFP, +180 EVP, +10 ATA), and the pair gives +15% technique damage.": "与黄金国铠甲同时装备时：此盾牌提供防御力+90、回避力+90、命中率+5（成套时合计防御力+180、回避力+180、命中率+10），并使成套法术伤害提高15%。",
+        "Every kill while War Cry is on gives +2% damage, up to +10%, for 20 seconds. Each kill starts the 20 seconds again.": "战吼生效期间，每次击杀都会使伤害提高2%，最多提高10%，持续20秒。每次击杀都会重新开始计算这20秒。",
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 100 Prestige Points.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费100声望点数购买。",
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 110,000 Prestige Points. Up to 1 a week.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费110,000声望点数购买。每周限购1个。",
+        "A character can use up to 100 of them. Every class can use it, and it always gives its full +2.": "每名角色最多可使用100个。所有职业均可使用，且每次都会完整增加+2。",
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 600 Prestige Points. Up to 20 a week.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费600声望点数购买。每周限购20个。",
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 10 for 250 Prestige Points.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费250声望点数购买10个。",
+        "Heals over about 3 seconds instead of at once: 90% of your maximum HP on Normal, 80% on Hard, 70% on Very Hard, 66% on Ultimate and Prestige.": "不再立即恢复，而是在约3秒内恢复最大HP的一定比例：普通难度为90%，困难难度为80%，非常困难为70%，终极和声望猎人模式为66%。",
+        "Mates and Resta heal side by side, up to 8 of each at once.": "恢复期间可同时使用恢复剂或圣泉术，每种最多同时生效8次。",
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 25,000 Prestige Points.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费25,000声望点数购买。",
+        "Use it in a game: your own Legendary drops are 50% more likely for 2 hours of play.": "在游戏中使用后，接下来2小时游戏时间内，你个人获得传奇物品的概率提高50%。",
+        "The timer only runs while you are in a game, and it is kept when you log out. Using another one adds 2 more hours.": "计时器仅在游戏中运行，登出后会保留剩余时间。再次使用可额外延长2小时。",
+        "Only Legendaries are boosted. Other drops stay the same, and the Prestige gear keeps its own rates.": "此加成仅影响传奇物品。其他掉落率保持不变，声望装备仍按其自身掉落率计算。",
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 30,000 Prestige Points.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费30,000声望点数购买。",
+        "A character can use up to 50 of them. Every class can use it, and it always gives its full +2.": "每名角色最多可使用50个。所有职业均可使用，且每次都会完整增加+2。",
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 1,000 Prestige Points. Up to 10 a week.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费1,000声望点数购买。每周限购10个。",
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 8,000 Prestige Points. Up to 1 a week.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费8,000声望点数购买。每周限购1个。",
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 10 for 100 Prestige Points.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费100声望点数购买10个。",
+        "Heals over about 3 seconds instead of at once: 70% of your maximum HP on Normal, 60% on Hard, 50% on Very Hard, 33% on Ultimate and Prestige.": "不再立即恢复，而是在约3秒内恢复最大HP的一定比例：普通难度为70%，困难难度为60%，非常困难为50%，终极和声望猎人模式为33%。",
+        "Lise overclocks a 9, 10 or 11 star weapon at +10 with it. Pick the weapon in Weapon Grinding.": "使用后，莉丝会将一件强化至+10的9、10或11星武器超频。请在武器强化界面选择武器。",
+        "An overclocked weapon performs like a 12 star weapon of its kind, ATP included. Its special, its Hit and everything else stay its own.": "超频后的武器性能相当于同类型的12星武器，包括攻击力在内；特殊攻击、命中属性及其他属性均保持原样。",
+        "Its name turns light blue and it stays overclocked for good. A weapon can be overclocked once.": "武器名称会变为浅蓝色，且超频效果永久保留。每件武器只能超频一次。",
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 2,000 Prestige Points.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费2,000声望点数购买。",
+        "Works like an Overclock Code: Lise overclocks a 9, 10 or 11 star weapon at +10 with it.": "效果与超频代码相同：使用后，莉丝会将一件强化至+10的9、10或11星武器超频。",
+        "Lise uses an Overclock Code S before an Overclock Code.": "莉丝会优先使用超频代码 S，再使用超频代码。",
+        "Bound to your account: it cannot be traded.": "绑定账号：无法交易。",
+        "A gift with the December 2026 update: every account gets 2 in its Common Bank.": "作为2026年12月更新赠礼，每个账号的共用仓库中会获得2个。",
+        "Heals 50% of maximum HP at once for the whole party, then the rest over about 3 seconds, up to full HP.": "立即为全队恢复各自最大HP的50%，再在约3秒内逐渐恢复剩余HP，直至恢复满。",
+        "One Star Atomizer heals at a time: a new one replaces it. Mates and Resta keep healing beside it.": "同一时间只能生效一个星之粉；使用新的星之粉会替代当前效果。恢复剂和圣泉术仍可同时生效。",
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 15,000 Prestige Points. Up to 1 a week.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费15,000声望点数购买。每周限购1个。",
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 4,000 Prestige Points. Up to 2 a week.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费4,000声望点数购买。每周限购2个。",
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 7,500 Prestige Points. Up to 1 a week.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费7,500声望点数购买。每周限购1个。",
+        "A FOmarl with the Light Force class mod: hold the Grants button to open Gigrants Zero, a cross of light around you, for up to 20 seconds. You can walk while you hold it. Tap for a normal Grants.": "安装光之力职业模组的FOmarl：长按圣光术按键可施放Gigrants Zero，在自身周围展开十字形光场，最长持续20秒，期间可以移动。点按则施放普通圣光术。",
+        "It hits every enemy inside four times a second with Light damage, and confuses them. Bosses cannot be confused.": "每秒对范围内的所有敌人造成4次光属性伤害，并使其陷入混乱。首领不会陷入混乱。",
+        "Resta heals over about 3 seconds instead of at once, a little faster at higher levels: 20% of maximum HP at Lv.1 up to 80% at Lv.30. Only its level counts, not MST.": "圣泉术不再立即恢复，而是在约3秒内逐渐恢复HP；技能等级越高，恢复速度略快：Lv.1恢复最大HP的20%，Lv.30恢复80%。效果只取决于技能等级，与精神值无关。",
+        "A FOmarl with the Light Force class mod casts Giresta instead: 100% at Lv.1 up to 150% at Lv.30, and it can overheal up to 50% extra HP.": "安装光之力职业模组的FOmarl会改为施放再生术：Lv.1恢复100%，Lv.30恢复150%，并可额外过量治疗最多50% HP。",
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 5 for 500 Prestige Points.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费500声望点数购买5个。",
+        "Heals 100% of your maximum HP over about 2.5 seconds instead of at once.": "不再立即恢复，而是在约2.5秒内恢复最大HP的100%。",
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 6,000 Prestige Points. Up to 3 a week.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费6,000声望点数购买。每周限购3个。"
     },
     "unique": {
         "001000": [
@@ -4500,7 +4541,7 @@
             },
             "1": {
                 "name": "防御力上限",
-                "text": "防御力上限 +10 / +20 / +30。\r\n基础防御力 +5 / +10 / +20。"
+                "text": "防御力上限 +50 / +100 / +150。\r\n基础防御力 +5 / +10 / +20。"
             },
             "2": {
                 "name": "命中力上限",
@@ -4528,7 +4569,7 @@
             },
             "8": {
                 "name": "钢铁意志",
-                "text": "受到致命伤害时以 1 点 HP 存活。\r\n获得 15 秒无敌。\r\n每 300 秒可触发一次。"
+                "text": "受到致命伤害时会以 1 点 HP 存活。\r\n之后 15 秒内，敌人的攻击仍会命中，但不会造成伤害，因此你可以进行精准防御。\r\n每 300 秒可触发一次。"
             },
             "9": {
                 "name": "翻滚精通",
@@ -4540,7 +4581,7 @@
             },
             "11": {
                 "name": "陷阱技巧",
-                "text": "仅限机器人枪手。\r\n放置陷阱可使弱化冷却时间缩短 1 秒。"
+                "text": "仅限机器人枪手职业。\r\n放置陷阱可使弱化冷却时间缩短 1 秒。"
             },
             "12": {
                 "name": "漩涡改造",
@@ -4576,7 +4617,7 @@
             },
             "20": {
                 "name": "元素穿透 PB 充能",
-                "text": "元素穿透期间，每 0.1 秒增加 0.25% PB。\r\nPB 充能强化会使该速度翻倍。\r\nPB 能量不会超过 100%。"
+                "text": "元素穿透期间，PB 量表充能速度提高 40%。"
             },
             "21": {
                 "name": "吸血打击",
@@ -4592,11 +4633,11 @@
             },
             "24": {
                 "name": "流体补给",
-                "text": "TP 低于 30% 时，自动依次使用小、中、大恢复液，直到 TP 达到 30% 以上。"
+                "text": "TP 低于 30% 时，自动依次使用小ＴＰ回复液、中ＴＰ回复液和大ＴＰ回复液，直到 TP 达到 30% 或以上。"
             },
             "25": {
                 "name": "恢复道具补给",
-                "text": "HP 低于 30% 时，自动依次使用小、中、大恢复药，直到 HP 达到 30% 以上。"
+                "text": "HP 低于 30% 时，自动依次使用小ＨＰ回复液、中ＨＰ回复液和大ＨＰ回复液，直到 HP 达到 30% 或以上。"
             },
             "26": {
                 "name": "潜行模式",
@@ -4608,7 +4649,7 @@
             },
             "34": {
                 "name": "绝对战吼",
-                "text": "战吼期间，格挡可降低固定伤害。\r\n精准防御时机正确时，还可完全抵消固定伤害。"
+                "text": "战吼期间，格挡可降低固定伤害。精准防御时机正确时，还可完全抵消固定伤害。\r\n部分首领攻击仍可穿透格挡。"
             },
             "35": {
                 "name": "装备锁定",
@@ -4680,7 +4721,7 @@
             },
             "52": {
                 "name": "PB 充能强化",
-                "text": "光子爆发获得的充能翻倍。"
+                "text": "PB 量表充能速度提高 20%。"
             },
             "53": {
                 "name": "光子爆发后强化",
@@ -4704,7 +4745,7 @@
             },
             "58": {
                 "name": "莱拉医疗",
-                "text": "莱拉还会施放 Lv.7 状态术和复活术。\r\n被光子爆发波及的玩家会持续 30 秒，每 0.05 秒恢复 1 TP。"
+                "text": "莱拉还会施放 Lv.7 状态术和复活术。\r\n无论你和队友身处何处，持续 30 秒，每 0.05 秒恢复 1 TP。"
             },
             "59": {
                 "name": "米尤拉降攻降防",
@@ -4716,15 +4757,15 @@
             },
             "61": {
                 "name": "防御保障",
-                "text": "成功精准防御后获得 1 / 2 / 3 秒无敌。\r\nLv.1：10 碎片\r\nLv.2：25 碎片\r\nLv.3：50 碎片。"
+                "text": "成功精准防御后，接下来 1 / 2 / 3 秒内，攻击仍会命中，但不会造成伤害。\r\nLv.1：10 碎片\r\nLv.2：25 碎片\r\nLv.3：50 碎片。"
             },
             "62": {
                 "name": "复活娃娃收集",
-                "text": "自动收集房间内敌人或箱子掉落的复活娃娃。\r\n先填满 3 个随身栏位，再依次存入公共仓库和角色仓库。"
+                "text": "自动收集房间内敌人或箱子掉落的替身人偶。\r\n先填满 3 个随身栏位，再依次存入公共仓库和角色仓库。\r\n可切换开启或关闭。"
             },
             "63": {
                 "name": "复活娃娃自动补充",
-                "text": "进入先锋二号或研究所时，从角色仓库再到公共仓库补满 3 个复活娃娃栏位。"
+                "text": "进入先锋二号或研究所时，先从角色仓库、再从公共仓库补满 3 个替身人偶栏位。\r\n可切换开启或关闭。"
             },
             "64": {
                 "name": "闪避安全",
@@ -4744,7 +4785,7 @@
             },
             "69": {
                 "name": "群战突袭",
-                "text": "击败敌人后获得 5 / 8 / 10 秒无敌。\r\nLv.1：30 碎片\r\nLv.2：60 碎片\r\nLv.3：90 碎片。"
+                "text": "击败敌人后，接下来 5 / 8 / 10 秒内，攻击仍会命中，但不会造成伤害。\r\nLv.1：30 碎片\r\nLv.2：60 碎片\r\nLv.3：90 碎片。"
             },
             "70": {
                 "name": "群战毁灭者",
@@ -4772,7 +4813,7 @@
             },
             "76": {
                 "name": "暗抗强化",
-                "text": "每级暗抗 +10，最多 +50。\r\n即死攻击命中时不会死亡，而是保留相当于暗抗百分比的 HP。\r\n抗性上限为 100。\r\nLv.1–2：5 / 10 碎片；Lv.3–5：15 / 20 / 25 碎片，且每级需要 1 个解咒插件。"
+                "text": "每级暗抗 +10，最多 +50。\r\n即死攻击会造成相当于最大 HP 10% 的伤害；暗抗达到 100 时，伤害最多降低 80%。在声望猎人模式下，暗抗为 0 时即死攻击仍会击杀；暗抗为 100 时则造成一半 HP 的伤害。\r\n抗性上限为 100。\r\nLv.1–2：5 / 10 碎片；Lv.3–5：15 / 20 / 25 碎片，且每级需要 1 个解咒插件。"
             },
             "77": {
                 "name": "攻击速度",
@@ -4839,8 +4880,8 @@
                 "text": "受到的伤害降低20%。\r\n装备近战武器后获得：\r\n+150攻击，+25命中。幻影\r\n冷却时间只需达到\r\n回避值的20%，即可\r\n获得完整效果。\r\n攻击时若敌人的攻击\r\n命中你，会自动招架，\r\n并在1秒内不受伤害。\r\n招架后伤害提高30%，\r\n持续10秒。"
             },
             "93": {
-                "name": "再生术",
-                "text": "圣泉术变为再生术。\r\n技能等级决定其在10秒\r\n内恢复100%至150% HP，\r\n最多可额外恢复50% HP。"
+                "name": "光之力",
+                "text": "圣泉术变为再生术。技能等级决定其在 10 秒内恢复 100% 至 150% HP，最多可额外恢复 50% HP。\r\n长按圣光术按键可在自身周围展开 Gigrants Zero。点按则施放普通圣光术。"
             },
             "94": {
                 "name": "过载施法",
@@ -4849,6 +4890,10 @@
             "95": {
                 "name": "相位幻影",
                 "text": "使用幻影闪避后会留下\r\n残像，吸引敌人攻击，\r\n持续2秒。"
+            },
+            "96": {
+                "name": "闪避后冲刺",
+                "text": "闪避后，按住闪避键即可像战士冲刺一样继续冲刺 2 / 3 / 5 秒；回避力越高，冲刺速度越快。\r\nLv.1：5 碎片\r\nLv.2：10 碎片\r\nLv.3：20 碎片。"
             }
         },
         "extraNodes": {
