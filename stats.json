@@ -28,12 +28,12 @@
     "范围"    : "六项白字属性按游戏面板括号内数值展示；插件加成计入当前值及与上限的差值。",
     "命中单位": "ATA 内部表值是面板值的 10 倍；面板命中 = floor((内部白字 + 空手命中) / 10)。",
     "职业数据": "classes[].base200 是 200 级成长值；classes[].caps 是原始 0 转职业上限。",
-    "上限顺序": "原始职业上限为 0 时，仅在启用对应转生点数后开放该属性白字上限；其他属性上限 = 原始职业上限 + 三级技能树上限加成 + 对应转生点数 + 对应材料上限加成。ATA 的转生点数按面板命中换算；ATA 无材料加成。MIND MAG 可在白字上限外增加 CAST 的精神力。"
+    "上限顺序": "上限 = 原始职业上限 + 三级技能树上限加成 + 对应转生点数 + 固定的满额材料上限加成。满额材料加成按材料可用上限计算，不随实际吃药数量变化。转生点数和技能树不会给原始上限为 0 的属性开白字上限；CAST 的白字 MST 保持为 0，MIND MAG 可在白字上限外增加 CAST 的精神力。ATA 的转生点数按面板命中换算；ATA 无材料加成。"
   },
   "formulas"  : {
     "说明": "统计 ATP、DFP、MST、ATA、EVP、LCK。ATA 的内部角色表值为面板值的 10 倍。",
     "白字": "cap 大于 0 时，白字 = clamp(base200 + 能力药 + MAG + talentBase + 已启用的转生点数, 0, cap)；cap 为 0 时白字 = 0。CAST 的 MIND MAG 在白字封顶后加入最终值。",
-    "上限": "原始职业上限 + talentLevel × 每级技能树上限 + 已启用的转生点数 + min(材料数, materialMax) × materialGain。转生开关启用时按该属性 pointsMax 满点；ATA 点数乘 10 个内部单位以换算为 1 点面板命中。技能树启用时等级固定为 3，关闭时为 0；LCK 无技能树加成。",
+    "上限": "原始职业上限 + talentLevel × 每级技能树上限 + 已启用的转生点数 + materialMax × materialGain（固定满额材料加成，不随实际吃药数量变化）。转生开关启用时按该属性 pointsMax 满点；原始职业上限为 0 的属性不因技能树或转生点数而开放白字上限。ATA 点数乘 10 个内部单位以换算为 1 点面板命中。技能树启用时等级固定为 3，关闭时为 0；LCK 无技能树加成。",
     "面板值"  : "ATP = white + unarmedAtpMax；ATA = floor((white + unarmedAta) / 10)；其他属性 = white。",
     "能力药"  : "各材料数量相互独立：ATP、DFP、MST、EVP 各 100 颗，LCK 50 颗；每颗 +2。没有 ATA 命中药，ATA 由转生点数、MAG 和插件增加。",
     "MAG"     : "DEF→DFP、POW→ATP、DEX→ATA、MIND→MST；四项等级总和不超过 200。",
@@ -534,12 +534,12 @@
   "notesEn"   : [
     "Shows ATP, DFP, MST, ATA, EVP, and LCK at level 200; ATA is converted to the panel value using unarmed ATA.",
     "White stats combine base values, materials, MAG, and talent bonuses, and are limited by the stat cap.",
-    "Talents use the latest configured level-3 values and increase both base stats and caps. CAST white MST cap is 0 unless MST Rebirth Points are enabled.",
+    "Talents use the latest configured level-3 values and increase both base stats and caps. Stats whose original class cap is 0 remain at a 0 white-stat cap; CAST MST can still receive post-cap MIND MAG.",
     "Rebirth Points can be enabled independently for each stat; each point adds 1 stat point and 1 cap point. Maximums: ATP 500, DFP 300, ATA 50, MST 500, EVP 400, LCK 50. Material limits are independent: 100 each for ATP/DFP/MST/EVP and 50 for LCK; each material adds 2. There is no ATA material; ATA comes from Rebirth Points, MAG, and units. CAST cannot allocate Mind Materials. Total MAG level cannot exceed 200, and MIND MAG adds CAST MST after the white-stat cap.",
     "Gear modifiers are added after the white-stat cap and count toward the current value, gap, and overflow."
   ],
   "formula"   : {
-    "cap": "cap = original 0-rebirth class cap + level-3 talent cap bonus + enabled Rebirth Points + min(material count, independent material limit) × 2. With Rebirth Points enabled, the selected stat uses its full configured point maximum. ATA points use 10 internal units per panel point. MIND MAG adds CAST MST after the white-stat cap.",
+    "cap": "cap = original 0-rebirth class cap + level-3 talent cap bonus + enabled Rebirth Points + fixed full material allowance bonus (materialMax × 2). The material bonus is independent of the number used. With Rebirth Points enabled, the selected stat uses its full configured point maximum, except stats whose original class cap is 0. ATA points use 10 internal units per panel point. MIND MAG adds CAST MST after the white-stat cap.",
     "white": "If cap > 0: white = clamp(base200 + materials + MAG + talentBase, 0, cap). If cap = 0: white = 0. final = white + post-cap MAG + gear; gap = max(0, cap - final); overflow = max(0, final - cap).",
     "mag": "Mag等级 * rules.mag[k](DEF->dfp, POW->atp, DEX->ata, MIND->mst)",
     "materials": "Independent limits: 100 each for ATP/DFP/MST/EVP and 50 for LCK; +2 per material. There is no ATA material. CAST cannot allocate MST materials.",

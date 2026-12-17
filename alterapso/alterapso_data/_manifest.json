@@ -1,23 +1,9 @@
 {
  "site": "https://alterapso.com",
- "fetched_at": "2026-12-16T22:58:27+00:00",
+ "fetched_at": "2026-12-17T07:56:04+00:00",
  "glossary_version": "fc3ad86464a4",
  "items": 1337,
- "changed": [
-  "glossary-data/index.json",
-  "glossary-data/d0.json",
-  "glossary-data/d1.json",
-  "glossary-data/d2.json",
-  "glossary-data/d3.json",
-  "glossary-data/d4.json",
-  "glossary-data/d5.json",
-  "glossary-data/d6.json",
-  "glossary-data/d8.json",
-  "glossary-data/d9.json",
-  "glossary-data/da.json",
-  "glossary-data/dd.json",
-  "glossary-data/df.json"
- ],
+ "changed": [],
  "images": null,
  "files": [
   {

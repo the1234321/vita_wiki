@@ -113,7 +113,7 @@
         <section class="stats-panel stats-mag-panel"><header><div class="stats-card-title"><strong>MAG</strong><small id="mag-total"></small></div><button type="button" class="stats-clear" data-clear="mag">${tr('清零', 'Clear')}</button></header><div class="stats-adjust-list">${magControls}</div></section>
         <section class="stats-panel stats-gear-panel"><header><strong>${tr('插件加成', 'Unit bonuses')}</strong><button type="button" class="stats-clear" data-clear="gear">${tr('清空', 'Clear')}</button></header><div class="stats-gear-grid">${gearControls}</div></section>
       </div>
-      <details class="stats-notes"><summary>${tr('公式与资料说明', 'Formula and data notes')}</summary><ul>${data.notes.map((note, index) => `<li>${esc(language === 'cn' ? note : (data.notesEn?.[index] || note))}</li>`).join('')}</ul><p>${esc(language === 'cn' ? '属性上限 = 原始 0 转职业上限 + 三级技能树上限加成 + 已勾选属性的最高转生点数 + 材料数 × 2（材料数量不超过各自上限）。每个转生点数开关代表该属性已满点。' : data.formula.cap)}</p></details><p class="stats-message" id="stats-message" aria-live="polite"></p>
+      <details class="stats-notes"><summary>${tr('公式与资料说明', 'Formula and data notes')}</summary><ul>${data.notes.map((note, index) => `<li>${esc(language === 'cn' ? note : (data.notesEn?.[index] || note))}</li>`).join('')}</ul><p>${esc(language === 'cn' ? '属性上限 = 原始 0 转职业上限 + 三级技能树上限加成 + 已勾选属性的最高转生点数 + 固定的满额材料上限加成。吃药数量只影响当前属性，不改变上限；每个转生点数开关代表该属性已满点。' : data.formula.cap)}</p></details><p class="stats-message" id="stats-message" aria-live="polite"></p>
     </section>`;
     root.oninput = handleInput;
     root.onchange = handleChange;
@@ -130,6 +130,7 @@
     const character = data.classes.find(entry => entry.id === state.classId);
     const hideMstAdjustments = !(character?.caps.mst > 0);
     root.querySelector('[data-material-row="mst"]').hidden = hideMstAdjustments;
+    root.querySelector('[data-point-row="mst"]').hidden = hideMstAdjustments;
     root.querySelector('[data-config="classId"]').value = state.classId;
     root.querySelector('[data-config="talents"]').checked = state.talentsEnabled;
     root.querySelectorAll('[data-point]').forEach(input => { input.checked = state.pointsEnabled[input.dataset.point]; });
