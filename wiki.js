@@ -702,7 +702,10 @@
     state.skillCategory=selectedCategory?.id||'';
     const skills=selectedCategory&&Array.isArray(selectedCategory.items)?selectedCategory.items:[];
     skillTooltipEntries.clear();
-    const tabOrder=[...classes.filter(entry=>entry.id.startsWith('HU')),...classes.filter(entry=>entry.id.startsWith('RA')),...classes.filter(entry=>entry.id.startsWith('FO')),...sections.filter(entry=>!Number.isInteger(entry.classIndex))];
+    const preferredClassOrder=['HUmar','HUnewearl','HUcast','HUcaseal','RAmar','RAmarl','RAcast','RAcaseal','FOmarl','FOmar','FOnewm','FOnewearl'];
+    const orderedClasses=preferredClassOrder.map(id=>classes.find(entry=>entry.id===id)).filter(Boolean);
+    const orderedClassIds=new Set(orderedClasses.map(entry=>entry.id));
+    const tabOrder=[...orderedClasses,...classes.filter(entry=>!orderedClassIds.has(entry.id)),...sections.filter(entry=>!Number.isInteger(entry.classIndex))];
     const classTabs=tabOrder.map(entry=>{
       const label=bilingual(entry.name),isDoctor=Number.isInteger(entry.classIndex),icon=entry.id==='SHOP'?'✦':entry.id==='CASINO'?'♠':isDoctor?entry.id.slice(0,2):entry.id;
       const hint=typeof entry.hint==='string'?entry.hint:entry.hint?.[language]||entry.hint?.cn||'';

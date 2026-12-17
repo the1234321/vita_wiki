@@ -3,13 +3,15 @@
   const CALC = window.StatsCalculator;
   const STATS = CALC.STATS;
   const MATERIALS = ['atp', 'dfp', 'mst', 'evp', 'lck'];
+  const REBIRTH_STATS = ['atp', 'dfp', 'ata', 'mst', 'evp', 'lck'];
   const MAG = [['def', 'dfp', 'DEF'], ['pow', 'atp', 'POW'], ['dex', 'ata', 'DEX'], ['mind', 'mst', 'MIND']];
   const LABELS = { atp: ['ATP', '攻击力'], dfp: ['DFP', '防御力'], mst: ['MST', '精神力'], ata: ['ATA', '命中力'], evp: ['EVP', '回避力'], lck: ['LCK', '幸运'] };
   const GROUPS = { HU: ['战士', 'Hunters'], RA: ['枪手', 'Rangers'], FO: ['法师', 'Forces'] };
   const CLASS_ORDER = { HU: ['HUmar', 'HUnewearl', 'HUcast', 'HUcaseal'], RA: ['RAmar', 'RAmarl', 'RAcast', 'RAcaseal'], FO: ['FOmarl', 'FOmar', 'FOnewm', 'FOnewearl'] };
   const NICKNAMES = { HUmar:'废柴', HUnewearl:'花瓶', HUcast:'旦那', HUcaseal:'女忍', RAmar:'军哥', RAmarl:'军嫂', RAcast:'坦克', RAcaseal:'女仆', FOmar:'农夫', FOmarl:'人妻', FOnewm:'猴子', FOnewearl:'萝莉' };
   const state = {
-    classId: 'RAcast', rebirth: 0, talentsEnabled: true,
+    classId: 'RAcast', talentsEnabled: true,
+    pointsEnabled: { atp: false, dfp: false, ata: false, mst: false, evp: false, lck: false },
     materials: { atp: 0, dfp: 0, mst: 0, evp: 0, lck: 0 },
     mag: { atp: 0, dfp: 0, mst: 0, ata: 0 },
     units: Array(4).fill(''),
@@ -35,9 +37,7 @@
 
   function maxMaterials(stat) {
     if (!statAvailable(stat)) return 0;
-    const remaining = data.rules.materialTotal + data.rules.materialPerRebirth * state.rebirth
-      - MATERIALS.filter(key => key !== stat).reduce((sum, key) => sum + state.materials[key], 0);
-    return Math.max(0, remaining);
+    return Number(data.rules.materialMax?.[stat]) || 0;
   }
 
   function statAvailable(stat) {
@@ -99,21 +99,21 @@
 
   function renderPage() {
     const classControl = `<label class="stats-compact-field">${tr('职业', 'Class')}<select data-config="classId">${classOptions()}</select></label>`;
-    const rebirthControl = `<label class="stats-compact-field stats-rebirth-field">${tr('转生', 'Rebirth')}<select data-config="rebirth">${Array.from({ length: data.rules.rebirthMax + 1 }, (_, value) => `<option value="${value}" ${value === state.rebirth ? 'selected' : ''}>${value}${tr('转', '')}</option>`).join('')}</select></label>`;
     const talentControl = `<label class="stats-talent-toggle"><input type="checkbox" data-config="talents" ${state.talentsEnabled ? 'checked' : ''}><span>${tr('启用三级技能树', 'Enable Lv. 3 talents')}</span></label>`;
     const materials = MATERIALS.map(stat => `<label class="stats-adjust-item" data-material-row="${stat}"><span>${tr(({ atp:'攻击药',dfp:'防御药',mst:'精神药',evp:'回避药',lck:'幸运药' })[stat], ({ atp:'Power',dfp:'Defense',mst:'Mind',evp:'Evade',lck:'Luck' })[stat])}</span>${slider('materials', stat, state.materials[stat], maxMaterials(stat), `mat-${stat}`)}</label>`).join('');
+    const rebirthPoints = REBIRTH_STATS.map(stat => `<label class="stats-point-toggle stats-point-toggle--${stat}" data-point-row="${stat}"><input type="checkbox" data-point="${stat}" ${state.pointsEnabled[stat] ? 'checked' : ''}><span>${tr(({ atp:'转生攻击',dfp:'转生防御',ata:'转生命中',mst:'转生精神',evp:'转生回避',lck:'转生运气' })[stat], ({ atp:'Rebirth Attack',dfp:'Rebirth Defense',ata:'Rebirth Accuracy',mst:'Rebirth Mind',evp:'Rebirth Evasion',lck:'Rebirth Luck' })[stat])}</span><small>+${fmt(data.rules.pointsMax[stat])}</small></label>`).join('');
     const magControls = MAG.map(([key, stat, name]) => `<label class="stats-adjust-item"><span>${name}</span>${slider('mag', stat, state.mag[stat], maxMag(stat), `mag-${key}`)}</label>`).join('');
     const gearControls = state.units.map((id, slot) => `<label class="stats-gear-item"><span>${tr(`插件槽 ${slot + 1}`, `Unit slot ${slot + 1}`)}</span><select data-plugin="${slot}" aria-label="${tr(`插件槽 ${slot + 1}`, `Unit slot ${slot + 1}`)}">${pluginOptions(slot)}</select></label>`).join('');
 
     root.innerHTML = `<section class="stats-calculator">
-      <header class="stats-topbar"><div class="stats-global-controls">${classControl}${rebirthControl}${talentControl}</div></header>
+      <header class="stats-topbar"><div class="stats-global-controls">${classControl}${talentControl}<div class="stats-point-controls" role="group" aria-label="${tr('转生点数分配（共 1800 点）', 'Rebirth point allocation (1,800 total)')}">${rebirthPoints}</div></div></header>
       <div class="stats-same-screen">
         <section class="stats-panel stats-result-panel"><header><strong>${tr('六项属性（200级）', 'Stats (Level 200)')}</strong><small>${tr('插件加成已计入当前值与差值', 'Unit bonuses are included in the current value and gap')}</small></header><div class="stats-table-wrap"><table class="stats-table"><colgroup><col class="stats-label-column">${STATS.map(() => '<col class="stats-value-column">').join('')}</colgroup><thead><tr><th></th>${STATS.map(stat => `<th>${stat}<small>${label(stat)}</small></th>`).join('')}</tr></thead><tbody id="stats-rows"></tbody></table></div></section>
         <section class="stats-panel stats-material-panel"><header><div class="stats-card-title"><strong>${tr('常规能力药', 'Materials')}</strong><small id="mat-total"></small></div><button type="button" class="stats-clear" data-clear="materials">${tr('清零', 'Clear')}</button></header><div class="stats-adjust-list">${materials}</div></section>
         <section class="stats-panel stats-mag-panel"><header><div class="stats-card-title"><strong>MAG</strong><small id="mag-total"></small></div><button type="button" class="stats-clear" data-clear="mag">${tr('清零', 'Clear')}</button></header><div class="stats-adjust-list">${magControls}</div></section>
         <section class="stats-panel stats-gear-panel"><header><strong>${tr('插件加成', 'Unit bonuses')}</strong><button type="button" class="stats-clear" data-clear="gear">${tr('清空', 'Clear')}</button></header><div class="stats-gear-grid">${gearControls}</div></section>
       </div>
-      <details class="stats-notes"><summary>${tr('公式与资料说明', 'Formula and data notes')}</summary><ul>${data.notes.map((note, index) => `<li>${esc(language === 'cn' ? note : (data.notesEn?.[index] || note))}</li>`).join('')}</ul><p>${esc(language === 'cn' ? '初始白字上限为 0 时保持为 0；其他属性：最终上限 = floor(初始上限 × (1 + 5% × 转生次数)) + 三级技能树上限加成。CAST 的 MIND MAG 在白字封顶后加入最终精神力。' : data.formula.cap)}</p></details><p class="stats-message" id="stats-message" aria-live="polite"></p>
+      <details class="stats-notes"><summary>${tr('公式与资料说明', 'Formula and data notes')}</summary><ul>${data.notes.map((note, index) => `<li>${esc(language === 'cn' ? note : (data.notesEn?.[index] || note))}</li>`).join('')}</ul><p>${esc(language === 'cn' ? '属性上限 = 原始 0 转职业上限 + 三级技能树上限加成 + 已勾选属性的最高转生点数 + 材料数 × 2（材料数量不超过各自上限）。每个转生点数开关代表该属性已满点。' : data.formula.cap)}</p></details><p class="stats-message" id="stats-message" aria-live="polite"></p>
     </section>`;
     root.oninput = handleInput;
     root.onchange = handleChange;
@@ -122,14 +122,7 @@
   }
 
   function normalizeMaterials() {
-    const cap = data.rules.materialTotal + data.rules.materialPerRebirth * state.rebirth;
-    MATERIALS.forEach(stat => { state.materials[stat] = statAvailable(stat) ? CALC.clamp(Math.trunc(state.materials[stat]), 0, cap) : 0; });
-    let over = MATERIALS.reduce((sum, stat) => sum + state.materials[stat], 0) - cap;
-    for (const stat of [...MATERIALS].reverse()) {
-      const reduction = Math.min(Math.max(0, over), state.materials[stat]);
-      state.materials[stat] -= reduction;
-      over -= reduction;
-    }
+    MATERIALS.forEach(stat => { state.materials[stat] = statAvailable(stat) ? CALC.clamp(Math.trunc(state.materials[stat]), 0, maxMaterials(stat)) : 0; });
   }
 
   function update() {
@@ -137,10 +130,9 @@
     const character = data.classes.find(entry => entry.id === state.classId);
     const hideMstAdjustments = !(character?.caps.mst > 0);
     root.querySelector('[data-material-row="mst"]').hidden = hideMstAdjustments;
-    const rebirth = root.querySelector('[data-config="rebirth"]');
-    rebirth.value = state.rebirth;
     root.querySelector('[data-config="classId"]').value = state.classId;
     root.querySelector('[data-config="talents"]').checked = state.talentsEnabled;
+    root.querySelectorAll('[data-point]').forEach(input => { input.checked = state.pointsEnabled[input.dataset.point]; });
     root.querySelectorAll('[data-adjust]').forEach(input => {
       const [kind, stat] = input.dataset.adjust.split('.');
       input.value = state[kind][stat];
@@ -152,8 +144,9 @@
       if (state.units[slot] && !valid.has(state.units[slot])) state.units[slot] = '';
       select.innerHTML = pluginOptions(slot);
     });
-    const materialTotal = MATERIALS.reduce((sum, stat) => sum + state.materials[stat], 0);
-    const materialCap = data.rules.materialTotal + data.rules.materialPerRebirth * state.rebirth;
+    const availableMaterials = MATERIALS.filter(stat => statAvailable(stat));
+    const materialTotal = availableMaterials.reduce((sum, stat) => sum + state.materials[stat], 0);
+    const materialCap = availableMaterials.reduce((sum, stat) => sum + maxMaterials(stat), 0);
     const totalText = `${fmt(materialTotal)} / ${fmt(materialCap)} ${tr('颗常规药', 'materials')}`;
     root.querySelector('#mat-total').textContent = totalText;
     root.querySelector('#mag-total').textContent = `${MAG.reduce((sum, [, stat]) => sum + state.mag[stat], 0)} / ${data.rules.magTotal} Lv.`;
@@ -164,7 +157,7 @@
       `<tr><th>${tr('差值', 'Gap')}</th>${STATS.map(stat => { const value=result.stats[stat],gap=value.gap;const message=value.wasted>0?`${tr('溢出', 'Overflow')} ${fmt(value.wasted)}`:gap===0?tr('已满', 'Full'):`${tr('还差', 'Missing')} ${fmt(gap)}`;return `<td class="${value.wasted>0?'stats-overflow':gap===0?'stats-full':'stats-gap'}">${message}</td>`; }).join('')}</tr>`,
       `<tr><th>${tr('基础（调整值）', 'Base (adjusted)')}</th>${STATS.map(stat => { const value=result.stats[stat];return `<td class="stats-current">${fmt(value.final)}<small class="stats-breakdown">(${fmt(value.basePanel)} ${value.adjustmentPanel<0?'−':'+'} ${fmt(Math.abs(value.adjustmentPanel))})</small></td>`; }).join('')}</tr>`,
     ].join('');
-    root.querySelector('.stats-result-panel header small').textContent = `${state.classId} · ${tr(character.zh, GROUPS[character.type][1])} · ${tr(`${state.rebirth}转`, `${state.rebirth} rebirth`)}`;
+    root.querySelector('.stats-result-panel header small').textContent = `${state.classId} · ${tr(character.zh, GROUPS[character.type][1])}`;
   }
 
   function handleInput(event) {
@@ -189,14 +182,8 @@
         ? tr('该职业的白字精神上限为 0，精神药已清除；仅保留 MIND MAG。', 'This class has a 0 white MST cap. Mind Materials were cleared; only MIND MAG remains.')
         : '';
     }
-    else if (target.matches('[data-config="rebirth"]')) {
-      const before = MATERIALS.reduce((sum, stat) => sum + state.materials[stat], 0);
-      state.rebirth = CALC.clamp(Math.trunc(Number(target.value) || 0), 0, data.rules.rebirthMax);
-      normalizeMaterials();
-      const after = MATERIALS.reduce((sum, stat) => sum + state.materials[stat], 0);
-      const clipped = before - after;
-      root.querySelector('#stats-message').textContent = clipped ? tr(`转生上限降低，常规药已自动减少 ${clipped} 颗。`, `Lower rebirth cap removed ${clipped} materials.`) : '';
-    } else if (target.matches('[data-config="talents"]')) state.talentsEnabled = target.checked;
+    else if (target.matches('[data-config="talents"]')) state.talentsEnabled = target.checked;
+    else if (target.matches('[data-point]')) state.pointsEnabled[target.dataset.point] = target.checked;
     else if (target.matches('[data-plugin]')) state.units[Number(target.dataset.plugin)] = target.value;
     else if (target.matches('[data-adjust]') && target.type === 'number' && target.value === '') {
       const [kind, stat] = target.dataset.adjust.split('.');

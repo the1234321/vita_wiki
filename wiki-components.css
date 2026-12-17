@@ -869,8 +869,21 @@ body:has(.stats-calculator) .hero{display:none}
 .stats-notes ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 18px;padding-left:16px;color:#8fa6ba;font-size:9px;line-height:1.35}
 .stats-notes p{color:#9eb8cb;font-size:9px}
 .stats-message{min-height:12px;margin:0;color:#ffca79;font-size:10px}
+.stats-point-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.stats-point-toggle{display:flex;align-items:center;gap:4px;min-width:0;padding:5px 6px;border:1px solid #344b5e;border-radius:4px;background:#101c28;color:#c7d6e3;font-size:10px;white-space:nowrap;cursor:pointer}
+.stats-point-toggle:has(input:checked){border-color:#9f7941;background:#382c1c;color:#ffe3a1}
+.stats-point-toggle input{flex:none;width:14px;height:14px;margin:0;accent-color:#f0c56e}
+.stats-point-toggle span{overflow:hidden;text-overflow:ellipsis}
+.stats-point-toggle small{margin-left:auto;color:#e9c876;font-size:9px;font-variant-numeric:tabular-nums}
+.stats-point-toggle--atp{--point-color:#ff7777}.stats-point-toggle--dfp{--point-color:#76b9ff}.stats-point-toggle--ata{--point-color:#70dfbd}.stats-point-toggle--mst{--point-color:#c69aff}.stats-point-toggle--evp{--point-color:#63d9e2}.stats-point-toggle--lck{--point-color:#ffd66e}
+.stats-point-toggle{border-left:3px solid color-mix(in srgb,var(--point-color) 68%,#344b5e);color:var(--point-color)}
+.stats-point-toggle input{accent-color:var(--point-color)}
+.stats-point-toggle small{color:color-mix(in srgb,var(--point-color) 78%,white)}
+.stats-point-toggle:has(input:checked){border-color:var(--point-color);background:color-mix(in srgb,var(--point-color) 17%,#101c28);color:var(--point-color);box-shadow:inset 0 0 10px color-mix(in srgb,var(--point-color) 10%,transparent)}
 @media(max-width:980px){.stats-global-controls{gap:4px}.stats-mat-total{display:none}.stats-same-screen{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-result-panel{grid-column:1/-1}.stats-gear-panel{grid-column:1/-1}.stats-gear-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.stats-topbar{align-items:flex-start;flex-direction:column}.stats-global-controls{width:100%;justify-content:flex-start;flex-wrap:wrap}.stats-same-screen{grid-template-columns:1fr}.stats-result-panel,.stats-gear-panel{grid-column:auto}.stats-material-panel,.stats-mag-panel{grid-column:auto}.stats-gear-grid{grid-template-columns:minmax(0,1fr)}.stats-notes ul{grid-template-columns:1fr}}
+@media(max-width:980px){.stats-point-controls{flex:1 1 100%}}
+@media(max-width:700px){.stats-point-controls{flex-basis:100%;gap:4px}.stats-point-toggle{padding:5px 7px}}
 @media(max-width:440px){body:has(.stats-calculator) main{padding:8px 7px}.stats-panel{padding:6px}.stats-compact-field:first-child select{max-width:100px}.stats-slider{grid-template-columns:minmax(28px,1fr) 42px}.stats-adjust-item{grid-template-columns:54px minmax(0,1fr)}.stats-table{min-width:600px}}
 
 /* Larger, clearer stat summary and left-aligned controls. */
@@ -908,6 +921,14 @@ body:has(.stats-calculator) .hero{display:none}
 .stats-gear-item select{height:30px;font-size:11px}
 @media(max-width:980px){.stats-global-controls{flex-wrap:wrap}.stats-compact-field:first-child select{max-width:200px}.stats-card-title small{font-size:11px}}
 @media(max-width:700px){.stats-global-controls{justify-content:flex-start}.stats-compact-field:first-child select{min-width:150px}.stats-same-screen{grid-template-columns:1fr}.stats-result-panel,.stats-gear-panel{grid-column:auto}}
+/* Keep class, talent, and rebirth controls on a shared baseline. */
+.stats-global-controls{align-items:center;flex-wrap:wrap}
+.stats-compact-field select{height:40px}
+.stats-talent-toggle{height:40px;min-height:40px;box-sizing:border-box}
+.stats-point-controls{align-items:center}
+.stats-point-toggle{height:40px;box-sizing:border-box;padding:0 7px}
+.stats-talent-toggle,.stats-point-toggle,.stats-point-toggle small{font-size:13px}
+.stats-point-toggle input{width:17px;height:17px}
 @media(max-width:440px){.stats-topbar{padding:6px}.stats-compact-field:first-child select{min-width:130px;max-width:165px}.stats-rebirth-field select{width:72px}.stats-table{min-width:680px}.stats-table th,.stats-table td{padding:7px}}
 
 /* Gap cells are table cells; only their helper labels should be block-level. */
