@@ -1867,7 +1867,30 @@
         "A FOmarl with the Light Force class mod casts Giresta instead: 100% at Lv.1 up to 150% at Lv.30, and it can overheal up to 50% extra HP.": "安装光之力职业模组的FOmarl会改为施放再生术：Lv.1恢复100%，Lv.30恢复150%，并可额外过量治疗最多50% HP。",
         "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 5 for 500 Prestige Points.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费500声望点数购买5个。",
         "Heals 100% of your maximum HP over about 2.5 seconds instead of at once.": "不再立即恢复，而是在约2.5秒内恢复最大HP的100%。",
-        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 6,000 Prestige Points. Up to 3 a week.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费6,000声望点数购买。每周限购3个。"
+        "Buy it from Niaou's Shop, at the Episode 2 Guild counter under Shops: 6,000 Prestige Points. Up to 3 a week.": "可在第2章公会柜台的商店分类中，从妮奥的商店花费6,000声望点数购买。每周限购3个。",
+        "Rising Edge and Dark Sweep use normal-attack accuracy.": "升龙斩和暗黑横扫都使用普通攻击的命中判定。",
+        "Tornado Break": "龙卷风破",
+        "With Waterspout Guard, the third part of Tornado Break also raises water sprouts around its edge. Every enemy they reach takes Zalure Lv.12.": "装备水龙卷守护时，龙卷风破的第三段攻击还会在边缘升起水柱。水柱触及的每名敌人都会受到Lv.12降防术效果。",
+        "Polar Defense on Ultimate and Prestige, during the Christmas event: Dyla Bravas drops it, 1 in 102 on Ultimate and 1 in 51 on Prestige. Each player gets their own roll. Rare boosts do not change it.": "圣诞活动期间，在终极难度与声望猎人模式的极地防卫任务中，迪拉·布拉瓦斯会掉落此物品：终极难度概率为1/102，声望猎人模式为1/51。每位玩家独立判定，稀有掉落加成不会影响此概率。",
+        "Deadly Archer": "致命射手",
+        "Catalyst: Journey To The West. Defeat 1,000 enemies with Deadly Archer to unlock it for your account.": "催化效果：西游记。使用致命射手击败1,000名敌人，即可为账号解锁此效果。",
+        "Journey To The West: a held Deadly Archer spins for 20 seconds instead of 2 and chases enemies, then boxes when no enemy is near. It hits as hard as End-If's full special.": "西游记：按住致命射手时，法杖会持续旋转20秒（原为2秒）并追踪敌人；附近没有敌人时则转而攻击箱子。其威力相当于终焉之界的完整特殊攻击。",
+        "Use Archived Synapse on an equipped Black King Bar at +10 as a Hunter. No gear is needed. Percentages are kept and the new weapon starts at +0. Archived Synapse drops from Polar Defense clear boxes and from the Dioscuri twins' boxes in Project C.A.R.D. Genesis.": "HU职业装备强化至+10的苍黑如意棒时，无需穿戴其他装备，对其使用封存突触。属性百分比会保留，新武器从+0开始强化。封存突触可从极地防卫通关箱，以及《Project C.A.R.D. Genesis》中狄俄斯库里双子的箱子掉落。",
+        "Use it from your item menu while wearing Blue Odoshi Violet Nimaidou and Proof of Sword-Saint to make Sange & Yasha (Saint).": "穿戴蓝系威紫涂桶侧二枚酮和剑圣之证时，从物品菜单使用此物品，即可合成散华夜叉【圣】。",
+        "Blade Destruction": "刀刃毁灭",
+        "Catalyst: Zoke's Apprentice. Defeat 1,000 enemies with Blade Destruction to unlock it for your account.": "催化效果：佐克的学徒。使用刀刃毁灭击败1,000名敌人，即可为账号解锁此效果。",
+        "Zoke's Apprentice: enemies hit by Blade Destruction Bleed, losing 5% of their maximum HP over 5 seconds (bosses 0.5%). Your normal and heavy hits on a bleeding enemy deal a Bleed tick at once and spread Bleed to the enemies near it.": "佐克的学徒：受到刀刃毁灭攻击的敌人会陷入流血，在5秒内损失最大HP的5%（首领为0.5%）。对流血中的敌人使用普通攻击或重攻击时，会立即结算一次流血伤害，并将流血效果扩散给附近敌人。",
+        "Wear Blue Odoshi Violet Nimaidou and Proof of Sword-Saint, then use a Sange & Yasha from your item menu. It becomes Sange & Yasha (Saint) and keeps its grind and percentages.": "穿戴蓝系威紫涂桶侧二枚酮和剑圣之证后，从物品菜单使用散华夜叉。它会变为散华夜叉【圣】，并保留强化等级和属性百分比。",
+        "Special attack: Anga Redda. A rising spin that deals twice the damage of a heavy attack, with normal-attack accuracy. No combo can follow it. It costs 35 TP.": "特殊攻击：安迦·雷达。旋身跃起攻击，造成重攻击2倍的伤害，命中判定与普通攻击相同。之后无法衔接连击。消耗35 TP。",
+        "While your vortex is up, your weapon attacks deal 15% more damage at Lv.1, 30% at Lv.2 and 45% at Lv.3. The vortex is 50% bigger and follows you.": "漩涡持续期间，武器攻击伤害在Lv.1、Lv.2和Lv.3时分别提高15%、30%和45%。漩涡范围扩大50%，并会跟随你移动。",
+        "God Caster: during Elemental Bypass, recover 1 more TP every 0.1 seconds and Ra-techs deal 25% more damage. Your Ra-techs are always empowered while Zero Cane is in your hand.": "神之施法者：元素穿透期间，每0.1秒额外恢复1点TP，强力范围法术伤害提高25%。手持零式手杖时，你的强力范围法术始终处于强化状态。",
+        "While empowered, Rabarta becomes a wide freezing smoke around you for 10 seconds that damages enemies inside it 10 times a second and can freeze them.": "强化期间，极冰术会变为环绕自身的宽阔冰冻烟雾，持续10秒；烟雾每秒对其中敌人造成10次伤害，并有几率冻结敌人。",
+        "While empowered, Razonde becomes Zondeel: a wide field of lightning for 10 seconds that strikes enemies inside it 10 times a second and pulls them to its centre. Bosses are not pulled.": "强化期间，雷暴术会变为宽阔的闪电领域，持续10秒；每秒攻击领域内的敌人10次，并将其拉向中心。首领不会被拉动。",
+        "Hex Guard: a Just Guard sets off an explosion around you that deals 2x a normal hit of your weapon to the enemies in melee range and breaks boxes.": "六角守卫：成功精准防御时，会在你周围引发爆炸，对近战范围内的敌人造成相当于武器普通攻击2倍的伤害，并能破坏箱子。",
+        "The Just Guard also grants Hexasight for 30 seconds: with a melee weapon in hand, none of your attacks miss.": "成功精准防御还会赋予你持续30秒的六角视界：手持近战武器时，你的攻击不会落空。",
+        "Equip the weapon at +10, wear the listed gear, then use Archived Synapse from your item menu. The weapon becomes the one listed.": "将武器强化至+10并穿戴指定装备后，从物品菜单使用封存突触。该武器会变为列表所示的武器。",
+        "Hunters: Black King Bar, with no gear needed, becomes Ruyi Jingu Bang. An overclocked Black King Bar loses its overclock.": "猎人职业：苍黑如意棒无需穿戴装备即可变为定海神珍。超频后的苍黑如意棒会失去超频效果。",
+        "An overclocked weapon performs just below a 12 star weapon of its kind. Its special, its Hit and everything else stay its own.": "超频后的武器性能略低于同类型的12星武器。其特殊攻击、命中属性及其他属性均保持原样。"
     },
     "unique": {
         "001000": [
@@ -1970,6 +1993,22 @@
                     "description": [
                         "Its special fires Lavis waves in 12 directions out to 300 units.",
                         "The four main waves pierce and hit up to 10 targets for 1.2x normal-attack damage each, with normal-attack accuracy; the other eight do no damage."
+                    ]
+                }
+            },
+            {
+                "name": "十二向拉维斯波",
+                "type": "独特特殊攻击",
+                "description": [
+                    "每次特殊攻击挥斩的两段斩击都会向12个方向发射拉维斯波，射程达300单位；每次挥斩只消耗一次HP。",
+                    "其中4道主波可穿透并命中最多10个目标，每道造成普通攻击1.44倍伤害，命中判定与普通攻击相同；其余8道不造成伤害。"
+                ],
+                "source": {
+                    "name": "Twelve-way Lavis waves",
+                    "type": "Unique special",
+                    "description": [
+                        "Both slashes of each special swing fire Lavis waves in 12 directions out to 300 units. The HP cost is paid once a swing.",
+                        "The four main waves pierce and hit up to 10 targets for 1.44x normal-attack damage each, with normal-attack accuracy; the other eight do no damage."
                     ]
                 }
             }
@@ -2264,6 +2303,24 @@
                         "With El Dorado Armor and El Dorado Shield worn: sword motions and reach, and a blade 1.4 times longer with a gold outline.",
                         "With the set, each normal or heavy swing also sends a flat sword beam forward. It pierces up to 5 enemies and boxes in its path for half the swing's damage, and the swing's own hit still lands.",
                         "With the set, its special costs 15% of maximum HP (not usable at or below that) and fires five golden Dark Flow waves in a fan with Dark Flow's damage."
+                    ]
+                }
+            },
+            {
+                "name": "黄金国剑波",
+                "type": "独特特殊攻击",
+                "description": [
+                    "同时装备黄金国铠甲和黄金国之盾时：攻击动作和攻击距离变为剑类，剑刃长度增加至1.4倍，并带有金色描边。",
+                    "装备套装时，每次普通攻击或重攻击挥斩还会向前发出一道平面的剑气。剑气可穿透路径上最多5名敌人并破坏箱子，造成该次挥斩一半的伤害；挥斩本身仍会正常命中。",
+                    "装备套装时，特殊攻击消耗最大HP的15%（当前HP不高于该数值时无法使用），并以扇形发射5道金色暗黑弗罗文大剑剑波；每道剑波的威力为暗黑弗罗文大剑特殊攻击的1.4倍。"
+                ],
+                "source": {
+                    "name": "El Dorado waves",
+                    "type": "Unique special",
+                    "description": [
+                        "With El Dorado Armor and El Dorado Shield worn: sword motions and reach, and a blade 1.4 times longer with a gold outline.",
+                        "With the set, each normal or heavy swing also sends a flat sword beam forward. It pierces up to 5 enemies and boxes in its path for half the swing's damage, and the swing's own hit still lands.",
+                        "With the set, its special costs 15% of maximum HP (not usable at or below that) and fires five golden Dark Flow waves in a fan, each 1.4 times as strong as Dark Flow's."
                     ]
                 }
             }
@@ -4039,6 +4096,70 @@
                     ]
                 }
             }
+        ],
+        "000209": [
+            {
+                "name": "龙卷风破",
+                "type": "独特特殊攻击",
+                "description": [
+                    "特殊攻击：龙卷风破。连击中每按一次特殊攻击键，都会依次施展三段旋转攻击之一，无需蓄力。每段消耗16 TP，以普通攻击的命中判定攻击周围最多5名敌人。",
+                    "整套攻击的总伤害相当于终焉之界的特殊攻击。",
+                    "普通攻击和重攻击每命中一名敌人，都会恢复3 TP。"
+                ],
+                "source": {
+                    "name": "Tornado Break",
+                    "type": "Unique special",
+                    "description": [
+                        "Special: Tornado Break. Each special press in a combo plays the next of its three spinning parts, with no charge. Each part costs 16 TP and hits up to 5 enemies all around you with normal-attack accuracy.",
+                        "The full string deals as much as End-If's special.",
+                        "Normal and heavy attacks restore 3 TP for each enemy they hit."
+                    ]
+                }
+            }
+        ],
+        "002F02": [
+            {
+                "name": "致命射手",
+                "type": "独特特殊攻击",
+                "description": [
+                    "特殊攻击：致命射手，消耗35 TP。此特殊攻击独立使用，不能与连击衔接；普通攻击和重攻击仍可照常连击。",
+                    "点按特殊攻击键可投出法杖。法杖会飞出再返回，攻击沿途敌人。",
+                    "长按特殊攻击键可蓄力。法杖会飞向锁定目标（未锁定目标时则飞向前方），并在该处旋转2秒，攻击周围最多6名敌人，威力相当于终焉之界旋斩。",
+                    "法杖飞出期间再次按特殊攻击键可将其召回，不消耗TP；即使切换武器后也可召回。",
+                    "致命射手使用普通攻击的命中判定。"
+                ],
+                "source": {
+                    "name": "Deadly Archer",
+                    "type": "Unique special",
+                    "description": [
+                        "Special: Deadly Archer, for 35 TP. It stands alone: it cannot be chained into or out of a combo. Normal and heavy attacks combo as usual.",
+                        "Tap the special to throw the staff. It flies out and back, striking the enemies on its path.",
+                        "Hold the special to charge it. The staff flies to your lock-on target, or ahead of you without one, and spins there for 2 seconds, hitting up to 6 enemies around it as hard as End-If's spin.",
+                        "Press the special again while the staff is out to call it back for no TP, even after switching weapons.",
+                        "Deadly Archer uses normal-attack accuracy."
+                    ]
+                }
+            }
+        ],
+        "008904": [
+            {
+                "name": "刀刃毁灭",
+                "type": "独特特殊攻击",
+                "description": [
+                    "特殊攻击：刀刃毁灭，消耗30 TP。快速连斩12次，攻击机枪射程内周围所有敌人，每一斩最多击中6个目标，命中判定与普通攻击相同。整套攻击的总伤害相当于终焉之界的特殊攻击。",
+                    "每次攻击命中都会恢复最大HP的1%，包括刀刃毁灭的每一斩。",
+                    "同时穿戴蓝系威紫涂桶侧二枚酮和剑圣之证时，刀刃毁灭可获得散华夜叉套装加成：剑圣之证提供命中率+30、回避力+60、防御力-20；蓝系威紫涂桶侧二枚酮提供攻击力+100、命中率+10。"
+                ],
+                "source": {
+                    "name": "Blade Destruction",
+                    "type": "Unique special",
+                    "description": [
+                        "Special: Blade Destruction, for 30 TP. Twelve rapid strikes hit every enemy all around you out to mechgun range, up to 6 a strike, with normal-attack accuracy. The whole art deals as much as End-If's special.",
+                        "Every swing that lands, each Blade Destruction strike included, restores 1% of your maximum HP.",
+                        "Worn with Blue Odoshi Violet Nimaidou and Proof of Sword-Saint, it gets the Sange & Yasha set bonus: Proof of Sword-Saint gives ATA +30, EVP +60 and DFP -20, and Blue Odoshi Violet Nimaidou gives ATP +100 and ATA +10."
+                    ]
+                }
+            }
         ]
     },
     "unitDescriptions": {
@@ -4817,11 +4938,11 @@
             },
             "77": {
                 "name": "攻击速度",
-                "text": "攻击速度每级 +2%，\r\n最多 +10%。\r\n所有职业初始值均为 +10%。\r\n每次重生额外 +2%，\r\n最多 +20%。\r\nLv.1–5：10 / 20 / 30 /\r\n40 / 50 个碎片"
+                "text": "攻击速度每级 +2%，\n最多提高 +10%。\n所有职业初始攻击速度均为 +10%。\n转生点数还可额外提高\n最多 +20%。\nLv.1–5：10 / 20 / 30 /\n40 / 50 个碎片"
             },
             "78": {
                 "name": "施法速度",
-                "text": "施法速度每级 +2%，\r\n最多 +10%。法术蓄力和\r\n施放速度加快。\r\n所有职业初始值均为 +10%。\r\n每次重生额外 +2%，\r\n最多 +20%。\r\nLv.1–5：10 / 20 / 30 /\r\n40 / 50 个碎片"
+                "text": "施法速度每级 +2%，\n最多提高 +10%。法术会\n更快蓄力和施放。\n所有职业初始施法速度均为 +10%。\n转生点数还可额外提高\n最多 +20%。\nLv.1–5：10 / 20 / 30 /\n40 / 50 个碎片"
             },
             "79": {
                 "name": "连锁触发",
