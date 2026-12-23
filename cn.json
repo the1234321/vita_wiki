@@ -1890,7 +1890,37 @@
         "The Just Guard also grants Hexasight for 30 seconds: with a melee weapon in hand, none of your attacks miss.": "成功精准防御还会赋予你持续30秒的六角视界：手持近战武器时，你的攻击不会落空。",
         "Equip the weapon at +10, wear the listed gear, then use Archived Synapse from your item menu. The weapon becomes the one listed.": "将武器强化至+10并穿戴指定装备后，从物品菜单使用封存突触。该武器会变为列表所示的武器。",
         "Hunters: Black King Bar, with no gear needed, becomes Ruyi Jingu Bang. An overclocked Black King Bar loses its overclock.": "猎人职业：苍黑如意棒无需穿戴装备即可变为定海神珍。超频后的苍黑如意棒会失去超频效果。",
-        "An overclocked weapon performs just below a 12 star weapon of its kind. Its special, its Hit and everything else stay its own.": "超频后的武器性能略低于同类型的12星武器。其特殊攻击、命中属性及其他属性均保持原样。"
+        "An overclocked weapon performs just below a 12 star weapon of its kind. Its special, its Hit and everything else stay its own.": "超频后的武器性能略低于同类型的12星武器。其特殊攻击、命中属性及其他属性均保持原样。",
+        "Trade all 10 Section ID Cards to Niaou, on the Exchanges tab of Niaou's Shop, for Card Revolution.": "在妮奥商店的兑换分页中，将全部10张Section ID卡片交给妮奥，即可兑换卡片革命。",
+        "Off-hand mode": "副手模式",
+        "Every class can use it. It cannot be grinded.": "所有职业均可使用。无法强化。",
+        "Normal and heavy attacks throw 3 homing cards at one target for 80% damage each. They reach as far as a handgun, at any height.": "普通攻击和重攻击会向一个目标投出3张追踪卡片，每张造成80%伤害。卡片可到达手枪射程内的任意高度。",
+        "The 3 cards in your hand attack on their own, one every 0.4 seconds for 50% of a normal hit. They go for your lock-on target first, then the nearest enemy, then boxes.": "你手中的3张卡片会自动攻击，每0.4秒发动一次，造成普通攻击50%的伤害。它们会优先攻击锁定目标，其次攻击最近的敌人，最后攻击箱子。",
+        "An enemy the hand cards hit gets fire, ice and lightning resistance down.": "被手中卡片击中的敌人，其火、冰、雷属性抗性会降低。",
+        "While it is in your hand, attack techniques deal 50% more damage.": "手持此卡片时，攻击类术法的伤害提高50%。",
+        "While it is in your hand: Shifta, Deband, Jellen, Zalure, Resta and Anti Range +100%.": "手持此卡片时：强攻术、强体术、降攻术、降防术、圣泉术和状态术的作用范围提高100%。",
+        "Catalyst: O Fortuna. Defeat 700 enemies with Card Revolution's own cards to unlock it for your account.": "催化效果：O Fortuna。使用卡片革命自身发射的卡片击败700名敌人，即可为账号解锁此效果。",
+        "O Fortuna: unlocks the special attack, off-hand mode, for 35 TP. The cards stay with you and keep attacking on their own while you use another weapon, until you change areas.": "O Fortuna：解锁消耗35 TP的特殊攻击“副手模式”。切换使用其他武器时，卡片仍会留在你身边并自动攻击，直到切换区域。",
+        "Off-hand mode and Ruyi Jingu Bang's spinning staff replace each other.": "副手模式与定海神珍的旋转法杖效果会相互替代。",
+        "Trade all 10 Section ID Cards to Niaou: Niaou's Shop at the Episode 2 Guild counter under Shops, on the Exchanges tab. The ten cards are Viridia, Greenill, Skyly, Bluefull, Purplenum, Pinkal, Redria, Oran, Yellowboze and Whitill Card. All ten must be in your inventory.": "将全部10张Section ID卡片交给妮奥：前往第2章公会柜台的商店分类，打开妮奥商店的兑换分页。10张卡片分别为铬绿卡片、翠绿卡片、天青卡片、纯蓝卡片、淡紫卡片、粉红卡片、真红卡片、橙黄卡片、金黄卡片和羽白卡片。10张卡片必须全部放在物品栏中。",
+        "Megid becomes Il Megid: a dark shot that snakes from enemy to enemy. It keeps Megid's instant death chance and grows with your Megid level and MST.": "死咒术会变为Il Megid：一道在敌人之间蜿蜒穿行的暗属性弹。它保留死咒术的即死概率，威力随死咒术等级和精神值提高。",
+        "Tentacle Line: every third technique sends tentacles to every enemy within handgun range. Each is struck once for Lv.30 Grants damage that ignores light resistance and gets Jellen at your own Jellen level.": "触手连线：每施放第三次术法，便会向手枪射程内的所有敌人伸出触手。每名敌人都会受到一次相当于Lv.30圣光术的伤害（无视光属性抗性），并附加与你降攻术等级相同的降攻术效果。",
+        "Feather Gale: every normal shot sends 1 homing feather, every heavy shot 2 and every Charge Shot I 3, each at a different enemy. Each can inflict Shock.": "羽翼疾风：每次普通射击发射1枚追踪羽毛，重攻击发射2枚，蓄力射击I发射3枚；每枚羽毛各自追踪不同敌人。每枚都可能使敌人感电。",
+        "With Feather Gale, the lightning of Charge Shot I chains to up to 3 more enemies. Each jump deals 70% of the hit before it.": "拥有羽翼疾风时，蓄力射击I的闪电会连锁弹跳，最多再击中3名敌人。每次弹跳的伤害为前一次命中的70%。",
+        "Big Game Hunter also unlocks a special attack: Spreadshot. It fires 5 shots at 2.2 times the power, and up to 3 of them can hit the same boss. It costs 15 TP.": "大猎手还会解锁特殊攻击：散射。发射5发子弹，每发威力为2.2倍，其中最多3发可命中同一首领。消耗15 TP。",
+        "Every technique calls frost meteors down on the target.": "每次施放术法都会召下冰霜陨星攻击目标。",
+        "Of the attack techniques, only Barta, Gibarta and Rabarta can be cast. Support and healing techniques work as usual.": "在攻击类术法中，只能施放冻气术、冰箭术和极冰术。支援与治疗类术法照常使用。",
+        "Elemental Bypass lasts twice as long.": "元素穿透的持续时间延长至两倍。",
+        "Frost Mark: enemies a frost meteor hits take 30% more ice technique damage for 6 seconds.": "寒霜印记：被冰霜陨星击中的敌人，受到的冰属性术法伤害提高30%，持续6秒。",
+        "Special attack: hold the button to mark up to 6 enemies in front of you, the enemy you are locked on to first, then let go to shoot every target in quick succession at three times the power. It costs 10 TP plus 2 TP for each target. With too little TP it shoots as many targets as your TP pays for.": "特殊攻击：按住按键可标记前方最多6名敌人，并优先标记锁定目标；松开后会迅速依次射击所有标记目标，威力为3倍。消耗10 TP，每个目标另消耗2 TP。TP不足时，会按现有TP可支付的数量射击目标。",
+        "Catalyst: Paradise Lost. Defeat 1,000 enemies with Heaven Striker (Complete) to unlock it for your account.": "催化效果：失乐园。使用天堂冲击（完全体）击败1,000名敌人，即可为账号解锁此效果。",
+        "Paradise Lost: Satellite Cannon deals 65% more damage and Confuses every enemy it hits. Bosses cannot be Confused.": "失乐园：卫星加农炮的伤害提高65%，并使每个命中的敌人陷入混乱。首领不会陷入混乱。",
+        "With Paradise Lost, the fully charged orbital strike hits twice as wide and its laser is 4 times as thick.": "拥有失乐园时，完全蓄力的轨道打击范围扩大至两倍，激光束粗细增至4倍。",
+        "Use it from your item menu to pick one Legendary weapon. The box is used up only when you confirm a pick.": "从物品菜单使用后，可任选一件传奇武器。只有确认选择后才会消耗此箱。",
+        "You can pick: Southern Cross, POKIAKI (True), Twin Nei Claws (Real), Gleaming Punishment, Psycho Wand, Heaven Punisher, End-If, Ruyi Jingu Bang, Tsumikiri J-Sword, Sealed J-Sword, Windgazer Chakrams, Sange & Yasha (Saint), Combat Cannon, Mille Marteaux or Yasminokov 4000FJ.": "可选武器包括：南十字、真·波基亚基、真·双妮爪、闪耀惩戒、圣杖「意念」、圣枪「天罚」、终焉之界、定海神珍、罪切、封印野太刀、望风者双轮刃、散华夜叉【圣】、战斗加农炮、天国呼啸或雅斯明科夫4000FJ。",
+        "A weapon your class cannot equip is marked in the list and can still be picked.": "即使职业无法装备某件武器，该武器仍会显示在列表中并可供选择。",
+        "The box and the weapon you pick are bound to your account: they cannot be traded. The weapon cannot be overclocked.": "此箱及选中的武器均绑定账号，无法交易。选中的武器无法超频。",
+        "A Christmas gift: every account gets one by mail on December 25, 2026.": "圣诞礼物：2026年12月25日通过邮件发放，每个账号可获得1个。"
     },
     "unique": {
         "001000": [
@@ -3391,6 +3421,32 @@
                         "On the way, each charged rocket sets off small explosions that hit up to 5 enemies or boxes."
                     ]
                 }
+            },
+            {
+                "name": "蓄力射击II",
+                "type": "独特特殊攻击",
+                "description": [
+                    "普通攻击和重攻击会各发射1枚火箭弹。火箭弹会追踪锁定目标；未锁定目标时则直线飞行。",
+                    "火箭弹碰到首名敌人或箱子时会爆炸，爆炸范围内最多击中5名敌人或箱子。",
+                    "重攻击为蓄力射击，会将你向后推。",
+                    "特殊攻击：蓄力射击II。发射2枚较慢的蓄力火箭弹，追踪锁定目标；未锁定时则追踪最近的敌人，并会将你向后推。消耗15 TP，无法从普通攻击或重攻击后衔接使用。",
+                    "每枚蓄力火箭弹会贯穿最先碰到的2名敌人或箱子，随后发生大范围爆炸，最多再击中5个目标。",
+                    "飞行途中，每枚蓄力火箭弹还会触发小型爆炸，每次最多击中5名敌人或箱子。",
+                    "无论敌人有多少个部位，每次爆炸对同一敌人只会命中一次；每枚火箭弹最多以小型爆炸命中同一敌人2次。"
+                ],
+                "source": {
+                    "name": "Charge Shot II",
+                    "type": "Unique special",
+                    "description": [
+                        "Normal and heavy attacks fire one rocket. It homes in on the enemy you are locked on to, or flies straight ahead without a lock.",
+                        "The rocket explodes on the first enemy or box it touches, hitting up to 5 enemies or boxes in the blast.",
+                        "The heavy attack is a charged shot that pushes you back.",
+                        "Special attack: Charge Shot II. It fires two slower charged rockets that home in on the enemy you are locked on to, or else the nearest enemy, and pushes you back. It costs 15 TP and cannot be chained from normal or heavy attacks.",
+                        "Each charged rocket pierces the first 2 enemies or boxes it touches, then explodes in a big blast that hits up to 5 more.",
+                        "On the way, each charged rocket sets off small explosions that hit up to 5 enemies or boxes.",
+                        "A rocket hits the same enemy once with each explosion, however many body parts the enemy has, and with at most 2 of its small explosions."
+                    ]
+                }
             }
         ],
         "008C08": [
@@ -4157,6 +4213,24 @@
                         "Special: Blade Destruction, for 30 TP. Twelve rapid strikes hit every enemy all around you out to mechgun range, up to 6 a strike, with normal-attack accuracy. The whole art deals as much as End-If's special.",
                         "Every swing that lands, each Blade Destruction strike included, restores 1% of your maximum HP.",
                         "Worn with Blue Odoshi Violet Nimaidou and Proof of Sword-Saint, it gets the Sange & Yasha set bonus: Proof of Sword-Saint gives ATA +30, EVP +60 and DFP -20, and Blue Odoshi Violet Nimaidou gives ATP +100 and ATA +10."
+                    ]
+                }
+            }
+        ],
+        "008C11": [
+            {
+                "name": "副手模式",
+                "type": "独特特殊攻击",
+                "description": [
+                    "特殊攻击：副手模式，消耗35 TP。完成O Fortuna催化条件后才能解锁。",
+                    "切换使用其他武器时，卡片仍会留在你身边并自动攻击，直到切换区域。"
+                ],
+                "source": {
+                    "name": "Off-hand mode",
+                    "type": "Unique special",
+                    "description": [
+                        "Special: off-hand mode, for 35 TP. It is locked until the O Fortuna catalyst is complete.",
+                        "The cards stay with you and attack on their own while you use another weapon, until you change areas."
                     ]
                 }
             }
