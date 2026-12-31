@@ -199,6 +199,7 @@
   }
   async function applyLanguage(next) {
     language = next === 'cn' ? 'cn' : 'en';
+    if(language==='en'&&['guide','skills'].includes(state.view))location.hash='#drops';
     if(language==='cn')await Promise.all([ensureTranslations(),ensureItemTranslations()]);
     localStorage.setItem('wiki-language', language);
     document.documentElement.lang = language === 'cn' ? 'zh-CN' : 'en';
@@ -210,8 +211,8 @@
     render();
   }
   function configureNav() {
-    const titles={drops:t('dropTitle','Drop Table'),items:t('itemTitle','Equipment Database'),stats:language==='cn'?'转生计算':'Stat Calculator',skills:language==='cn'?'技能&商店':'Skills & Shops'};
-    const subtitles={drops:t('dropSubtitle','Search drops by episode, difficulty, and monster.'),items:t('itemSubtitle','Browse equipment by category, type, and name.'),stats:language==='cn'?'配置职业、转生、技能树、能力药与 MAG，实时查看属性和上限。':'Configure class, rebirth, talents, materials, and MAG to compare stats with caps.',skills:language==='cn'?'按职业、分类和技能查看中英文说明与碎片费用。':'Browse skill descriptions and shard costs by class and category.'};
+    const titles={drops:t('dropTitle','Drop Table'),items:t('itemTitle','Equipment Database'),stats:language==='cn'?'转生计算':'Stat Calculator',skills:language==='cn'?'技能&商店':'Skills & Shops',guide:'新手指引'};
+    const subtitles={drops:t('dropSubtitle','Search drops by episode, difficulty, and monster.'),items:t('itemSubtitle','Browse equipment by category, type, and name.'),stats:language==='cn'?'配置职业、转生、技能树、能力药与 MAG，实时查看属性和上限。':'Configure class, rebirth, talents, materials, and MAG to compare stats with caps.',skills:language==='cn'?'按职业、分类和技能查看中英文说明与碎片费用。':'Browse skill descriptions and shard costs by class and category.',guide:'了解前期成长、获取资源与常用命令'};
     $('#title').textContent=titles[state.view];
     $('#subtitle').textContent=subtitles[state.view];
     $('.hero').hidden=state.view==='skills';
@@ -220,12 +221,14 @@
     document.querySelector('[data-route="items"]').innerHTML = `${t('itemNav','Equipment')} <small>ITEM DATABASE</small>`;
     document.querySelector('[data-route="stats"]').innerHTML = `${language==='cn'?'转生计算':'Stats'} <small>STAT CALCULATOR</small>`;
     document.querySelector('[data-route="skills"]').innerHTML = `${language==='cn'?'技能&商店':'Skills & Shops'} <small>SKILLS &amp; SHOPS</small>`;
+    document.querySelector('[data-route="guide"]').innerHTML = `新手指引 <small>NEW PLAYER GUIDE</small>`;
     document.querySelector('[data-route="stats"]').hidden=false;
-    document.querySelector('[data-route="skills"]').hidden=false;
+    document.querySelector('[data-route="skills"]').hidden=language!=='cn';
+    document.querySelector('[data-route="guide"]').hidden=language!=='cn';
     document.querySelector('.language-switcher').setAttribute('aria-label', t('language','Language'));
     search.placeholder = t('searchPlaceholder', 'Search monsters, items, or IDs…');
-    $('.toolbar').hidden=state.view==='skills'||state.view==='stats';
-    status.hidden=state.view==='skills'||state.view==='stats';
+    $('.toolbar').hidden=['skills','stats','guide'].includes(state.view);
+    status.hidden=['skills','stats','guide'].includes(state.view);
   }
   function filtersUI() {
     const filters = $('#filters');
@@ -294,7 +297,11 @@
   }
   async function setRoute() {
     hideTooltip();
-    const was = state.view, next = location.hash.startsWith('#items') ? 'items' : location.hash.startsWith('#stats') ? 'stats' : location.hash.startsWith('#skills') ? 'skills' : 'drops';
+    const was = state.view;
+    if(language==='en'&&location.hash.startsWith('#skills')){
+      history.replaceState(null,'','#drops');
+    }
+    const next = location.hash.startsWith('#items') ? 'items' : location.hash.startsWith('#stats') ? 'stats' : (language==='cn'&&location.hash.startsWith('#skills')) ? 'skills' : (language==='cn'&&location.hash.startsWith('#guide')) ? 'guide' : 'drops';
     if (was !== next) {
       routeMemory[was] = { query: state.query, search: search.value, filters: { ...state.filters }, scrollY: window.scrollY };
       state.view = next;
@@ -721,7 +728,66 @@
     }).join('');
     el.innerHTML=`<section class="skill-tree"><div class="skill-class-tabs">${classTabs}</div><div class="skill-columns"><aside class="skill-panel skill-category-panel"><header><strong>${language==='cn'?'分类':'Categories'}</strong><span>${esc(bilingual(selectedClass.name).label||selectedClass.id)}</span></header><div class="skill-list">${categoryRows||`<div class="skill-empty">${language==='cn'?'此栏目尚无分类。':'No categories in this section yet.'}</div>`}</div></aside><section class="skill-panel skill-items-panel"><header><strong>${esc(bilingual(selectedCategory?.name).label|| (language==='cn'?'技能项目':'Items'))}</strong><span>${skills.length}</span></header><div class="skill-list">${skillRows||`<div class="skill-empty">${language==='cn'?'此分类暂无项目。':'No entries in this category yet.'}</div>`}</div></section></div></section>`;
   }
-  function render() { if(!index)return; hideTooltip();configureNav();if(state.view==='skills'){renderSkillTree();return;}if(state.view==='stats'){window.StatsPage?.render(el,language);return;}filtersUI();state.view==='drops'?renderDrops():renderItems(); }
+  function renderGuide(){
+    el.innerHTML=`
+      <article class="guide-page">
+        <section class="guide-section">
+          <div class="guide-copy">
+            <span class="guide-number">01</span>
+            <h2>在医院学习技能树</h2>
+            <p>在医院学习技能树，消耗光子碎片。</p>
+          </div>
+          <figure class="guide-figure"><img src="https://alterapso.com/assets/doctor/class-skills-1280.webp" alt="在医院学习技能树" loading="lazy"></figure>
+        </section>
+        <section class="guide-section">
+          <div class="guide-copy">
+            <span class="guide-number">02</span>
+            <h2>赌场</h2>
+            <p>在赌场可以获得赌币，赌币可以用来购买各种实用项目，例如背包扩展等。</p>
+          </div>
+          <figure class="guide-figure"><img src="https://alterapso.com/assets/casino/room-1920.webp" alt="赌场" loading="lazy"></figure>
+        </section>
+        <section class="guide-section">
+          <div class="guide-copy">
+            <span class="guide-number">03</span>
+            <h2>老虎机</h2>
+            <p>老虎机是稳赚不赔的赌场项目。左侧能量槽未满时使用 1 倍率；能量槽填满后使用 5 倍率。</p>
+          </div>
+          <figure class="guide-figure"><img src="https://alterapso.com/assets/casino/slots-jackpot-1920.webp" alt="老虎机" loading="lazy"></figure>
+        </section>
+        <section class="guide-section">
+          <div class="guide-copy">
+            <span class="guide-number">04</span>
+            <h2>成就系统</h2>
+            <p>在大厅按 <kbd>TAB</kbd> 键进入菜单。完成成就后可获得碎片奖励，前期可以获取大量碎片。</p>
+          </div>
+          <figure class="guide-figure"><img src="https://alterapso.com/assets/license/achievements-1920.webp" alt="成就系统" loading="lazy"></figure>
+        </section>
+        <section class="guide-section">
+          <div class="guide-copy">
+            <span class="guide-number">05</span>
+            <h2>周常日常系统</h2>
+            <p>在大厅按 <kbd>TAB</kbd> 键进入菜单。完成周常和日常任务后可获得碎片奖励，前期可以获取大量碎片。</p>
+          </div>
+          <figure class="guide-figure"><img src="https://alterapso.com/assets/license/missions-1920.webp" alt="周常日常系统" loading="lazy"></figure>
+        </section>
+        <section class="guide-commands">
+          <div class="guide-commands-head">
+            <span class="guide-number">06</span>
+            <h2>常用命令</h2>
+          </div>
+          <dl class="command-list">
+            <div><dt><code>$abandon</code></dt><dd>随时离开队伍。</dd></div>
+            <div><dt><code>$matcount</code></dt><dd>统计当前角色使用的能力药数量。</dd></div>
+            <div><dt><code>$freecam</code></dt><dd>禁用 HUD 并启用自由视角，适合截图。</dd></div>
+            <div><dt><code>$check &lt;Name&gt;</code></dt><dd>仅限大厅使用。显示该角色的猎人许可证。如果有多个同名玩家，将选择距离当前位置最近的角色。</dd></div>
+            <div><dt><code>$gcsend &lt;Name&gt;</code></dt><dd>仅限大厅使用。向大厅中的该角色发送公会名片。如果有多个同名玩家，将选择距离当前位置最近的角色。</dd></div>
+            <div><dt><code>$unsellable [on|off]</code></dt><dd>开启或关闭稀有物品不可出售功能。开启后，商店不会收购稀有物品，稀有物品也不能用于团队积分。金条、白金条和团队点券始终可以使用。该功能也可在医院技能树的Utility中设置。</dd></div>
+          </dl>
+        </section>
+      </article>`;
+  }
+  function render() { if(!index)return; hideTooltip();configureNav();if(language==='cn'&&state.view==='guide'){renderGuide();return;}if(language==='cn'&&state.view==='skills'){renderSkillTree();return;}if(state.view==='stats'){window.StatsPage?.render(el,language);return;}filtersUI();state.view==='drops'?renderDrops():renderItems(); }
   function openItemCategory(id) {
     const item=itemMap.get(id);if(!item)return;
     const categoryName=categoryFor(item),category=el.querySelector(`[data-category-group="${CSS.escape(categoryName)}"]`);
@@ -877,7 +943,7 @@
       index=await indexResponse.json();
       index.items.forEach(item=>{itemMap.set(item.c.toUpperCase(),item);if(!itemNameMap.has(item.n))itemNameMap.set(item.n,item);});
       index.enemies.forEach(enemy=>{if(!enemy.k)return;enemyMap.set(enemy.k,enemy);if(enemy.n&&!enemyNameMap.has(enemy.n))enemyNameMap.set(enemy.n,{enemy,form:'normal'});if(enemy.u&&!enemyNameMap.has(enemy.u))enemyNameMap.set(enemy.u,{enemy,form:'ultimate'});});
-      const validHash=location.hash.startsWith('#items')||location.hash.startsWith('#drops')||location.hash.startsWith('#stats')||location.hash.startsWith('#skills');if(!validHash)history.replaceState(null,'','#drops');
+      const validHash=location.hash.startsWith('#items')||location.hash.startsWith('#drops')||location.hash.startsWith('#stats')||(language==='cn'&&(location.hash.startsWith('#skills')||location.hash.startsWith('#guide')));if(!validHash)history.replaceState(null,'','#drops');
       await setRoute();status.textContent=t('ready','Ready');
       document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>applyLanguage(button.dataset.language).catch(error=>{console.error(error);status.textContent='中文词条读取失败';})));
       document.querySelectorAll('[data-language]').forEach(button=>{button.classList.toggle('is-active',button.dataset.language===language);button.setAttribute('aria-pressed',String(button.dataset.language===language));});
